@@ -6,7 +6,7 @@ import App from "./app/App";
 import reportWebVitals from "./reportWebVitals";
 import CssBaseline from "@mui/material/CssBaseline";
 import { ThemeProvider } from "@mui/material/styles";
-import theme from "./theme"; // @ts-ignore
+import theme from "./app/MaterialTheme"; //@ts-ignore
 import "./css/index.css";
 
 ReactDOM.render(
