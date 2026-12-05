@@ -8,7 +8,7 @@ import CssBaseline from "@mui/material/CssBaseline";
 import { ThemeProvider } from "@mui/material/styles";
 import { BrowserRouter as Router } from "react-router-dom";
 import theme from "./app/MaterialTheme"; //ts-ignore
-import "./css/index.css";
+// import "./css/index.css";
 
 ReactDOM.render(
   <React.StrictMode>
