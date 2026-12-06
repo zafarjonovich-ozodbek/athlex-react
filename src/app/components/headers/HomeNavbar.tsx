@@ -5,7 +5,12 @@ import Basket from "./Basket";
 export default function HomeNavbar() {
   const authMember = null;
   return (
-    <div className="home-navbar">
+    <div
+      className="home-navbar"
+      style={{
+        backgroundImage: `url(${process.env.PUBLIC_URL}/img/home-navbar.PNG)`,
+      }}
+    >
       <Container className="navbar-container">
         <Stack className="menu">
           <Box>

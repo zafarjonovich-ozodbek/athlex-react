@@ -2,6 +2,7 @@ import React from "react";
 import { Box, Container, Stack } from "@mui/material";
 import { Link } from "react-router-dom";
 import styled from "styled-components";
+import "../../../css/footer.css";
 
 const Footers = styled.div`
   width: 100%;
@@ -20,7 +21,7 @@ export default function Footer() {
         <Stack direction="row" sx={{ mt: "94px" }}>
           <Stack direction="column" style={{ width: "340px" }}>
             <Box>
-              <img width={"100px"} src={"/icons/burak.svg"} />
+              <img width={"100px"} src={"/icons/logo.svg"} />
             </Box>
             <Box className={"foot-desc-txt"}>
               Focusing on the gourmet Turkish breakfast as well as the youth
