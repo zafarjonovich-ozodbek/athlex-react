@@ -1,15 +1,15 @@
 import { Box, Button, Container, Stack, Typography } from "@mui/material";
 import { Link, Route, Switch, useLocation } from "react-router-dom";
-import { HomePage } from "./screens/homePage";
-import { ProductsPage } from "./screens/productsPage";
-import { OrdersPage } from "./screens/ordersPage";
-import { UserPage } from "./screens/userPage";
-import { OtherNavbar } from "./components/headers/OtherNavbar";
-import { HomeNavbar } from "./components/headers/HomeNavbar";
-import { Footer } from "./components/footer"; //@ts-ignore
+import HomePage from "./screens/homePage";
+import ProductsPage from "./screens/productsPage";
+import OrdersPage from "./screens/ordersPage";
+import UserPage from "./screens/userPage";
+import OtherNavbar from "./components/headers/OtherNavbar";
+import HomeNavbar from "./components/headers/HomeNavbar";
+import Footer from "./components/footer"; //@ts-ignore
 import "../css/app.css"; //@ts-ignore
 import "../css/navbar.css";
-import { HelpPage } from "./screens/helpPage";
+import HelpPage from "./screens/helpPage";
 
 function App() {
   const location = useLocation();
