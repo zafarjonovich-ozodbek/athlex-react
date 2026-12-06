@@ -18,7 +18,10 @@ function App() {
     <>
       {location.pathname === "/" ? <HomeNavbar /> : <OtherNavbar />}
       <Switch>
+        {" "}
+        {/* SWITCH - page'lar orasida otish imkonini beradi*/}
         <Route path="/products">
+          {/* ROUTE - ozini ichidagi component'ga jonatib beradi */}
           <ProductsPage />
         </Route>
         <Route path="/orders">
@@ -30,7 +33,8 @@ function App() {
         <Route path="/help">
           <HelpPage />
         </Route>
-        <Route path="/">
+        <Route path="/" exact>
+          {/* exact - bu  routerni oxirigacha oqish mantigi */}
           <HomePage />
         </Route>
       </Switch>
