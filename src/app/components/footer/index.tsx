@@ -1,7 +1,7 @@
 import React from "react";
 import { Box, Container, Stack } from "@mui/material";
 import { Link } from "react-router-dom";
-import styled from "styled-components";
+import styled from "styled-components"; //@ts-ignore
 import "../../../css/footer.css";
 
 const Footers = styled.div`
