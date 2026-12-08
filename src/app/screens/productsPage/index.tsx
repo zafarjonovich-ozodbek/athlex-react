@@ -1,7 +1,7 @@
 import { Route, Switch, useRouteMatch } from "react-router-dom"; //@ts-ignore
 import ChosenProduct from "./ChosenProduct";
 import { Container } from "@mui/material";
-import Products from "./Products";
+import Products from "./Products"; //@ts-ignore
 import "../../../css/products.css";
 
 export default function ProductsPage() {
