@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import styled from "styled-components";
+import styled from "styled-components"; //@ts-ignore
 import "../../../css/footer.css";
 
 const FooterSurface = styled.footer`
@@ -21,10 +21,15 @@ export default function Footer() {
         <div className="athlex-footer-top">
           <div className="athlex-footer-brand">
             <Link to="/" className="athlex-wordmark footer-wordmark">
-              <span className="athlex-mark" aria-hidden="true">A</span>
+              <span className="athlex-mark" aria-hidden="true">
+                A
+              </span>
               <span>ATHLEX</span>
             </Link>
-            <p>Performance essentials for every body, every session, and every next step.</p>
+            <p>
+              Performance essentials for every body, every session, and every
+              next step.
+            </p>
           </div>
 
           <nav className="athlex-footer-nav" aria-label="Footer navigation">
@@ -45,7 +50,12 @@ export default function Footer() {
           <nav className="athlex-footer-social" aria-label="Social media">
             <h2>Follow</h2>
             {socialLinks.map((social) => (
-              <a href={social.href} key={social.label} target="_blank" rel="noreferrer">
+              <a
+                href={social.href}
+                key={social.label}
+                target="_blank"
+                rel="noreferrer"
+              >
                 {social.label} <span aria-hidden="true">↗</span>
               </a>
             ))}

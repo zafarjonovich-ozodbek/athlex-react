@@ -6,10 +6,11 @@ const categories = [
   { title: "Gym Wear", collection: ProductCollection.CLOTHES, position: "72% 56%" },
   { title: "Equipment", collection: ProductCollection.EQUIPMENT, position: "98% 70%" },
   { title: "Supplements", collection: ProductCollection.SUPPLEMENT, position: "83% 64%" },
+  { title: "Other", collection: ProductCollection.OTHER, position: "60% 55%" },
 ];
 
 export default function ProductCategories() {
-  const image = `${process.env.PUBLIC_URL}/img/home-navbar.PNG`;
+  const image = `${process.env.PUBLIC_URL}/img/IMG_3090.PNG`;
 
   return (
     <section className="home-categories" aria-labelledby="categories-title">

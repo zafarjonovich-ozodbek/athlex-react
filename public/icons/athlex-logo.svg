@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="123" height="32" viewBox="0 0 123 32" role="img" aria-labelledby="title">
+  <title id="title">Athlex</title>
+  <rect x="1" y="1" width="30" height="30" rx="7" fill="#B9F45A"/>
+  <path d="M16 6 27 26h-5l-2.2-4.3h-7.6L10 26H5L16 6Zm0 8.1-2.5 4.8h5L16 14.1Z" fill="#101010"/>
+  <text x="40" y="22" fill="#F5F5F2" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="800" letter-spacing="2.1">ATHLEX</text>
+</svg>

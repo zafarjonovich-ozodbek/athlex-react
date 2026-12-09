@@ -4,7 +4,7 @@ import NewProducts from "./NewProducts";
 import Statistics from "./Statistics";
 import BestSellers from "./BestSellers";
 import Advertisement from "./Advertisement";
-import Events from "./Events";
+import Events from "./Events"; //@ts-ignore
 import "../../../css/home.css";
 
 export default function HomePage() {

@@ -73,11 +73,23 @@
 
 /* Product categories */
 .home-categories { padding: 72px 0 82px; }
-.category-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(330px, .9fr);
+  grid-template-rows: 300px 230px;
+  grid-template-areas:
+    "wear wear wear other"
+    "equipment equipment supplements supplements";
+  gap: 18px;
+}
+.category-card-1 { grid-area: wear; }
+.category-card-2 { grid-area: equipment; }
+.category-card-3 { grid-area: supplements; }
+.category-card-4 { grid-area: other; }
 .category-card {
   position: relative;
   display: flex;
-  min-height: 300px;
+  min-height: 0;
   overflow: hidden;
   align-items: end;
   border-radius: var(--athlex-radius);
@@ -172,8 +184,13 @@
 
 @media (max-width: 900px) {
   .home-categories { padding: 58px 0 64px; }
-  .category-grid { gap: 12px; }
-  .category-card { min-height: 240px; }
+  .category-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: 240px 210px;
+    grid-template-areas: "wear other" "equipment supplements";
+    gap: 12px;
+  }
+  .category-card { min-height: 0; }
   .category-card-copy { flex-direction: column; align-items: start; padding: 19px; }
   .home-product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 26px; }
   .athlex-campaign { min-height: 340px; grid-template-columns: 1fr 1fr; }
@@ -185,7 +202,11 @@
   .section-heading { align-items: start; flex-direction: column; gap: 13px; margin-bottom: 22px; }
   .section-heading > p { font-size: 14px; }
   .home-categories { padding: 44px 0 50px; }
-  .category-grid { grid-template-columns: 1fr; }
+  .category-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(4, 210px);
+    grid-template-areas: "wear" "equipment" "supplements" "other";
+  }
   .category-card { min-height: 210px; background-size: cover; }
   .category-card-copy { flex-direction: row; align-items: end; padding: 20px; }
   .home-product-section { padding: 50px 16px 56px; }
