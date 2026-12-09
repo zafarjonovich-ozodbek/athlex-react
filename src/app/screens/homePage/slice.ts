@@ -11,10 +11,10 @@ const homePageSlice = createSlice({
   name: "homePage",
   initialState,
   reducers: {
-    setPopularDishes: (state, action) => {
+    setBestSellers: (state, action) => {
       state.bestSellers = action.payload;
     },
-    setNewDishes: (state, action) => {
+    setNewProducts: (state, action) => {
       state.newProducts = action.payload;
     },
     // setTopUsers: (state, action) => {
@@ -23,7 +23,7 @@ const homePageSlice = createSlice({
   },
 });
 
-export const { setPopularDishes, setNewDishes /**setTopUsers */ } =
+export const { setBestSellers, setNewProducts /**setTopUsers */ } =
   homePageSlice.actions;
 
 const HomePageReducer = homePageSlice.reducer;
