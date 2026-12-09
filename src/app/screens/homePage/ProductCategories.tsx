@@ -3,15 +3,29 @@ import { Link } from "react-router-dom";
 import { ProductCollection } from "../../lib/enums/product.enum";
 
 const categories = [
-  { title: "Gym Wear", collection: ProductCollection.CLOTHES, position: "72% 56%" },
-  { title: "Equipment", collection: ProductCollection.EQUIPMENT, position: "98% 70%" },
-  { title: "Supplements", collection: ProductCollection.SUPPLEMENT, position: "83% 64%" },
-  { title: "Other", collection: ProductCollection.OTHER, position: "60% 55%" },
+  {
+    title: "Gym Wear",
+    collection: ProductCollection.CLOTHES,
+    image: "/img/training-partners.jpg",
+  },
+  {
+    title: "Equipment",
+    collection: ProductCollection.EQUIPMENT,
+    image: "/img/dumbbells.jpg",
+  },
+  {
+    title: "Supplements",
+    collection: ProductCollection.SUPPLEMENT,
+    image: "/img/whey-protein.jpg",
+  },
+  {
+    title: "Other",
+    collection: ProductCollection.OTHER,
+    image: "/img/apparel-flatlay.jpg",
+  },
 ];
 
 export default function ProductCategories() {
-  const image = `${process.env.PUBLIC_URL}/img/IMG_3090.PNG`;
-
   return (
     <section className="home-categories" aria-labelledby="categories-title">
       <Container className="home-section-container">
@@ -20,7 +34,9 @@ export default function ProductCategories() {
             <span className="section-kicker">Find your fit</span>
             <h2 id="categories-title">Shop by category</h2>
           </div>
-          <p>Everyday essentials for training, recovery, and everything between.</p>
+          <p>
+            Everyday essentials for training, recovery, and everything between.
+          </p>
         </div>
         <div className="category-grid">
           {categories.map((category, index) => (
@@ -28,12 +44,18 @@ export default function ProductCategories() {
               className={`category-card category-card-${index + 1}`}
               key={category.collection}
               to="/products"
-              style={{ backgroundImage: `url("${image}")`, backgroundPosition: category.position }}
+              style={{
+                //@ts-ignore
+                backgroundImage: `url("${process.env.PUBLIC_URL}${category.image}")`,
+                backgroundPosition: "center",
+              }}
             >
               <span className="category-card-shade" />
               <span className="category-card-copy">
                 <span>{category.title}</span>
-                <span className="category-card-action">Explore <span aria-hidden="true">↗</span></span>
+                <span className="category-card-action">
+                  Explore <span aria-hidden="true">↗</span>
+                </span>
               </span>
             </Link>
           ))}
