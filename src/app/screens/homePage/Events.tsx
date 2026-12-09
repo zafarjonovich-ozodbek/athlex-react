@@ -7,14 +7,17 @@ SwiperCore.use([Autoplay, Navigation, Pagination]);
 
 export default function Events() {
   return (
-    <div className={"events-frame"}>
-      <Stack className={"events-main"}>
-        <Box className={"events-text"}>
-          <span className={"category-title"}>Events</span>
-        </Box>
+    <section className="home-events" aria-labelledby="events-title">
+      <Stack className="home-events-main">
+        <div className="section-heading home-events-heading">
+          <div>
+            <span className="section-kicker">Move together</span>
+            <h2 id="events-title">Events & community</h2>
+          </div>
+        </div>
 
         <Swiper
-          className={"events-info swiper-wrapper"}
+          className="home-events-slider"
           slidesPerView={"auto"}
           centeredSlides={true}
           spaceBetween={30}
@@ -33,53 +36,28 @@ export default function Events() {
         >
           {plans.map((value, number) => {
             return (
-              <SwiperSlide key={number} className={"events-info-frame"}>
-                <div className={"events-img"}>
-                  <img src={value.img} className={"events-img"} />
-                </div>
-                <Box className={"events-desc"}>
-                  <Box className={"events-bott"}>
-                    <Box className={"bott-left"}>
-                      <div className={"event-title-speaker"}>
-                        <strong>{value.title}</strong>
-                        <div className={"event-organizator"}>
-                          <img src={"/icons/speaker.svg"} />
-                          <p className={"spec-text-author"}>{value.author}</p>
-                        </div>
-                      </div>
-
-                      <p className={"text-desc"}> {value.desc} </p>
-
-                      <div className={"bott-info"}>
-                        <div className={"bott-info-main"}>
-                          <img src={"/icons/calendar.svg"} />
-                          {value.date}
-                        </div>
-                        <div className={"bott-info-main"}>
-                          <img src={"/icons/location.svg"} />
-                          {value.location}
-                        </div>
-                      </div>
-                    </Box>
-                  </Box>
-                </Box>
+              <SwiperSlide key={`${value.title}-${number}`} className="home-event-slide">
+                <article className="home-event-card">
+                  <div className="home-event-image">
+                    <img src={value.img} alt="" onError={(event) => { event.currentTarget.style.display = "none"; }} />
+                  </div>
+                  <div className="home-event-content">
+                    <div className="home-event-meta">{value.date} <span>·</span> {value.location}</div>
+                    <h3>{value.title}</h3>
+                    <p>{value.desc}</p>
+                    <span className="home-event-host">Hosted by {value.author}</span>
+                  </div>
+                </article>
               </SwiperSlide>
             );
           })}
         </Swiper>
-        <Box className={"prev-next-frame"}>
-          <img
-            src={"/icons/arrow-right.svg"}
-            className={"swiper-button-prev"}
-          />
-          <div className={"dot-frame-pagination swiper-pagination"}></div>
-          <img
-            src={"/icons/arrow-right.svg"}
-            className={"swiper-button-next"}
-            style={{ transform: "rotate(-180deg)" }}
-          />
+        <Box className="home-events-controls">
+          <button className="swiper-button-prev" aria-label="Previous event">←</button>
+          <div className="swiper-pagination" />
+          <button className="swiper-button-next" aria-label="Next event">→</button>
         </Box>
       </Stack>
-    </div>
+    </section>
   );
 }

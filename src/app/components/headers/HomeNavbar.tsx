@@ -1,93 +1,29 @@
-import { Box, Button, Container, Stack } from "@mui/material";
-import { NavLink } from "react-router-dom"; //@ts-ignore
+import { Button } from "@mui/material";
+import { NavLink } from "react-router-dom";
 import Basket from "./Basket";
 
 export default function HomeNavbar() {
   const authMember = null;
+
   return (
-    <div
-      className="home-navbar"
-      style={{
-        backgroundImage: `url(${process.env.PUBLIC_URL}/img/home-navbar.PNG)`,
-      }}
-    >
-      <Container className="navbar-container">
-        <Stack className="menu">
-          <Box>
-            <NavLink to="/">
-              <img className="brand-logo" src="/icons/burak.svg" />
-            </NavLink>
-          </Box>
-          <Stack className="links">
-            <Box className={"hover-line"}>
-              <NavLink to="/" activeClassName={"underline"}>
-                Home
-              </NavLink>
-            </Box>
-            <Box className={"hover-line"}>
-              <NavLink to="/products" activeClassName={"underline"}>
-                Products
-              </NavLink>
-            </Box>
-            {authMember ? (
-              <Box className={"hover-line"}>
-                <NavLink to="/orders" activeClassName={"underline"}>
-                  Orders
-                </NavLink>
-              </Box>
-            ) : null}
-            {authMember ? (
-              <Box className={"hover-line"}>
-                <NavLink to="/member-page" activeClassName={"underline"}>
-                  MyPage
-                </NavLink>
-              </Box>
-            ) : null}
-            <Box className={"hover-line"}>
-              <NavLink to="/help" activeClassName={"underline"}>
-                Help
-              </NavLink>
-            </Box>
-
-            {/* BUSKET */}
-            <Basket />
-
-            {!authMember ? (
-              <Box>
-                <Button variant="contained" className="login-button">
-                  Login
-                </Button>
-              </Box>
-            ) : (
-              <img
-                className="user-avatar"
-                src={"/icons/default-user.svg"}
-                aria-haspopup={"true"}
-              />
-            )}
-          </Stack>
-        </Stack>
-
-        <Stack className={"header-frame"}>
-          <Stack className={"detail"}>
-            <Box className={"head-main-txt"}>
-              World's Most Delicious Cousine
-            </Box>
-            <Box className={"wel-txt"}>The Choice, not just a choice</Box>
-            <Box className={"service-txt"}>24 hours service</Box>
-            <Box className={"signup"}>
-              {!authMember ? (
-                <Button variant="contained" className="signup-button">
-                  SIGN UP
-                </Button>
-              ) : null}
-            </Box>
-          </Stack>
-          <Box className={"logo-frame"}>
-            <div className={"logo-img"}></div>
-          </Box>
-        </Stack>
-      </Container>
-    </div>
+    <header className="home-navbar">
+      <div className="home-navbar-inner">
+        <NavLink to="/" className="athlex-wordmark" aria-label="Athlex home">
+          <span className="athlex-mark" aria-hidden="true">A</span>
+          <span>ATHLEX</span>
+        </NavLink>
+        <nav className="home-nav-links" aria-label="Main navigation">
+          <NavLink exact to="/" activeClassName="active">Home</NavLink>
+          <NavLink to="/products" activeClassName="active">Shop</NavLink>
+          {authMember && <NavLink to="/orders" activeClassName="active">Orders</NavLink>}
+          {authMember && <NavLink to="/member-page" activeClassName="active">My account</NavLink>}
+          <NavLink to="/help" activeClassName="active">Help</NavLink>
+        </nav>
+        <div className="home-nav-actions">
+          <Basket />
+          {!authMember && <Button className="home-login-button" variant="contained">Log in</Button>}
+        </div>
+      </div>
+    </header>
   );
 }

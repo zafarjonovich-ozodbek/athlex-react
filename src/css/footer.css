@@ -1,94 +1,29 @@
-.foot-desc-txt {
-  margin-top: 22px;
-  font-family: "Poppins";
-  font-style: normal;
-  font-weight: 400;
-  font-size: 16px;
-  line-height: 34px;
-  color: #e3c08d;
+.athlex-footer { padding: 58px 24px 20px; }
+.athlex-footer-inner { width: min(100%, 1280px); margin: 0 auto; }
+.athlex-footer-top { display: grid; grid-template-columns: 1.5fr 1fr 1.1fr .8fr; gap: 50px; padding-bottom: 48px; }
+.footer-wordmark { color: #f5f5f2; }
+.athlex-footer-brand p { max-width: 300px; margin: 18px 0 0; color: #a7a8a2; font-size: 14px; line-height: 1.7; }
+.athlex-footer h2 { margin: 4px 0 20px; color: #f5f5f2; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.athlex-footer-nav,
+.athlex-footer-contact,
+.athlex-footer-social { display: flex; flex-direction: column; align-items: start; gap: 12px; }
+.athlex-footer-nav a,
+.athlex-footer-contact a,
+.athlex-footer-social a,
+.athlex-footer-contact p { margin: 0; color: #a7a8a2; font-size: 13px; text-decoration: none; }
+.athlex-footer-nav a:hover,
+.athlex-footer-contact a:hover,
+.athlex-footer-social a:hover { color: #b9f45a; }
+.athlex-footer-social a span { color: #b9f45a; }
+.athlex-footer-bottom { display: flex; justify-content: space-between; gap: 20px; padding-top: 18px; border-top: 1px solid rgba(245,245,242,.14); color: #858680; font-size: 12px; }
+
+@media (max-width: 760px) {
+  .athlex-footer { padding: 44px 20px 18px; }
+  .athlex-footer-top { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px 24px; }
+  .athlex-footer-brand { grid-column: 1 / -1; }
 }
 
-.sns-context {
-  margin-top: 17px;
-  width: 137px;
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-}
-
-.foot-category-title {
-  width: 106px;
-  font-family: "Poppins";
-  font-style: normal;
-  font-weight: 600;
-  font-size: 24px;
-  line-height: 34px;
-  color: #c5c8c9;
-}
-
-.foot-category-link {
-  margin-top: 20px;
-  height: 170px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  height: 170px;
-  font-family: "Poppins";
-  font-style: normal;
-  font-weight: 400;
-  font-size: 16px;
-  line-height: 34px;
-}
-
-.foot-category-link a {
-  color: #e3c08d;
-  text-decoration: none;
-  cursor: pointer;
-}
-
-.find-us {
-  display: flex;
-  flex-direction: row;
-}
-
-.find-us span {
-  font-family: "Poppins";
-  font-style: normal;
-  font-weight: 700;
-  font-size: 18px;
-  line-height: 34px;
-  color: #c5c8c9;
-}
-
-.find-us div {
-  margin-left: 10px;
-  font-family: "Poppins";
-  font-style: normal;
-  font-weight: 400;
-  font-size: 16px;
-  line-height: 34px;
-  color: #e3c08d;
-}
-
-.copyright-txt {
-  margin-top: 17px;
-  font-family: "Poppins";
-  font-style: normal;
-  font-weight: 400;
-  font-size: 16px;
-  line-height: 34px;
-  color: #e3c08d;
-}
-
-.foot-category-title:after {
-  display: block;
-  content: "";
-  border-bottom: solid 2px #d7b686;
-  transform: scaleX(0);
-  transition: transform 250ms ease-in-out;
-  transform-origin: 0% 50%;
-}
-
-.foot-category-title:hover:after {
-  transform: scaleX(1);
+@media (max-width: 420px) {
+  .athlex-footer-top { grid-template-columns: 1fr 1fr; gap: 28px 16px; }
+  .athlex-footer-bottom { flex-direction: column; gap: 8px; }
 }

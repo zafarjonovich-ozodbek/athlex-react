@@ -1,38 +1,21 @@
-import React, { useEffect } from "react";
-import Statistics from "./Statistics";
+import React from "react";
+import ProductCategories from "./ProductCategories";
 import NewProducts from "./NewProducts";
+import Statistics from "./Statistics";
 import BestSellers from "./BestSellers";
 import Advertisement from "./Advertisement";
-import Events from "./Events"; //@ts-ignore
+import Events from "./Events";
 import "../../../css/home.css";
 
-import { useDispatch, useSelector } from "react-redux";
-import { Dispatch } from "@reduxjs/toolkit";
-import { createSelector } from "reselect";
-import { setBestSellers } from "./slice";
-import { retrieveBestSellers } from "./selector";
-import { Product } from "../../lib/types/product";
-
-/** REDUX SLICE & SELECTOR*/
-const actionDispatch = (dispatch: Dispatch) => ({
-  setBestSellers: (data: Product[]) => dispatch(setBestSellers(data)),
-});
-
 export default function HomePage() {
-  // Selector: Store => Data to View
-
-  useEffect(() => {
-    // Backend'dan => Data
-    // slice: Data => Store;
-  }, []);
-
   return (
-    <div className={"homepage"}>
+    <main className="homepage">
+      <ProductCategories />
+      <NewProducts />
       <Statistics />
       <BestSellers />
-      <NewProducts />
       <Advertisement />
       <Events />
-    </div>
+    </main>
   );
 }
