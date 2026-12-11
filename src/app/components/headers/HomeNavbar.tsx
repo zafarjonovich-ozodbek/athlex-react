@@ -1,5 +1,5 @@
 import { Button } from "@mui/material";
-import { NavLink } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 import Basket from "./Basket";
 
 export default function HomeNavbar() {
@@ -49,9 +49,24 @@ export default function HomeNavbar() {
         <div className="home-nav-actions">
           <Basket />
           {!authMember && (
-            <Button className="home-login-button" variant="contained">
-              Log in
-            </Button>
+            <>
+              <Button
+                component={Link}
+                to="/member-page"
+                className="home-login-button"
+                variant="contained"
+              >
+                Login
+              </Button>
+              <Button
+                component={Link}
+                to="/member-page"
+                className="home-signup-button"
+                variant="contained"
+              >
+                Sign Up
+              </Button>
+            </>
           )}
         </div>
       </div>
