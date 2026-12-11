@@ -3,10 +3,10 @@ import { AppRootState } from "../../lib/types/screen";
 
 const selectProductsPage = (state: AppRootState) => state.productsPage;
 
-// export const retrieveRestaurant = createSelector(
-//   selectProductsPage,
-//   (Products) => Products.restaurant,
-// );
+export const retrieveAdmin = createSelector(
+  selectProductsPage,
+  (Products) => Products.admin,
+);
 
 export const retrieveChosenProduct = createSelector(
   selectProductsPage,
