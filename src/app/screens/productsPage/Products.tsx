@@ -1,7 +1,6 @@
 import React, { FormEvent, useEffect, useState } from "react";
 import { ProductCollection, ProductSize } from "../../lib/enums/product.enum";
 import { Product } from "../../lib/types/product";
-import { mockNewArrivals } from "../homePage/NewProducts";
 import ProductService from "../../services/ProductService";
 import SearchIcon from "@mui/icons-material/Search";
 import FavoriteIcon from "@mui/icons-material/Favorite";
@@ -13,7 +12,6 @@ type CategoryFilter = "ALL" | ProductCollection;
 type GenderFilter = "All" | "Male" | "Female" | "Unisex";
 type SortOption = "newest" | "cheapest" | "popular";
 
-const newArrivalIds = new Set(mockNewArrivals.map((product) => product._id));
 const WISHLIST_STORAGE_KEY = "athlex-shop-wishlist";
 const CART_STORAGE_KEY = "athlex-shop-cart";
 
@@ -80,7 +78,7 @@ function getCategoryLabel(collection: ProductCollection): string {
 }
 
 export default function Products() {
-  const [products, setProducts] = useState<Product[]>(mockNewArrivals);
+  const [products, setProducts] = useState<Product[]>([]);
   const [activeCategory, setActiveCategory] = useState<CategoryFilter>("ALL");
   const [genderFilter, setGenderFilter] = useState<GenderFilter>("All");
   const [sortBy, setSortBy] = useState<SortOption>("newest");
@@ -91,6 +89,17 @@ export default function Products() {
   );
   const [cartIds, setCartIds] = useState<string[]>(() =>
     readStoredIds(CART_STORAGE_KEY),
+  );
+
+  const newArrivalIds = new Set(
+    [...products]
+      .sort(
+        (first, second) =>
+          new Date(second.createdAt).getTime() -
+          new Date(first.createdAt).getTime(),
+      )
+      .slice(0, 4)
+      .map((product) => product._id),
   );
 
   useEffect(() => {
@@ -104,7 +113,7 @@ export default function Products() {
         setProducts(
           Array.from(
             new Map<string, Product>(
-              [...mockNewArrivals, ...fetchedProducts].map((product) => [
+              fetchedProducts.map((product) => [
                 product._id,
                 product,
               ] as [string, Product]),

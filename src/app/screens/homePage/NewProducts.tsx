@@ -1,128 +1,103 @@
-import { Link } from "react-router-dom";
-import {
-  ProductCollection,
-  ProductSize,
-  ProductStatus,
-} from "../../lib/enums/product.enum";
+import React from "react";
+import { Box, Container, Stack } from "@mui/material";
+import AspectRatio from "@mui/joy/AspectRatio";
+import Card from "@mui/joy/Card";
+import CardOverflow from "@mui/joy/CardOverflow";
+import Typography from "@mui/joy/Typography";
+import { CssVarsProvider } from "@mui/joy/styles";
+import VisibilityIcon from "@mui/icons-material/Visibility";
+import Divider from "../../components/divider";
+
+import { useSelector } from "react-redux";
+import { createSelector } from "reselect";
+import { retrieveNewProducts } from "./selector"; // selector
 import { Product } from "../../lib/types/product";
+import { serverApi } from "../../lib/config";
+import { ProductCollection } from "../../lib/enums/product.enum";
 
-const mockDate = new Date("2026-12-01T00:00:00.000Z");
-
-export const mockNewArrivals: Product[] = [
-  {
-    _id: "mock-new-training-tee",
-    productStatus: ProductStatus.PROCESS,
-    productCollection: ProductCollection.CLOTHES,
-    productName: "Everyday Training Set",
-    productPrice: 48,
-    productLeftCount: 18,
-    productSize: ProductSize.NORMAL,
-    productVolume: 0,
-    productDesc: "Lightweight training apparel set.",
-    productImages: ["/img/apparel-flatlay.jpg"],
-    productViews: 0,
-    createdAt: mockDate,
-    upadtedAt: mockDate,
-  },
-  {
-    _id: "mock-new-run-trainer",
-    productStatus: ProductStatus.PROCESS,
-    productCollection: ProductCollection.CLOTHES,
-    productName: "Tempo Run Trainer",
-    productPrice: 86,
-    productLeftCount: 12,
-    productSize: ProductSize.NORMAL,
-    productVolume: 0,
-    productDesc: "Daily running shoe with a cushioned feel.",
-    productImages: ["/img/training-shoes.jpg"],
-    productViews: 0,
-    createdAt: mockDate,
-    upadtedAt: mockDate,
-  },
-  {
-    _id: "mock-new-hex-dumbbell",
-    productStatus: ProductStatus.PROCESS,
-    productCollection: ProductCollection.EQUIPMENT,
-    productName: "Hex Dumbbell Pair",
-    productPrice: 64,
-    productLeftCount: 9,
-    productSize: ProductSize.NORMAL,
-    productVolume: 0,
-    productDesc: "Rubber-coated strength training dumbbells.",
-    productImages: ["/img/dumbbells.jpg"],
-    productViews: 0,
-    createdAt: mockDate,
-    upadtedAt: mockDate,
-  },
-  {
-    _id: "mock-new-whey-vanilla",
-    productStatus: ProductStatus.PROCESS,
-    productCollection: ProductCollection.SUPPLEMENT,
-    productName: "Whey Protein · Vanilla",
-    productPrice: 42,
-    productLeftCount: 16,
-    productSize: ProductSize.NORMAL,
-    productVolume: 900,
-    productDesc: "Vanilla whey protein powder for post-workout shakes.",
-    productImages: ["/img/whey-protein.jpg"],
-    productViews: 0,
-    createdAt: mockDate,
-    upadtedAt: mockDate,
-  },
-];
+/** REDUX SLICE & SELECTOR*/
+// DEFINE "selector +data"
+const newProductsRetriever = createSelector(
+  retrieveNewProducts,
+  (newProducts) => ({ newProducts }), // selector
+);
 
 export default function NewProducts() {
+  const { newProducts } = useSelector(newProductsRetriever);
+
   return (
-    <section className="home-product-section" aria-label="New arrivals">
-      <div className="home-section-container">
-        <div className="section-heading">
-          <div>
-            <span className="section-kicker">Just landed</span>
-            <h2>New arrivals</h2>
-          </div>
-          <Link className="text-link" to="/products">
-            View all <span aria-hidden="true">↗</span>
-          </Link>
-        </div>
-        {mockNewArrivals.length > 0 ? (
-          <div className="home-product-grid">
-            {mockNewArrivals.slice(0, 4).map((product) => (
-              <Link
-                className="home-product-card"
-                to={`/products/${product._id}`}
-                key={product._id}
-              >
-                <div className="home-product-image">
-                  {product.productImages?.[0] ? (
-                    <img
-                      src={product.productImages[0]}
-                      alt={product.productName}
-                    />
-                  ) : (
-                    <span
-                      className="product-image-placeholder"
-                      aria-hidden="true"
+    <div className={"new-products-frame"}>
+      <Container>
+        <Stack className={"main"}>
+          <Box className={"category-title"}>New Arrivals</Box>
+          <Stack className={"cards-frame"}>
+            <CssVarsProvider>
+              {newProducts.length !== 0 ? (
+                newProducts.map((product: Product) => {
+                  const imagePath = product.productImages[0] // product.productImage'larni 1-img ni olib berish
+                    ? `${serverApi}/${product.productImages[0]}`
+                    : undefined;
+
+                  const sizeVolume =
+                    product.productCollection === ProductCollection.EQUIPMENT ||
+                    ProductCollection.SUPPLEMENT
+                      ? product.productVolume + " g"
+                      : product.productSize + "size";
+
+                  return (
+                    <Card
+                      key={product._id}
+                      variant="outlined"
+                      className={"card"}
                     >
-                      ATHLEX
-                    </span>
-                  )}
-                </div>
-                <div className="home-product-info">
-                  <div>
-                    <h3>{product.productName}</h3>
-                    <p>{product.productSize}</p>
-                  </div>
-                  <strong>${product.productPrice.toFixed(2)}</strong>
-                </div>
-              </Link>
-            ))}
-          </div>
-        ) : (
-          <div className="home-empty-state">
-            Products will appear here when available.
-          </div>
-        )}
-      </div>
-    </section>
+                      <CardOverflow>
+                        <div className="product-sale">{sizeVolume}</div>
+                        <AspectRatio ratio="1">
+                          <img src={imagePath} alt="" />
+                        </AspectRatio>
+                      </CardOverflow>
+
+                      <CardOverflow variant="soft" className="product-detail">
+                        <Stack className="info">
+                          <Stack flexDirection={"row"}>
+                            <Typography
+                              className={"title"}
+                              sx={{
+                                display: "block",
+                                overflow: "hidden",
+                                textOverflow: "ellipsis",
+                                whiteSpace: "nowrap",
+                                marginRight: "10px",
+                              }}
+                              noWrap
+                            >
+                              {product.productName}
+                            </Typography>
+                            <Divider width="2" height="24" bg="#d9d9d9" />
+                            <Typography className={"price"}>
+                              ${product.productPrice}
+                            </Typography>
+                          </Stack>
+                          <Stack>
+                            <Typography className={"views"}>
+                              {product.productViews}
+                              <VisibilityIcon
+                                sx={{ fontSize: 20, marginLeft: "5px" }}
+                              />
+                            </Typography>
+                          </Stack>
+                        </Stack>
+                      </CardOverflow>
+                    </Card>
+                  );
+                })
+              ) : (
+                <Box className="no-data">New products are not available!</Box>
+              )}
+            </CssVarsProvider>
+          </Stack>
+        </Stack>
+      </Container>
+    </div>
   );
 }

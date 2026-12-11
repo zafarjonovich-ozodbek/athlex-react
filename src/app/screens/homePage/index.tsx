@@ -9,21 +9,21 @@ import "../../../css/home.css";
 
 import { Dispatch } from "@reduxjs/toolkit";
 import { useDispatch } from "react-redux";
-import { setBestSellers } from "./slice";
+import { setBestSellers, setNewProducts } from "./slice";
 import { Product } from "../../lib/types/product";
 import ProductService from "../../services/ProductService";
 import { ProductCollection } from "../../lib/enums/product.enum";
 
 const actionDispatch = (dispatch: Dispatch) => ({
-  setPopularDishes: (data: Product[]) => dispatch(setBestSellers(data)),
+  setBestSellers: (data: Product[]) => dispatch(setBestSellers(data)),
+  setNewProducts: (data: Product[]) => dispatch(setNewProducts(data)),
 });
 
 export default function HomePage() {
   const dispatch = useDispatch();
 
   useEffect(() => {
-    //@ts-ignore
-    const { setPopularDishes } = actionDispatch(useDispatch);
+    const { setBestSellers, setNewProducts } = actionDispatch(dispatch);
     // Backend'dan => Data
     const product = new ProductService();
     product
@@ -31,13 +31,25 @@ export default function HomePage() {
         page: 1,
         limit: 4,
         order: "productViews",
-        // productCollection: ProductCollection.CLOTHES,
+        productCollection: ProductCollection.CLOTHES,
       })
       .then((data) => {
-        setPopularDishes(data);
+        setBestSellers(data);
       })
       .catch((err) => console.error(err));
-  }, []);
+
+    product
+      .getProducts({
+        // input'dagi "data"lar
+        page: 1,
+        limit: 4,
+        order: "createdAt",
+      })
+      .then((data) => {
+        setNewProducts(data); // Slice: Store'ga yuklandi
+      })
+      .catch((err) => console.error(err));
+  }, [dispatch]);
 
   return (
     <main className="homepage">
