@@ -1,5 +1,5 @@
 import React, { FormEvent, useEffect, useState } from "react";
-import { ProductCollection, ProductSize } from "../../lib/enums/product.enum";
+import { ProductCollection, ProductSize } from "../../lib/enums/product.enum"; //@ts-ignore
 import { Product } from "../../lib/types/product";
 import ProductService from "../../services/ProductService";
 import SearchIcon from "@mui/icons-material/Search";
@@ -7,6 +7,20 @@ import FavoriteIcon from "@mui/icons-material/Favorite";
 import FavoriteBorderIcon from "@mui/icons-material/FavoriteBorder";
 import AddShoppingCartIcon from "@mui/icons-material/AddShoppingCart";
 import CheckIcon from "@mui/icons-material/Check";
+
+import { Dispatch } from "@reduxjs/toolkit"; //@ts-ignore
+import { setProducts } from "./slice";
+import { createSelector } from "reselect";
+import { retrieveProducts } from "./selector";
+import { useDispatch, useSelector } from "react-redux";
+
+/** REDUX SLICE & SELECTOR */
+const actionDispatch = (dispatch: Dispatch) => ({
+  setProducts: (data: Product[]) => dispatch(setProducts(data)),
+});
+const productsRetriever = createSelector(retrieveProducts, (products) => ({
+  products,
+}));
 
 type CategoryFilter = "ALL" | ProductCollection;
 type GenderFilter = "All" | "Male" | "Female" | "Unisex";
@@ -113,10 +127,9 @@ export default function Products() {
         setProducts(
           Array.from(
             new Map<string, Product>(
-              fetchedProducts.map((product) => [
-                product._id,
-                product,
-              ] as [string, Product]),
+              fetchedProducts.map(
+                (product) => [product._id, product] as [string, Product],
+              ),
             ).values(),
           ),
         );
@@ -142,7 +155,8 @@ export default function Products() {
   const visibleProducts = products
     .filter((product) => {
       const matchesCategory =
-        activeCategory === "ALL" || product.productCollection === activeCategory;
+        activeCategory === "ALL" ||
+        product.productCollection === activeCategory;
       const searchableText = [
         product.productName,
         product.productDesc || "",
@@ -173,9 +187,13 @@ export default function Products() {
       }
 
       const dateDifference =
-        new Date(second.createdAt).getTime() - new Date(first.createdAt).getTime();
+        new Date(second.createdAt).getTime() -
+        new Date(first.createdAt).getTime();
       if (dateDifference !== 0) return dateDifference;
-      return Number(newArrivalIds.has(second._id)) - Number(newArrivalIds.has(first._id));
+      return (
+        Number(newArrivalIds.has(second._id)) -
+        Number(newArrivalIds.has(first._id))
+      );
     });
 
   const handleSearch = (event: FormEvent<HTMLFormElement>) => {
@@ -256,7 +274,9 @@ export default function Products() {
                 <button
                   type="button"
                   key={gender}
-                  className={genderFilter === gender ? "is-selected" : undefined}
+                  className={
+                    genderFilter === gender ? "is-selected" : undefined
+                  }
                   aria-pressed={genderFilter === gender}
                   onClick={() => setGenderFilter(gender)}
                 >
@@ -290,7 +310,9 @@ export default function Products() {
               const isNew = newArrivalIds.has(product._id);
               const isLimited = !isNew && product.productLeftCount <= 10;
               const isWishlisted = wishlistIds.includes(product._id);
-              const cartQuantity = cartIds.filter((id) => id === product._id).length;
+              const cartQuantity = cartIds.filter(
+                (id) => id === product._id,
+              ).length;
 
               return (
                 <article className="shop-product-card" key={product._id}>
@@ -306,7 +328,9 @@ export default function Products() {
                         }}
                       />
                     ) : (
-                      <div className="shop-product-image-placeholder">ATHLEX</div>
+                      <div className="shop-product-image-placeholder">
+                        ATHLEX
+                      </div>
                     )}
 
                     {(isNew || isLimited) && (
@@ -344,9 +368,15 @@ export default function Products() {
                       }
                       onClick={() => addToCart(product._id)}
                     >
-                      {cartQuantity > 0 ? <CheckIcon /> : <AddShoppingCartIcon />}
+                      {cartQuantity > 0 ? (
+                        <CheckIcon />
+                      ) : (
+                        <AddShoppingCartIcon />
+                      )}
                       {cartQuantity > 0 && (
-                        <span className="shop-cart-quantity">{cartQuantity}</span>
+                        <span className="shop-cart-quantity">
+                          {cartQuantity}
+                        </span>
                       )}
                     </button>
                   </div>
