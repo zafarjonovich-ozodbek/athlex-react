@@ -1,195 +1,352 @@
-import React from "react";
-import { Box, Button, Container, Stack } from "@mui/material";
+import React, { FormEvent, useEffect, useState } from "react";
+import { ProductCollection, ProductSize } from "../../lib/enums/product.enum";
+import { Product } from "../../lib/types/product";
+import { mockNewArrivals } from "../homePage/NewProducts";
+import { mockBestSellers } from "../homePage/BestSellers";
 import SearchIcon from "@mui/icons-material/Search";
-import MonetizationOnIcon from "@mui/icons-material/MonetizationOn";
-import RemoveRedEyeIcon from "@mui/icons-material/RemoveRedEye";
-import Badge from "@mui/material/Badge";
-import Pagination from "@mui/material/Pagination";
-import PaginationItem from "@mui/material/PaginationItem";
-import ArrowBackIcon from "@mui/icons-material/ArrowBack";
-import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
+import FavoriteIcon from "@mui/icons-material/Favorite";
+import FavoriteBorderIcon from "@mui/icons-material/FavoriteBorder";
+import AddShoppingCartIcon from "@mui/icons-material/AddShoppingCart";
+import CheckIcon from "@mui/icons-material/Check";
 
-const products = [
-  { productName: "Cutlet", imagePath: "/img/cutlet.webp" },
-  { productName: "Kebab", imagePath: "/img/kebab-fresh.webp" },
-  { productName: "Kebab", imagePath: "/img/kebab.webp" },
-  { productName: "Lavash", imagePath: "/img/lavash.webp" },
-  { productName: "Lavash", imagePath: "/img/lavash.webp" },
-  { productName: "Cutlet", imagePath: "/img/cutlet.webp" },
-  { productName: "Kebab", imagePath: "/img/kebab.webp" },
-  { productName: "Kebab", imagePath: "/img/kebab-fresh.webp" },
+type CategoryFilter = "ALL" | ProductCollection;
+type GenderFilter = "All" | "Male" | "Female" | "Unisex";
+type SortOption = "newest" | "cheapest" | "popular";
+
+const products = Array.from(
+  new Map<string, Product>(
+    [...mockNewArrivals, ...mockBestSellers].map((product) => [
+      product._id,
+      product,
+    ] as [string, Product]),
+  ).values(),
+);
+const newArrivalIds = new Set(mockNewArrivals.map((product) => product._id));
+const WISHLIST_STORAGE_KEY = "athlex-shop-wishlist";
+const CART_STORAGE_KEY = "athlex-shop-cart";
+
+const categories: { label: string; value: CategoryFilter }[] = [
+  { label: "All", value: "ALL" },
+  { label: "Gym Clothes", value: ProductCollection.CLOTHES },
+  { label: "Equipment", value: ProductCollection.EQUIPMENT },
+  { label: "Supplements", value: ProductCollection.SUPPLEMENT },
 ];
 
+const genderOptions: GenderFilter[] = ["All", "Male", "Female", "Unisex"];
+
+function readStoredIds(storageKey: string): string[] {
+  if (typeof window === "undefined") return [];
+
+  try {
+    const stored = JSON.parse(window.localStorage.getItem(storageKey) || "[]");
+    return Array.isArray(stored)
+      ? stored.filter((value): value is string => typeof value === "string")
+      : [];
+  } catch {
+    return [];
+  }
+}
+
+function persistStoredIds(storageKey: string, ids: string[]): void {
+  if (typeof window === "undefined") return;
+
+  try {
+    window.localStorage.setItem(storageKey, JSON.stringify(ids));
+  } catch {
+    // Keep the current session usable when browser storage is unavailable.
+  }
+}
+
+function formatProductMeasure(product: Product): string {
+  if (
+    product.productCollection === ProductCollection.SUPPLEMENT &&
+    product.productVolume > 0
+  ) {
+    return `${product.productVolume} g`;
+  }
+
+  const sizeLabels: Record<ProductSize, string> = {
+    [ProductSize.SMALL]: "Small",
+    [ProductSize.NORMAL]: "Standard size",
+    [ProductSize.LARGE]: "Large",
+  };
+
+  return sizeLabels[product.productSize] || "Standard size";
+}
+
+function getCategoryLabel(collection: ProductCollection): string {
+  switch (collection) {
+    case ProductCollection.CLOTHES:
+      return "Gym clothes";
+    case ProductCollection.EQUIPMENT:
+      return "Equipment";
+    case ProductCollection.SUPPLEMENT:
+      return "Supplements";
+    default:
+      return "Other";
+  }
+}
+
 export default function Products() {
+  const [activeCategory, setActiveCategory] = useState<CategoryFilter>("ALL");
+  const [genderFilter, setGenderFilter] = useState<GenderFilter>("All");
+  const [sortBy, setSortBy] = useState<SortOption>("newest");
+  const [searchInput, setSearchInput] = useState("");
+  const [appliedSearch, setAppliedSearch] = useState("");
+  const [wishlistIds, setWishlistIds] = useState<string[]>(() =>
+    readStoredIds(WISHLIST_STORAGE_KEY),
+  );
+  const [cartIds, setCartIds] = useState<string[]>(() =>
+    readStoredIds(CART_STORAGE_KEY),
+  );
+
+  useEffect(() => {
+    persistStoredIds(WISHLIST_STORAGE_KEY, wishlistIds);
+  }, [wishlistIds]);
+
+  useEffect(() => {
+    persistStoredIds(CART_STORAGE_KEY, cartIds);
+  }, [cartIds]);
+
+  const isClothesCategory = activeCategory === ProductCollection.CLOTHES;
+  const normalizedSearch = appliedSearch.trim().toLowerCase();
+
+  const visibleProducts = products
+    .filter((product) => {
+      const matchesCategory =
+        activeCategory === "ALL" || product.productCollection === activeCategory;
+      const searchableText = [
+        product.productName,
+        product.productDesc || "",
+        getCategoryLabel(product.productCollection),
+      ]
+        .join(" ")
+        .toLowerCase();
+      const matchesSearch =
+        !normalizedSearch || searchableText.includes(normalizedSearch);
+
+      // Existing product records have no gender field; apparel is unisex by default.
+      const productGender: GenderFilter = "Unisex";
+      const matchesGender =
+        !isClothesCategory ||
+        genderFilter === "All" ||
+        genderFilter === "Unisex" ||
+        productGender === "Unisex";
+
+      return matchesCategory && matchesSearch && matchesGender;
+    })
+    .sort((first, second) => {
+      if (sortBy === "cheapest") {
+        return first.productPrice - second.productPrice;
+      }
+
+      if (sortBy === "popular") {
+        return second.productViews - first.productViews;
+      }
+
+      const dateDifference =
+        second.createdAt.getTime() - first.createdAt.getTime();
+      if (dateDifference !== 0) return dateDifference;
+      return Number(newArrivalIds.has(second._id)) - Number(newArrivalIds.has(first._id));
+    });
+
+  const handleSearch = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    setAppliedSearch(searchInput);
+  };
+
+  const handleCategoryChange = (category: CategoryFilter) => {
+    setActiveCategory(category);
+    setGenderFilter("All");
+  };
+
+  const toggleWishlist = (productId: string) => {
+    setWishlistIds((currentIds) => {
+      const nextIds = currentIds.includes(productId)
+        ? currentIds.filter((id) => id !== productId)
+        : [...currentIds, productId];
+      return nextIds;
+    });
+  };
+
+  const addToCart = (productId: string) => {
+    setCartIds((currentIds) => {
+      return [...currentIds, productId];
+    });
+  };
+
+  const clearFilters = () => {
+    setActiveCategory("ALL");
+    setGenderFilter("All");
+    setSortBy("newest");
+    setSearchInput("");
+    setAppliedSearch("");
+  };
+
   return (
-    <div className={"products"}>
-      <Container>
-        <Stack direction="column" sx={{ alignItems: "center" }}>
-          <Stack className={"avatar-big-box"}>
-            <Stack className={"top-text"}>
-              <p>Bumarak Restaurant</p>
-              <Stack className={"single-search-big-box"}>
-                <input
-                  type={"search"}
-                  className={"single-search-input"}
-                  name={"singleResearch"}
-                  placeholder={"Type here"}
-                />
-                <Button
-                  className={"single-button-search"}
-                  variant="contained"
-                  endIcon={<SearchIcon />}
-                >
-                  Search
-                </Button>
-              </Stack>
-            </Stack>
-          </Stack>
+    <main className="products athlex-shop-page">
+      <div className="shop-page-content">
+        <header className="shop-page-header">
+          <span className="shop-page-kicker">ATHLEX PERFORMANCE</span>
+          <h1>Products</h1>
+          <p>Browse everything — from apparel to sports nutrition</p>
 
-          <Stack className={"dishes-filter-section"}>
-            <Stack className={"dishes-filter-box"}>
-              <Button
-                variant={"contained"}
-                color={"primary"}
-                className={"order"}
-              >
-                New
-              </Button>
-              <Button
-                variant={"contained"}
-                color={"secondary"}
-                className={"order"}
-              >
-                Price
-              </Button>
-              <Button
-                variant={"contained"}
-                color={"secondary"}
-                className={"order"}
-              >
-                Views
-              </Button>
-            </Stack>
-          </Stack>
-
-          <Stack className={"list-category-section"}>
-            <Stack className={"product-category"}>
-              <div className={"category-main"}>
-                <Button variant={"contained"} color={"secondary"}>
-                  Other
-                </Button>
-                <Button variant={"contained"} color={"secondary"}>
-                  Dessert
-                </Button>
-                <Button variant={"contained"} color={"secondary"}>
-                  Drink
-                </Button>
-                <Button variant={"contained"} color={"secondary"}>
-                  Salad
-                </Button>
-                <Button variant={"contained"} color={"primary"}>
-                  Dish
-                </Button>
-              </div>
-            </Stack>
-
-            <Stack className={"product-wrapper"}>
-              {products.length !== 0 ? (
-                products.map((product, index) => {
-                  return (
-                    <Stack key={index} className={"product-card"}>
-                      <Stack
-                        className={"product-img"}
-                        sx={{ backgroundImage: `url(${product.imagePath})` }}
-                      >
-                        <div className={"product-sale"}>Normal size</div>
-                        <Button className={"shop-btn"}>
-                          <img
-                            src={"/icons/shopping-cart.svg"}
-                            style={{ display: "flex" }}
-                          />
-                        </Button>
-                        <Button className={"view-btn"} sx={{ right: "36px" }}>
-                          <Badge badgeContent={20} color="secondary">
-                            <RemoveRedEyeIcon
-                              sx={{
-                                color: true ? "gray" : "white",
-                              }}
-                            />
-                          </Badge>
-                        </Button>
-                      </Stack>
-                      <Box className={"product-desc"}>
-                        <span className={"product-title"}>
-                          {product.productName}
-                        </span>
-                        <div className={"product-desc"}>
-                          <MonetizationOnIcon />
-                          {12}
-                        </div>
-                      </Box>
-                    </Stack>
-                  );
-                })
-              ) : (
-                <Box className="no-data">Products are not available!</Box>
-              )}
-            </Stack>
-          </Stack>
-
-          <Stack className={"pagination-section"}>
-            <Pagination
-              count={3}
-              page={1}
-              renderItem={(item) => (
-                <PaginationItem
-                  slots={{
-                    previous: ArrowBackIcon,
-                    next: ArrowForwardIcon,
-                  }}
-                  {...item}
-                  color={"secondary"}
-                />
-              )}
+          <form className="shop-search" role="search" onSubmit={handleSearch}>
+            <input
+              type="search"
+              value={searchInput}
+              onChange={(event) => setSearchInput(event.target.value)}
+              placeholder="Search products"
+              aria-label="Search products"
             />
-          </Stack>
-        </Stack>
-      </Container>
+            <button type="submit" aria-label="Search">
+              <SearchIcon />
+            </button>
+          </form>
+        </header>
 
-      <div className={"brands-logo"}>
-        <Container className={"family-brands"}>
-          <Box className={"category-title"}>Our Family Brands</Box>
-          <Stack className={"brand-list"}>
-            <Box className={"review-box"}>
-              <img src={"/img/gurme.webp"} />
-            </Box>
-            <Box className={"review-box"}>
-              <img src={"/img/seafood.webp"} />
-            </Box>
-            <Box className={"review-box"}>
-              <img src={"/img/doner.webp"} />
-            </Box>
-            <Box className={"review-box"}>
-              <img src={"/img/sweets.webp"} />
-            </Box>
-          </Stack>
-        </Container>
-      </div>
+        <nav className="shop-category-tabs" aria-label="Product categories">
+          {categories.map((category) => (
+            <button
+              type="button"
+              key={category.value}
+              className={
+                activeCategory === category.value ? "is-selected" : undefined
+              }
+              aria-pressed={activeCategory === category.value}
+              onClick={() => handleCategoryChange(category.value)}
+            >
+              {category.label}
+            </button>
+          ))}
+        </nav>
 
-      <div className={"address"}>
-        <Container>
-          <Stack className={"address-area"}>
-            <Box className={"title"}>Our address</Box>
-            <iframe
-              style={{ marginTop: "60px" }}
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d96326.03685561026!2d28.92022666528895!3d41.02112846139867!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14cab82bea99445f%3A0x6ed7f4baceb4476c!2sMaiden&#39;s%20Tower!5e0!3m2!1sen!2skr!4v1757106097524!5m2!1sen!2skr"
-              width="1320"
-              height="500"
-              referrerPolicy="no-referrer-when-downgrade"
-            ></iframe>
-          </Stack>
-        </Container>
+        <div className="shop-filter-row">
+          {isClothesCategory && (
+            <div className="shop-gender-filter" aria-label="Filter by gender">
+              {genderOptions.map((gender) => (
+                <button
+                  type="button"
+                  key={gender}
+                  className={genderFilter === gender ? "is-selected" : undefined}
+                  aria-pressed={genderFilter === gender}
+                  onClick={() => setGenderFilter(gender)}
+                >
+                  {gender}
+                </button>
+              ))}
+            </div>
+          )}
+
+          <label className="shop-sort-control">
+            <span>Sort by</span>
+            <select
+              value={sortBy}
+              onChange={(event) => setSortBy(event.target.value as SortOption)}
+            >
+              <option value="newest">Newest</option>
+              <option value="cheapest">Cheapest</option>
+              <option value="popular">Popular</option>
+            </select>
+          </label>
+        </div>
+
+        <div className="shop-results-summary" aria-live="polite">
+          <span>{visibleProducts.length} products</span>
+          {cartIds.length > 0 && <span>Cart · {cartIds.length}</span>}
+        </div>
+
+        {visibleProducts.length > 0 ? (
+          <div className="shop-product-grid">
+            {visibleProducts.map((product) => {
+              const isNew = newArrivalIds.has(product._id);
+              const isLimited = !isNew && product.productLeftCount <= 10;
+              const isWishlisted = wishlistIds.includes(product._id);
+              const cartQuantity = cartIds.filter((id) => id === product._id).length;
+
+              return (
+                <article className="shop-product-card" key={product._id}>
+                  <div className="shop-product-image-wrap">
+                    {product.productImages?.[0] ? (
+                      <img
+                        className="shop-product-image"
+                        src={`${process.env.PUBLIC_URL}${product.productImages[0]}`}
+                        alt={product.productName}
+                        loading="lazy"
+                        onError={(event) => {
+                          event.currentTarget.style.visibility = "hidden";
+                        }}
+                      />
+                    ) : (
+                      <div className="shop-product-image-placeholder">ATHLEX</div>
+                    )}
+
+                    {(isNew || isLimited) && (
+                      <span className="shop-product-badge">
+                        {isNew ? "New" : "Limited"}
+                      </span>
+                    )}
+
+                    <button
+                      type="button"
+                      className={`shop-icon-button shop-wishlist-button${
+                        isWishlisted ? " is-active" : ""
+                      }`}
+                      aria-label={
+                        isWishlisted
+                          ? `Remove ${product.productName} from wishlist`
+                          : `Add ${product.productName} to wishlist`
+                      }
+                      aria-pressed={isWishlisted}
+                      onClick={() => toggleWishlist(product._id)}
+                    >
+                      {isWishlisted ? <FavoriteIcon /> : <FavoriteBorderIcon />}
+                    </button>
+
+                    <button
+                      type="button"
+                      className={`shop-icon-button shop-cart-button${
+                        cartQuantity > 0 ? " is-added" : ""
+                      }`}
+                      aria-label={`Add ${product.productName} to cart`}
+                      title={
+                        cartQuantity > 0
+                          ? `${cartQuantity} in cart — add another`
+                          : "Add to cart"
+                      }
+                      onClick={() => addToCart(product._id)}
+                    >
+                      {cartQuantity > 0 ? <CheckIcon /> : <AddShoppingCartIcon />}
+                      {cartQuantity > 0 && (
+                        <span className="shop-cart-quantity">{cartQuantity}</span>
+                      )}
+                    </button>
+                  </div>
+
+                  <div className="shop-product-info">
+                    <span className="shop-product-category">
+                      {getCategoryLabel(product.productCollection)}
+                    </span>
+                    <h2>{product.productName}</h2>
+                    <div className="shop-product-meta">
+                      <span>{formatProductMeasure(product)}</span>
+                      <strong>${product.productPrice.toFixed(2)}</strong>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        ) : (
+          <div className="shop-empty-state">
+            <h2>No products found</h2>
+            <p>Try another search or clear your filters.</p>
+            <button type="button" onClick={clearFilters}>
+              Clear filters
+            </button>
+          </div>
+        )}
       </div>
-    </div>
+    </main>
   );
 }

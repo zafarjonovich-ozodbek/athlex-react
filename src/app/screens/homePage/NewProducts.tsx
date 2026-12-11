@@ -8,7 +8,7 @@ import { Product } from "../../lib/types/product";
 
 const mockDate = new Date("2026-12-01T00:00:00.000Z");
 
-const mockNewArrivals: Product[] = [
+export const mockNewArrivals: Product[] = [
   {
     _id: "mock-new-training-tee",
     productStatus: ProductStatus.PROCESS,

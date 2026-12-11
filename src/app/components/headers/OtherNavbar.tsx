@@ -1,17 +1,25 @@
 // COOMMON component = usebl component
 import { Box, Button, Container, Stack } from "@mui/material";
-import { NavLink } from "react-router-dom"; //@ts-ignore
+import { NavLink, useLocation } from "react-router-dom"; //@ts-ignore
 import Basket from "./Basket";
 
 export default function OtherNavbar() {
   const authMember = null;
+  const isShopPage = useLocation().pathname.startsWith("/products");
+
   return (
-    <div className="other-navbar">
+    <div className={`other-navbar${isShopPage ? " other-navbar-shop" : ""}`}>
       <Container className="navbar-container">
         <Stack className="menu">
           <Box>
             <NavLink to="/">
-              {/* <img className="brand-logo" src="/icons/burak.svg" /> */}
+              {isShopPage && (
+                <img
+                  className="brand-logo"
+                  src="/icons/athlex-logo.svg"
+                  alt="Athlex home"
+                />
+              )}
             </NavLink>
           </Box>
           <Stack className="links">

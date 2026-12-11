@@ -16,7 +16,11 @@ function App() {
   console.log("Locaiton:", location);
   return (
     <>
-      {location.pathname === "/" ? <HomeNavbar /> : <OtherNavbar />}
+      {location.pathname === "/" ? (
+        <HomeNavbar />
+      ) : location.pathname.startsWith("/products") ? null : (
+        <OtherNavbar />
+      )}
       <Switch>
         {" "}
         {/* SWITCH - page'lar orasida otish imkonini beradi*/}
