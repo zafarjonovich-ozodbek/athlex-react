@@ -12,7 +12,6 @@ import { useDispatch } from "react-redux";
 import { setBestSellers, setNewProducts } from "./slice";
 import { Product } from "../../lib/types/product";
 import ProductService from "../../services/ProductService";
-import { ProductCollection } from "../../lib/enums/product.enum";
 
 const actionDispatch = (dispatch: Dispatch) => ({
   setBestSellers: (data: Product[]) => dispatch(setBestSellers(data)),
@@ -31,7 +30,6 @@ export default function HomePage() {
         page: 1,
         limit: 4,
         order: "productViews",
-        productCollection: ProductCollection.CLOTHES,
       })
       .then((data) => {
         setBestSellers(data);

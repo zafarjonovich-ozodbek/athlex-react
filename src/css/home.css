@@ -145,6 +145,227 @@
 .home-product-info strong { font-size: 14px; white-space: nowrap; }
 .home-empty-state { padding: 35px 24px; border-radius: var(--athlex-radius); background: var(--athlex-soft-gray); color: var(--athlex-muted); font-size: 14px; text-align: center; }
 
+/* Backend-driven New Arrivals and Best Sellers cards */
+.homepage .new-products-frame,
+.homepage .popular-dishes-frame {
+  padding: 58px 24px 66px;
+  background: var(--athlex-paper);
+}
+
+.homepage .new-products-frame > .MuiContainer-root,
+.homepage .popular-dishes-frame > .MuiContainer-root {
+  max-width: 1240px;
+}
+
+.homepage .new-products-frame .main,
+.homepage .popular-dishes-frame .popular-section {
+  width: 100%;
+  margin: 0 auto;
+}
+
+.homepage .home-product-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.homepage .home-product-kicker {
+  display: block;
+  margin-bottom: 9px;
+  color: var(--athlex-muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.homepage .new-products-frame .category-title,
+.homepage .popular-dishes-frame .category-title {
+  margin: 0;
+  color: var(--athlex-ink);
+  font-size: clamp(28px, 3vw, 36px);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+}
+
+.homepage .home-products-view-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 3px;
+  border-bottom: 1px solid currentColor;
+  color: var(--athlex-ink);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.homepage .new-products-frame .cards-frame,
+.homepage .popular-dishes-frame .cards-frame {
+  display: grid !important;
+  width: 100%;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: start;
+  gap: 16px;
+}
+
+.homepage .home-backend-product-link {
+  display: block;
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.homepage .new-products-frame .card,
+.homepage .popular-dishes-frame .card {
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: var(--athlex-radius);
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  box-sizing: border-box;
+}
+
+.homepage .new-products-frame .card img,
+.homepage .popular-dishes-frame .card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.homepage .new-products-frame .product-detail {
+  min-height: 70px;
+  padding: 13px 0 0;
+  border: 0;
+  background: transparent;
+}
+
+.homepage .new-products-frame .product-info-row,
+.homepage .popular-dishes-frame .product-info-row {
+  width: 100%;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.homepage .new-products-frame .product-detail .title,
+.homepage .popular-dishes-frame .product-detail .title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--athlex-ink);
+  font-size: 15px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.homepage .new-products-frame .product-detail .price,
+.homepage .popular-dishes-frame .product-detail .price {
+  flex: 0 0 auto;
+  color: var(--athlex-ink);
+  font-size: 14px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.homepage .new-products-frame .product-detail .product-measure,
+.homepage .popular-dishes-frame .product-detail .product-measure {
+  margin-top: 5px;
+  color: var(--athlex-muted);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.homepage .new-products-frame .card .MuiAspectRatio-root,
+.homepage .popular-dishes-frame .card .MuiAspectRatio-root {
+  --AspectRatio-paddingBottom: 116.3% !important;
+  overflow: hidden;
+  border-radius: var(--athlex-radius);
+  background: var(--athlex-soft-gray);
+}
+
+.homepage .new-products-frame .card img,
+.homepage .popular-dishes-frame .card img {
+  transition: transform 240ms ease;
+}
+
+.homepage .new-products-frame .card:hover img,
+.homepage .popular-dishes-frame .card:hover img {
+  transform: scale(1.025);
+}
+
+.homepage .cards-frame .no-data {
+  grid-column: 1 / -1;
+  color: var(--athlex-muted);
+  font-size: 14px;
+}
+
+.home-product-image-placeholder {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  background: var(--athlex-soft-gray);
+  color: var(--athlex-muted);
+  font-size: 16px;
+  font-weight: 750;
+  letter-spacing: 0.14em;
+}
+
+@media (max-width: 680px) {
+  .homepage .new-products-frame .cards-frame,
+  .homepage .popular-dishes-frame .cards-frame {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .homepage .new-products-frame,
+  .homepage .popular-dishes-frame {
+    padding: 46px 16px 52px;
+  }
+
+  .homepage .new-products-frame .cards-frame,
+  .homepage .popular-dishes-frame .cards-frame {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .homepage .home-product-heading {
+    align-items: end;
+    gap: 12px;
+  }
+
+  .homepage .home-products-view-all {
+    font-size: 12px;
+  }
+
+  .homepage .new-products-frame .product-detail .title,
+  .homepage .popular-dishes-frame .product-detail .title {
+    font-size: 12px;
+  }
+
+  .homepage .new-products-frame .product-detail .price,
+  .homepage .popular-dishes-frame .product-detail .price {
+    font-size: 11px;
+  }
+
+  .homepage .new-products-frame .product-detail .product-measure,
+  .homepage .popular-dishes-frame .product-detail .product-measure {
+    font-size: 10px;
+  }
+}
+
 /* Statistics */
 .static-frame { padding: 46px 0; background: var(--athlex-stat-surface); color: var(--athlex-paper); }
 .static-frame .info { display: flex; flex-direction: row; align-items: center; justify-content: space-between; gap: 20px; }

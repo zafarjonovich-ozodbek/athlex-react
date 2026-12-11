@@ -1,7 +1,6 @@
 import React, { FormEvent, useEffect, useState } from "react";
 import { ProductCollection, ProductSize } from "../../lib/enums/product.enum"; //@ts-ignore
 import { Product } from "../../lib/types/product";
-import ProductService from "../../services/ProductService";
 import SearchIcon from "@mui/icons-material/Search";
 import FavoriteIcon from "@mui/icons-material/Favorite";
 import FavoriteBorderIcon from "@mui/icons-material/FavoriteBorder";
@@ -12,7 +11,9 @@ import { Dispatch } from "@reduxjs/toolkit"; //@ts-ignore
 import { setProducts } from "./slice";
 import { createSelector } from "reselect";
 import { retrieveProducts } from "./selector";
-import { useDispatch, useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux"; //@ts-ignore
+import ProductService from "../../services/ProductService";
+import { serverApi } from "../../lib/config";
 
 /** REDUX SLICE & SELECTOR */
 const actionDispatch = (dispatch: Dispatch) => ({
@@ -320,7 +321,7 @@ export default function Products() {
                     {product.productImages?.[0] ? (
                       <img
                         className="shop-product-image"
-                        src={`${process.env.PUBLIC_URL}${product.productImages[0]}`}
+                        src={`${serverApi.replace(/\/+$/, "")}/${product.productImages[0].replace(/^\/+/, "")}`}
                         alt={product.productName}
                         loading="lazy"
                         onError={(event) => {

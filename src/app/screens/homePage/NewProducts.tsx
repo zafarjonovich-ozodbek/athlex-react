@@ -1,12 +1,11 @@
 import React from "react";
 import { Box, Container, Stack } from "@mui/material";
+import { Link } from "react-router-dom";
 import AspectRatio from "@mui/joy/AspectRatio";
 import Card from "@mui/joy/Card";
 import CardOverflow from "@mui/joy/CardOverflow";
 import Typography from "@mui/joy/Typography";
 import { CssVarsProvider } from "@mui/joy/styles";
-import VisibilityIcon from "@mui/icons-material/Visibility";
-import Divider from "../../components/divider";
 
 import { useSelector } from "react-redux";
 import { createSelector } from "reselect";
@@ -29,66 +28,62 @@ export default function NewProducts() {
     <div className={"new-products-frame"}>
       <Container>
         <Stack className={"main"}>
-          <Box className={"category-title"}>New Arrivals</Box>
+          <div className="home-product-heading">
+            <div>
+              <span className="home-product-kicker">Just landed</span>
+              <Box className={"category-title"}>New arrivals</Box>
+            </div>
+            <Link className="home-products-view-all" to="/products">
+              View all <span aria-hidden="true">↗</span>
+            </Link>
+          </div>
           <Stack className={"cards-frame"}>
             <CssVarsProvider>
               {newProducts.length !== 0 ? (
                 newProducts.map((product: Product) => {
                   const imagePath = product.productImages[0] // product.productImage'larni 1-img ni olib berish
-                    ? `${serverApi}/${product.productImages[0]}`
+                    ? `${serverApi.replace(/\/+$/, "")}/${product.productImages[0].replace(/^\/+/, "")}`
                     : undefined;
 
                   const sizeVolume =
-                    product.productCollection === ProductCollection.EQUIPMENT ||
-                    ProductCollection.SUPPLEMENT
-                      ? product.productVolume + " g"
-                      : product.productSize + "size";
+                    product.productCollection === ProductCollection.SUPPLEMENT &&
+                    product.productVolume > 0
+                      ? `${product.productVolume} g`
+                      : product.productSize;
 
                   return (
-                    <Card
+                    <Link
+                      className="home-backend-product-link"
+                      to={`/products/${product._id}`}
                       key={product._id}
-                      variant="outlined"
-                      className={"card"}
                     >
-                      <CardOverflow>
-                        <div className="product-sale">{sizeVolume}</div>
-                        <AspectRatio ratio="1">
-                          <img src={imagePath} alt="" />
-                        </AspectRatio>
-                      </CardOverflow>
+                      <Card variant="outlined" className="card">
+                        <CardOverflow>
+                          <AspectRatio ratio="0.86">
+                            <img src={imagePath} alt={product.productName} />
+                          </AspectRatio>
+                        </CardOverflow>
 
-                      <CardOverflow variant="soft" className="product-detail">
-                        <Stack className="info">
-                          <Stack flexDirection={"row"}>
-                            <Typography
-                              className={"title"}
-                              sx={{
-                                display: "block",
-                                overflow: "hidden",
-                                textOverflow: "ellipsis",
-                                whiteSpace: "nowrap",
-                                marginRight: "10px",
-                              }}
-                              noWrap
+                        <CardOverflow variant="soft" className="product-detail">
+                          <Stack className="info">
+                            <Stack
+                              className="product-info-row"
+                              flexDirection={"row"}
                             >
-                              {product.productName}
-                            </Typography>
-                            <Divider width="2" height="24" bg="#d9d9d9" />
-                            <Typography className={"price"}>
-                              ${product.productPrice}
-                            </Typography>
-                          </Stack>
-                          <Stack>
-                            <Typography className={"views"}>
-                              {product.productViews}
-                              <VisibilityIcon
-                                sx={{ fontSize: 20, marginLeft: "5px" }}
-                              />
+                              <Typography className="title" noWrap>
+                                {product.productName}
+                              </Typography>
+                              <Typography className="price">
+                                ${product.productPrice.toFixed(2)}
+                              </Typography>
+                            </Stack>
+                            <Typography className="product-measure">
+                              {sizeVolume}
                             </Typography>
                           </Stack>
-                        </Stack>
-                      </CardOverflow>
-                    </Card>
+                        </CardOverflow>
+                      </Card>
+                    </Link>
                   );
                 })
               ) : (
