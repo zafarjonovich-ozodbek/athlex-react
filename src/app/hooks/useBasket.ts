@@ -4,6 +4,7 @@ import { Product } from "../lib/types/product";
 import { CartItem } from "../lib/types/search";
 import { AppDispatch, RootState } from "../store";
 import ProductService from "../services/ProductService";
+import { sweetErrorHandling } from "../lib/sweetAlert";
 import {
   addCartItem,
   clearCart,
@@ -51,6 +52,7 @@ export default function useBasket() {
       })
       .catch((error) => {
         console.error("Could not restore saved basket:", error);
+        void sweetErrorHandling(error, "Unable to restore your saved basket right now.");
       })
       .finally(() => {
         legacyRestoreInFlight = null;

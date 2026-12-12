@@ -11,6 +11,7 @@ import { Link } from "react-router-dom";
 import ProductService from "../../services/ProductService";
 import { serverApi } from "../../lib/config";
 import useBasket from "../../hooks/useBasket";
+import { sweetErrorHandling } from "../../lib/sweetAlert";
 
 type CategoryFilter = "ALL" | ProductCollection;
 type GenderFilter = "All" | "Male" | "Female" | "Unisex";
@@ -119,7 +120,10 @@ export default function Products() {
         defaultProducts.current = uniqueProducts;
         if (!activeSearch.current.trim()) setProducts(uniqueProducts);
       })
-      .catch((error) => console.error("Could not load shop products:", error));
+      .catch((error) => {
+        console.error("Could not load shop products:", error);
+        void sweetErrorHandling(error, "Unable to load products right now.");
+      });
   }, []);
 
   useEffect(() => {
@@ -154,6 +158,7 @@ export default function Products() {
         .catch((error) => {
           if (requestId === searchRequestId.current) {
             console.error("Could not search shop products:", error);
+            void sweetErrorHandling(error, "Unable to search products right now.");
           }
         });
     }, 300);

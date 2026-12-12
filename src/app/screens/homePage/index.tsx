@@ -12,6 +12,7 @@ import { useDispatch } from "react-redux";
 import { setBestSellers, setNewProducts } from "./slice";
 import { Product } from "../../lib/types/product";
 import ProductService from "../../services/ProductService";
+import { sweetErrorHandling } from "../../lib/sweetAlert";
 
 const actionDispatch = (dispatch: Dispatch) => ({
   setBestSellers: (data: Product[]) => dispatch(setBestSellers(data)),
@@ -34,7 +35,10 @@ export default function HomePage() {
       .then((data) => {
         setBestSellers(data);
       })
-      .catch((err) => console.error(err));
+      .catch((err) => {
+        console.error(err);
+        void sweetErrorHandling(err, "Unable to load popular products right now.");
+      });
 
     product
       .getProducts({
@@ -46,7 +50,10 @@ export default function HomePage() {
       .then((data) => {
         setNewProducts(data); // Slice: Store'ga yuklandi
       })
-      .catch((err) => console.error(err));
+      .catch((err) => {
+        console.error(err);
+        void sweetErrorHandling(err, "Unable to load new products right now.");
+      });
   }, [dispatch]);
 
   return (

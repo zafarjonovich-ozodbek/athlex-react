@@ -15,6 +15,7 @@ import MemberService from "../../services/MemberService";
 import { setAdmin, setChosenProduct } from "./slice";
 import { retrieveAdmin, retrieveChosenProduct } from "./selector";
 import useBasket from "../../hooks/useBasket";
+import { sweetErrorHandling } from "../../lib/sweetAlert";
 
 const chosenProductRetriever = createSelector(
   retrieveChosenProduct,
@@ -77,6 +78,7 @@ export default function ChosenProduct() {
       })
       .catch((error) => {
         console.error("Could not load product details:", error);
+        void sweetErrorHandling(error, "Unable to load this product right now.");
       })
       .finally(() => {
         if (isCurrent) setIsLoading(false);

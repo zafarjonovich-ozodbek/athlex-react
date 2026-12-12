@@ -7,13 +7,24 @@ import UserPage from "./screens/userPage";
 import OtherNavbar from "./components/headers/OtherNavbar";
 import HomeNavbar from "./components/headers/HomeNavbar";
 import Footer from "./components/footer"; //@ts-ignore
-import "../css/app.css"; //@ts-ignore
-import "../css/navbar.css";
 import HelpPage from "./screens/helpPage";
+import AuthenticationModal from "./components/auth"; //@ts-ignore
+import "../css/app.css"; //@ts-ignore
+import "../css/navbar.css"; //@ts-ignore
+import "../css/footer.css";
+import { useState } from "react";
 
 function App() {
   const location = useLocation();
   console.log("Locaiton:", location);
+  const [signupOpen, setSignupOpen] = useState<boolean>(false);
+  const [loginOpen, setLoginOpen] = useState<boolean>(false);
+
+  /** HANDLERS */
+
+  const handleSignupClose = () => setSignupOpen(false);
+  const handleLoginClose = () => setLoginOpen(false);
+
   return (
     <>
       {location.pathname === "/" ? (
@@ -43,6 +54,13 @@ function App() {
         </Route>
       </Switch>
       <Footer />
+
+      <AuthenticationModal
+        signupOpen={signupOpen}
+        loginOpen={loginOpen}
+        handleLoginClose={handleLoginClose}
+        handleSignupClose={handleSignupClose}
+      />
     </>
   );
 }

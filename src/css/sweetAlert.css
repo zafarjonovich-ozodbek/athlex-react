@@ -1,0 +1,67 @@
+.athlex-alert-popup {
+  width: min(92vw, 440px) !important;
+  padding: 28px !important;
+  border: 1px solid #dce3e8 !important;
+  border-radius: 18px !important;
+  font-family: Inter, "Helvetica Neue", Arial, sans-serif !important;
+}
+
+.athlex-alert-title {
+  color: #252b30 !important;
+  font-size: 21px !important;
+  font-weight: 700 !important;
+  letter-spacing: -.025em !important;
+}
+
+.athlex-alert-message {
+  color: #7b858e !important;
+  font-size: 14px !important;
+  line-height: 1.6 !important;
+}
+
+.athlex-alert-confirm,
+.athlex-alert-cancel {
+  min-width: 100px !important;
+  min-height: 42px !important;
+  margin: 6px !important;
+  padding: 0 17px !important;
+  border: 0 !important;
+  border-radius: 9px !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  transition: background-color 160ms ease, transform 160ms ease !important;
+}
+
+.athlex-alert-confirm {
+  background: #c5e3b5 !important;
+  color: #252b30 !important;
+}
+
+.athlex-alert-confirm:hover { background: #b5d8a2 !important; transform: translateY(-1px); }
+.athlex-alert-cancel { background: #dce3e8 !important; color: #252b30 !important; }
+.athlex-alert-cancel:hover { background: #cdd7de !important; transform: translateY(-1px); }
+
+.athlex-alert-popup .swal2-icon.swal2-error { border-color: #c78383 !important; color: #b96b6b !important; }
+.athlex-alert-popup .swal2-icon.swal2-warning,
+.athlex-alert-popup .swal2-icon.swal2-question { border-color: #9ab287 !important; color: #718d60 !important; }
+.athlex-alert-popup .swal2-icon.swal2-success { border-color: #9ab287 !important; color: #718d60 !important; }
+
+.athlex-alert-toast {
+  border: 1px solid #dce3e8 !important;
+  border-radius: 12px !important;
+  background: #f4f6f7 !important;
+  color: #252b30 !important;
+  font-family: Inter, "Helvetica Neue", Arial, sans-serif !important;
+  box-shadow: 0 8px 24px rgba(37, 43, 48, .12) !important;
+}
+
+.athlex-alert-toast-title {
+  color: #252b30 !important;
+  font-size: 13px !important;
+  font-weight: 650 !important;
+}
+
+@media (max-width: 480px) {
+  .athlex-alert-popup { padding: 22px 18px !important; }
+  .athlex-alert-title { font-size: 19px !important; }
+}

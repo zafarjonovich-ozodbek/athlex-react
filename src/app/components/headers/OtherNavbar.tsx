@@ -15,6 +15,7 @@ export default function OtherNavbar() {
       style={
         isHelpPage
           ? {
+              //@ts-ignore
               backgroundImage: `url(${process.env.PUBLIC_URL}/img/home-navbar-img.jpeg)`,
             }
           : undefined
