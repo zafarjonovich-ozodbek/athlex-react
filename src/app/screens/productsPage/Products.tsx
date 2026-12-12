@@ -1,4 +1,4 @@
-import React, { FormEvent, useEffect, useState } from "react";
+import React, { FormEvent, useEffect, useRef, useState } from "react";
 import { ProductCollection, ProductSize } from "../../lib/enums/product.enum"; //@ts-ignore
 import { Product } from "../../lib/types/product";
 import SearchIcon from "@mui/icons-material/Search";
@@ -6,6 +6,7 @@ import FavoriteIcon from "@mui/icons-material/Favorite";
 import FavoriteBorderIcon from "@mui/icons-material/FavoriteBorder";
 import AddShoppingCartIcon from "@mui/icons-material/AddShoppingCart";
 import CheckIcon from "@mui/icons-material/Check";
+import { Link } from "react-router-dom";
 
 import { Dispatch } from "@reduxjs/toolkit"; //@ts-ignore
 import { setProducts } from "./slice";
@@ -98,7 +99,9 @@ export default function Products() {
   const [genderFilter, setGenderFilter] = useState<GenderFilter>("All");
   const [sortBy, setSortBy] = useState<SortOption>("newest");
   const [searchInput, setSearchInput] = useState("");
-  const [appliedSearch, setAppliedSearch] = useState("");
+  const defaultProducts = useRef<Product[]>([]);
+  const searchRequestId = useRef(0);
+  const activeSearch = useRef("");
   const [wishlistIds, setWishlistIds] = useState<string[]>(() =>
     readStoredIds(WISHLIST_STORAGE_KEY),
   );
@@ -118,29 +121,60 @@ export default function Products() {
   );
 
   useEffect(() => {
-    let isCurrent = true;
-
     new ProductService()
       .getProducts({ page: 1, limit: 100, order: "productViews" })
       .then((fetchedProducts) => {
-        if (!isCurrent) return;
-
-        setProducts(
-          Array.from(
-            new Map<string, Product>(
-              fetchedProducts.map(
-                (product) => [product._id, product] as [string, Product],
-              ),
-            ).values(),
-          ),
+        const uniqueProducts = Array.from(
+          new Map<string, Product>(
+            fetchedProducts.map(
+              (product) => [product._id, product] as [string, Product],
+            ),
+          ).values(),
         );
+        defaultProducts.current = uniqueProducts;
+        if (!activeSearch.current.trim()) setProducts(uniqueProducts);
       })
       .catch((error) => console.error("Could not load shop products:", error));
-
-    return () => {
-      isCurrent = false;
-    };
   }, []);
+
+  useEffect(() => {
+    const requestId = ++searchRequestId.current;
+    const query = searchInput.trim();
+
+    if (!query) {
+      setProducts(defaultProducts.current);
+      return;
+    }
+
+    const timeoutId = window.setTimeout(() => {
+      new ProductService()
+        .getProducts({
+          page: 1,
+          limit: 100,
+          order: "productViews",
+          search: query,
+        })
+        .then((fetchedProducts) => {
+          if (requestId !== searchRequestId.current) return;
+          setProducts(
+            Array.from(
+              new Map<string, Product>(
+                fetchedProducts.map(
+                  (product) => [product._id, product] as [string, Product],
+                ),
+              ).values(),
+            ),
+          );
+        })
+        .catch((error) => {
+          if (requestId === searchRequestId.current) {
+            console.error("Could not search shop products:", error);
+          }
+        });
+    }, 300);
+
+    return () => window.clearTimeout(timeoutId);
+  }, [searchInput]);
 
   useEffect(() => {
     persistStoredIds(WISHLIST_STORAGE_KEY, wishlistIds);
@@ -151,8 +185,6 @@ export default function Products() {
   }, [cartIds]);
 
   const isClothesCategory = activeCategory === ProductCollection.CLOTHES;
-  const normalizedSearch = appliedSearch.trim().toLowerCase();
-
   const visibleProducts = products
     .filter((product) => {
       const matchesCategory =
@@ -165,8 +197,8 @@ export default function Products() {
       ]
         .join(" ")
         .toLowerCase();
-      const matchesSearch =
-        !normalizedSearch || searchableText.includes(normalizedSearch);
+      const matchesSearch = !searchInput.trim() ||
+        searchableText.includes(searchInput.trim().toLowerCase());
 
       // Existing product records have no gender field; apparel is unisex by default.
       const productGender: GenderFilter = "Unisex";
@@ -197,11 +229,6 @@ export default function Products() {
       );
     });
 
-  const handleSearch = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    setAppliedSearch(searchInput);
-  };
-
   const handleCategoryChange = (category: CategoryFilter) => {
     setActiveCategory(category);
     setGenderFilter("All");
@@ -227,7 +254,6 @@ export default function Products() {
     setGenderFilter("All");
     setSortBy("newest");
     setSearchInput("");
-    setAppliedSearch("");
   };
 
   return (
@@ -238,11 +264,14 @@ export default function Products() {
           <h1>Products</h1>
           <p>Browse everything — from apparel to sports nutrition</p>
 
-          <form className="shop-search" role="search" onSubmit={handleSearch}>
+          <form className="shop-search" role="search" onSubmit={(event: FormEvent<HTMLFormElement>) => event.preventDefault()}>
             <input
               type="search"
               value={searchInput}
-              onChange={(event) => setSearchInput(event.target.value)}
+              onChange={(event) => {
+                activeSearch.current = event.target.value;
+                setSearchInput(event.target.value);
+              }}
               placeholder="Search products"
               aria-label="Search products"
             />
@@ -319,19 +348,31 @@ export default function Products() {
                 <article className="shop-product-card" key={product._id}>
                   <div className="shop-product-image-wrap">
                     {product.productImages?.[0] ? (
-                      <img
-                        className="shop-product-image"
-                        src={`${serverApi.replace(/\/+$/, "")}/${product.productImages[0].replace(/^\/+/, "")}`}
-                        alt={product.productName}
-                        loading="lazy"
-                        onError={(event) => {
-                          event.currentTarget.style.visibility = "hidden";
-                        }}
-                      />
+                      <Link
+                        className="shop-product-image-link"
+                        to={`/products/${product._id}`}
+                        aria-label={`View ${product.productName}`}
+                      >
+                        <img
+                          className="shop-product-image"
+                          src={`${serverApi.replace(/\/+$/, "")}/${product.productImages[0].replace(/^\/+/, "")}`}
+                          alt={product.productName}
+                          loading="lazy"
+                          onError={(event) => {
+                            event.currentTarget.style.visibility = "hidden";
+                          }}
+                        />
+                      </Link>
                     ) : (
-                      <div className="shop-product-image-placeholder">
-                        ATHLEX
-                      </div>
+                      <Link
+                        className="shop-product-image-link"
+                        to={`/products/${product._id}`}
+                        aria-label={`View ${product.productName}`}
+                      >
+                        <div className="shop-product-image-placeholder">
+                          ATHLEX
+                        </div>
+                      </Link>
                     )}
 
                     {(isNew || isLimited) && (
@@ -386,7 +427,14 @@ export default function Products() {
                     <span className="shop-product-category">
                       {getCategoryLabel(product.productCollection)}
                     </span>
-                    <h2>{product.productName}</h2>
+                    <h2>
+                      <Link
+                        className="shop-product-name-link"
+                        to={`/products/${product._id}`}
+                      >
+                        {product.productName}
+                      </Link>
+                    </h2>
                     <div className="shop-product-meta">
                       <span>{formatProductMeasure(product)}</span>
                       <strong>${product.productPrice.toFixed(2)}</strong>
