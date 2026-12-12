@@ -13,12 +13,21 @@ import "../css/app.css"; //@ts-ignore
 import "../css/navbar.css"; //@ts-ignore
 import "../css/footer.css";
 import { useState } from "react";
+import { Member } from "./lib/types/member";
 
 function App() {
   const location = useLocation();
   console.log("Locaiton:", location);
   const [signupOpen, setSignupOpen] = useState<boolean>(false);
   const [loginOpen, setLoginOpen] = useState<boolean>(false);
+  const [authMember, setAuthMember] = useState<Member | null>(() => {
+    try {
+      const savedMember = localStorage.getItem("memberData");
+      return savedMember ? (JSON.parse(savedMember) as Member) : null;
+    } catch {
+      return null;
+    }
+  });
 
   /** HANDLERS */
 
@@ -28,16 +37,28 @@ function App() {
   return (
     <>
       {location.pathname === "/" ? (
-        <HomeNavbar />
+        <HomeNavbar
+          authMember={authMember}
+          onSignupOpen={() => setSignupOpen(true)}
+          setLoginOpen={setLoginOpen}
+        />
       ) : location.pathname.startsWith("/products") ? null : (
-        <OtherNavbar />
+        <OtherNavbar
+          authMember={authMember}
+          onSignupOpen={() => setSignupOpen(true)}
+          setLoginOpen={setLoginOpen}
+        />
       )}
       <Switch>
         {" "}
         {/* SWITCH - page'lar orasida otish imkonini beradi*/}
         <Route path="/products">
           {/* ROUTE - ozini ichidagi component'ga jonatib beradi */}
-          <ProductsPage />
+          <ProductsPage
+            authMember={authMember}
+            onSignupOpen={() => setSignupOpen(true)}
+            setLoginOpen={setLoginOpen}
+          />
         </Route>
         <Route path="/orders">
           <OrdersPage />
@@ -60,6 +81,8 @@ function App() {
         loginOpen={loginOpen}
         handleLoginClose={handleLoginClose}
         handleSignupClose={handleSignupClose}
+        setAuthMember={setAuthMember}
+        setLoginOpen={setLoginOpen}
       />
     </>
   );

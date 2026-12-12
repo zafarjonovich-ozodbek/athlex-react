@@ -2,9 +2,19 @@
 import { Box, Button, Container, Stack } from "@mui/material";
 import { NavLink, useLocation } from "react-router-dom"; //@ts-ignore
 import Basket from "./Basket";
+import { Member } from "../../lib/types/member";
 
-export default function OtherNavbar() {
-  const authMember = null;
+interface OtherNavbarProps {
+  authMember?: Member | null;
+  onSignupOpen?: () => void;
+  setLoginOpen: (open: boolean) => void;
+}
+
+export default function OtherNavbar({
+  authMember = null,
+  onSignupOpen,
+  setLoginOpen,
+}: OtherNavbarProps) {
   const pathname = useLocation().pathname;
   const isShopPage = pathname.startsWith("/products");
   const isHelpPage = pathname === "/help";
@@ -68,8 +78,19 @@ export default function OtherNavbar() {
 
             {!authMember ? (
               <Box>
-                <Button variant="contained" className="login-button">
+                <Button
+                  variant="contained"
+                  className="login-button"
+                  onClick={() => setLoginOpen(true)}
+                >
                   Login
+                </Button>
+                <Button
+                  variant="contained"
+                  className="signup-button"
+                  onClick={onSignupOpen}
+                >
+                  Sign Up
                 </Button>
               </Box>
             ) : (

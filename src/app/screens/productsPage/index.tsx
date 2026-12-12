@@ -3,14 +3,29 @@ import ChosenProduct from "./ChosenProduct";
 import Products from "./Products"; //@ts-ignore
 import HomeNavbar from "../../components/headers/HomeNavbar"; //@ts-ignore
 import "../../../css/products.css";
+import { Member } from "../../lib/types/member";
 
-export default function ProductsPage() {
+interface ProductsPageProps {
+  authMember: Member | null;
+  onSignupOpen: () => void;
+  setLoginOpen: (open: boolean) => void;
+}
+
+export default function ProductsPage({
+  authMember,
+  onSignupOpen,
+  setLoginOpen,
+}: ProductsPageProps) {
   const products = useRouteMatch();
   console.log("products:", products);
 
   return (
     <>
-      <HomeNavbar />
+      <HomeNavbar
+        authMember={authMember}
+        onSignupOpen={onSignupOpen}
+        setLoginOpen={setLoginOpen}
+      />
       <div className={"products-page"}>
         <Switch>
           <Route path={`${products.path}/:productId`}>

@@ -1,9 +1,19 @@
 import { Button } from "@mui/material";
-import { Link, NavLink } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 import Basket from "./Basket";
+import { Member } from "../../lib/types/member";
 
-export default function HomeNavbar() {
-  const authMember = null;
+interface HomeNavbarProps {
+  authMember?: Member | null;
+  onSignupOpen?: () => void;
+  setLoginOpen: (open: boolean) => void;
+}
+
+export default function HomeNavbar({
+  authMember = null,
+  onSignupOpen,
+  setLoginOpen,
+}: HomeNavbarProps) {
 
   return (
     <header
@@ -51,16 +61,14 @@ export default function HomeNavbar() {
           {!authMember && (
             <>
               <Button
-                component={Link}
-                to="/member-page"
+                onClick={() => setLoginOpen(true)}
                 className="home-login-button"
                 variant="contained"
               >
                 Login
               </Button>
               <Button
-                component={Link}
-                to="/member-page"
+                onClick={onSignupOpen}
                 className="home-signup-button"
                 variant="contained"
               >
