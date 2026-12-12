@@ -5,10 +5,21 @@ import Basket from "./Basket";
 
 export default function OtherNavbar() {
   const authMember = null;
-  const isShopPage = useLocation().pathname.startsWith("/products");
+  const pathname = useLocation().pathname;
+  const isShopPage = pathname.startsWith("/products");
+  const isHelpPage = pathname === "/help";
 
   return (
-    <div className={`other-navbar${isShopPage ? " other-navbar-shop" : ""}`}>
+    <div
+      className={`other-navbar${isShopPage ? " other-navbar-shop" : ""}${isHelpPage ? " other-navbar-help" : ""}`}
+      style={
+        isHelpPage
+          ? {
+              backgroundImage: `url(${process.env.PUBLIC_URL}/img/home-navbar-img.jpeg)`,
+            }
+          : undefined
+      }
+    >
       <Container className="navbar-container">
         <Stack className="menu">
           <Box>

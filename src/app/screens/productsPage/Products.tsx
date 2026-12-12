@@ -8,28 +8,15 @@ import AddShoppingCartIcon from "@mui/icons-material/AddShoppingCart";
 import CheckIcon from "@mui/icons-material/Check";
 import { Link } from "react-router-dom";
 
-import { Dispatch } from "@reduxjs/toolkit"; //@ts-ignore
-import { setProducts } from "./slice";
-import { createSelector } from "reselect";
-import { retrieveProducts } from "./selector";
-import { useDispatch, useSelector } from "react-redux"; //@ts-ignore
 import ProductService from "../../services/ProductService";
 import { serverApi } from "../../lib/config";
-
-/** REDUX SLICE & SELECTOR */
-const actionDispatch = (dispatch: Dispatch) => ({
-  setProducts: (data: Product[]) => dispatch(setProducts(data)),
-});
-const productsRetriever = createSelector(retrieveProducts, (products) => ({
-  products,
-}));
+import useBasket from "../../hooks/useBasket";
 
 type CategoryFilter = "ALL" | ProductCollection;
 type GenderFilter = "All" | "Male" | "Female" | "Unisex";
 type SortOption = "newest" | "cheapest" | "popular";
 
 const WISHLIST_STORAGE_KEY = "athlex-shop-wishlist";
-const CART_STORAGE_KEY = "athlex-shop-cart";
 
 const categories: { label: string; value: CategoryFilter }[] = [
   { label: "All", value: "ALL" },
@@ -94,6 +81,7 @@ function getCategoryLabel(collection: ProductCollection): string {
 }
 
 export default function Products() {
+  const { cartItems, addToBasket, totalQuantity, getQuantityInBasket } = useBasket();
   const [products, setProducts] = useState<Product[]>([]);
   const [activeCategory, setActiveCategory] = useState<CategoryFilter>("ALL");
   const [genderFilter, setGenderFilter] = useState<GenderFilter>("All");
@@ -104,9 +92,6 @@ export default function Products() {
   const activeSearch = useRef("");
   const [wishlistIds, setWishlistIds] = useState<string[]>(() =>
     readStoredIds(WISHLIST_STORAGE_KEY),
-  );
-  const [cartIds, setCartIds] = useState<string[]>(() =>
-    readStoredIds(CART_STORAGE_KEY),
   );
 
   const newArrivalIds = new Set(
@@ -180,10 +165,6 @@ export default function Products() {
     persistStoredIds(WISHLIST_STORAGE_KEY, wishlistIds);
   }, [wishlistIds]);
 
-  useEffect(() => {
-    persistStoredIds(CART_STORAGE_KEY, cartIds);
-  }, [cartIds]);
-
   const isClothesCategory = activeCategory === ProductCollection.CLOTHES;
   const visibleProducts = products
     .filter((product) => {
@@ -240,12 +221,6 @@ export default function Products() {
         ? currentIds.filter((id) => id !== productId)
         : [...currentIds, productId];
       return nextIds;
-    });
-  };
-
-  const addToCart = (productId: string) => {
-    setCartIds((currentIds) => {
-      return [...currentIds, productId];
     });
   };
 
@@ -331,7 +306,11 @@ export default function Products() {
 
         <div className="shop-results-summary" aria-live="polite">
           <span>{visibleProducts.length} products</span>
-          {cartIds.length > 0 && <span>Cart · {cartIds.length}</span>}
+          {cartItems.length > 0 && (
+            <span>
+              Cart · {totalQuantity}
+            </span>
+          )}
         </div>
 
         {visibleProducts.length > 0 ? (
@@ -340,9 +319,7 @@ export default function Products() {
               const isNew = newArrivalIds.has(product._id);
               const isLimited = !isNew && product.productLeftCount <= 10;
               const isWishlisted = wishlistIds.includes(product._id);
-              const cartQuantity = cartIds.filter(
-                (id) => id === product._id,
-              ).length;
+              const cartQuantity = getQuantityInBasket(product);
 
               return (
                 <article className="shop-product-card" key={product._id}>
@@ -408,7 +385,8 @@ export default function Products() {
                           ? `${cartQuantity} in cart — add another`
                           : "Add to cart"
                       }
-                      onClick={() => addToCart(product._id)}
+                      disabled={cartQuantity >= product.productLeftCount}
+                      onClick={() => addToBasket(product)}
                     >
                       {cartQuantity > 0 ? (
                         <CheckIcon />

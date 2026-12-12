@@ -9,6 +9,9 @@ import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import Button from "@mui/material/Button";
 import TabContext from "@mui/lab/TabContext";
 import TabPanel from "@mui/lab/TabPanel"; //@ts-ignorez
+import GavelOutlinedIcon from "@mui/icons-material/GavelOutlined";
+import QuizOutlinedIcon from "@mui/icons-material/QuizOutlined";
+import MailOutlineIcon from "@mui/icons-material/MailOutline";
 import "../../../css/help.css";
 import { faq } from "../../lib/data/faq";
 import { terms } from "../../lib/data/terms";
@@ -24,24 +27,29 @@ export default function HelpPage() {
   return (
     <div className={"help-page"}>
       <Container className={"help-container"}>
+        <Box className="help-intro">
+          <span className="help-kicker">ATHLEX SUPPORT</span>
+          <Typography component="h1">How can we help you?</Typography>
+          <p>Choose a topic below to find the information you need.</p>
+        </Box>
         <TabContext value={value}>
           <Box className={"help-menu"}>
-            <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
+            <Box className="help-tabs-wrap">
               <Tabs
                 value={value}
                 onChange={handleChange}
-                aria-label="lab API tabs example"
-                className={"table_list"}
+                aria-label="Help topics"
+                className="help-tabs"
               >
-                <Tab label="TERMS" value={"1"} />
-                <Tab label="FAQ" value={"2"} />
-                <Tab label="CONTACT" value={"3"} />
+                <Tab icon={<GavelOutlinedIcon />} iconPosition="top" label="Terms" value={"1"} />
+                <Tab icon={<QuizOutlinedIcon />} iconPosition="top" label="FAQ" value={"2"} />
+                <Tab icon={<MailOutlineIcon />} iconPosition="top" label="Contact" value={"3"} />
               </Tabs>
             </Box>
           </Box>
           <Stack>
             <Stack className={"help-main-content"}>
-              <TabPanel value={"1"}>
+              <TabPanel value={"1"} className="help-tab-panel">
                 <Stack className={"rules-box"}>
                   <Box className={"rules-frame"}>
                     {terms.map((value, number) => {
@@ -50,15 +58,16 @@ export default function HelpPage() {
                   </Box>
                 </Stack>
               </TabPanel>
-              <TabPanel value={"2"}>
+              <TabPanel value={"2"} className="help-tab-panel">
                 <Stack className={"accordion-menu"}>
                   {faq.map((value, number) => {
                     return (
-                      <Accordion key={number}>
+                      <Accordion key={number} className="help-faq-item">
                         <AccordionSummary
                           expandIcon={<ExpandMoreIcon />}
                           aria-controls="panel1a-content"
                           id="panel1a-header"
+                          className="help-faq-question"
                         >
                           <Typography>{value.question}</Typography>
                         </AccordionSummary>
@@ -70,7 +79,7 @@ export default function HelpPage() {
                   })}
                 </Stack>
               </TabPanel>
-              <TabPanel value={"3"}>
+              <TabPanel value={"3"} className="help-tab-panel">
                 <Stack className={"admin-letter-box"}>
                   <Stack className={"admin-letter-container"}>
                     <Box className={"admin-letter-frame"}>

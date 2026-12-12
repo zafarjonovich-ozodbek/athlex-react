@@ -14,8 +14,7 @@ import ProductService from "../../services/ProductService";
 import MemberService from "../../services/MemberService";
 import { setAdmin, setChosenProduct } from "./slice";
 import { retrieveAdmin, retrieveChosenProduct } from "./selector";
-
-const CART_STORAGE_KEY = "athlex-shop-cart";
+import useBasket from "../../hooks/useBasket";
 
 const chosenProductRetriever = createSelector(
   retrieveChosenProduct,
@@ -50,22 +49,12 @@ function getImageUrl(path: string): string {
   return `${serverApi.replace(/\/+$/, "")}/${path.replace(/^\/+/, "")}`;
 }
 
-function readCartIds(): string[] {
-  try {
-    const stored = JSON.parse(localStorage.getItem(CART_STORAGE_KEY) || "[]");
-    return Array.isArray(stored)
-      ? stored.filter((id): id is string => typeof id === "string")
-      : [];
-  } catch {
-    return [];
-  }
-}
-
 export default function ChosenProduct() {
   const { productId } = useParams<{ productId: string }>();
   const dispatch = useDispatch<AppDispatch>();
   const { chosenProduct } = useSelector(chosenProductRetriever);
   const { admin } = useSelector(adminRetriever);
+  const { addToBasket, getRemainingStock } = useBasket();
   const [relatedProducts, setRelatedProducts] = useState<Product[]>([]);
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
   const [quantity, setQuantity] = useState(1);
@@ -124,19 +113,9 @@ export default function ChosenProduct() {
 
   const addToCart = () => {
     if (!chosenProduct || chosenProduct.productLeftCount < 1) return;
-
-    const cartIds = readCartIds();
-    for (let index = 0; index < quantity; index += 1) {
-      cartIds.push(chosenProduct._id);
-    }
-
-    try {
-      localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cartIds));
-      setAddedToCart(true);
-      window.setTimeout(() => setAddedToCart(false), 1600);
-    } catch (error) {
-      console.error("Could not update the cart:", error);
-    }
+    if (!addToBasket(chosenProduct, quantity)) return;
+    setAddedToCart(true);
+    window.setTimeout(() => setAddedToCart(false), 1600);
   };
 
   if (isLoading) {
@@ -161,6 +140,7 @@ export default function ChosenProduct() {
   const images = chosenProduct.productImages || [];
   const selectedImage = images[selectedImageIndex];
   const inStock = chosenProduct.productLeftCount > 0;
+  const remainingStock = getRemainingStock(chosenProduct);
 
   return (
     <main className="chosen-product-page">
@@ -257,10 +237,10 @@ export default function ChosenProduct() {
                 <button
                   type="button"
                   aria-label="Increase quantity"
-                  disabled={quantity >= chosenProduct.productLeftCount}
+                  disabled={quantity >= remainingStock}
                   onClick={() =>
                     setQuantity((value) =>
-                      Math.min(chosenProduct.productLeftCount, value + 1),
+                      Math.min(remainingStock, value + 1),
                     )
                   }
                 >
@@ -270,7 +250,7 @@ export default function ChosenProduct() {
               <button
                 className="chosen-product-add-button"
                 type="button"
-                disabled={!inStock}
+                disabled={!inStock || remainingStock < 1}
                 onClick={addToCart}
               >
                 <AddShoppingCartOutlinedIcon />
