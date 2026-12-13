@@ -1,5 +1,5 @@
-import React, { FormEvent, useEffect, useRef, useState } from "react";
-import { ProductCollection, ProductSize } from "../../lib/enums/product.enum"; //@ts-ignore
+import React, { FormEvent, useEffect, useState } from "react";
+import { ProductCollection, ProductGender, ProductSize } from "../../lib/enums/product.enum"; //@ts-ignore
 import { Product } from "../../lib/types/product";
 import SearchIcon from "@mui/icons-material/Search";
 import FavoriteIcon from "@mui/icons-material/Favorite";
@@ -14,8 +14,15 @@ import useBasket from "../../hooks/useBasket";
 import { sweetErrorHandling } from "../../lib/sweetAlert";
 
 type CategoryFilter = "ALL" | ProductCollection;
-type GenderFilter = "All" | "Male" | "Female" | "Unisex";
+type GenderFilter = "ALL" | ProductGender;
 type SortOption = "newest" | "cheapest" | "popular";
+
+const PAGE_SIZE = 24;
+const sortFields: Record<SortOption, string> = {
+  newest: "createdAt",
+  cheapest: "productPrice",
+  popular: "productViews",
+};
 
 const WISHLIST_STORAGE_KEY = "athlex-shop-wishlist";
 
@@ -24,9 +31,15 @@ const categories: { label: string; value: CategoryFilter }[] = [
   { label: "Gym Clothes", value: ProductCollection.CLOTHES },
   { label: "Equipment", value: ProductCollection.EQUIPMENT },
   { label: "Supplements", value: ProductCollection.SUPPLEMENT },
+  { label: "Other", value: ProductCollection.OTHER },
 ];
 
-const genderOptions: GenderFilter[] = ["All", "Male", "Female", "Unisex"];
+const genderOptions: { value: GenderFilter; label: string }[] = [
+  { value: "ALL", label: "All" },
+  { value: ProductGender.MALE, label: "Male" },
+  { value: ProductGender.FEMALE, label: "Female" },
+  { value: ProductGender.UNISEX, label: "Unisex" },
+];
 
 function readStoredIds(storageKey: string): string[] {
   if (typeof window === "undefined") return [];
@@ -85,12 +98,12 @@ export default function Products() {
   const { cartItems, addToBasket, totalQuantity, getQuantityInBasket } = useBasket();
   const [products, setProducts] = useState<Product[]>([]);
   const [activeCategory, setActiveCategory] = useState<CategoryFilter>("ALL");
-  const [genderFilter, setGenderFilter] = useState<GenderFilter>("All");
+  const [genderFilter, setGenderFilter] = useState<GenderFilter>("ALL");
   const [sortBy, setSortBy] = useState<SortOption>("newest");
   const [searchInput, setSearchInput] = useState("");
-  const defaultProducts = useRef<Product[]>([]);
-  const searchRequestId = useRef(0);
-  const activeSearch = useRef("");
+  const [page, setPage] = useState(1);
+  const [loading, setLoading] = useState(true);
+  const isClothesCategory = activeCategory === ProductCollection.CLOTHES;
   const [wishlistIds, setWishlistIds] = useState<string[]>(() =>
     readStoredIds(WISHLIST_STORAGE_KEY),
   );
@@ -107,117 +120,47 @@ export default function Products() {
   );
 
   useEffect(() => {
-    new ProductService()
-      .getProducts({ page: 1, limit: 100, order: "productViews" })
-      .then((fetchedProducts) => {
-        const uniqueProducts = Array.from(
-          new Map<string, Product>(
-            fetchedProducts.map(
-              (product) => [product._id, product] as [string, Product],
-            ),
-          ).values(),
-        );
-        defaultProducts.current = uniqueProducts;
-        if (!activeSearch.current.trim()) setProducts(uniqueProducts);
-      })
-      .catch((error) => {
-        console.error("Could not load shop products:", error);
-        void sweetErrorHandling(error, "Unable to load products right now.");
-      });
-  }, []);
+    let canceled = false;
+    const search = searchInput.trim();
 
-  useEffect(() => {
-    const requestId = ++searchRequestId.current;
-    const query = searchInput.trim();
-
-    if (!query) {
-      setProducts(defaultProducts.current);
-      return;
-    }
-
-    const timeoutId = window.setTimeout(() => {
+    setLoading(true);
+    const timer = window.setTimeout(() => {
       new ProductService()
         .getProducts({
-          page: 1,
-          limit: 100,
-          order: "productViews",
-          search: query,
+          page,
+          limit: PAGE_SIZE,
+          order: sortFields[sortBy],
+          productCollection: activeCategory === "ALL" ? undefined : activeCategory,
+          productGender: isClothesCategory && genderFilter !== "ALL" ? genderFilter : undefined,
+          search: search || undefined,
         })
-        .then((fetchedProducts) => {
-          if (requestId !== searchRequestId.current) return;
-          setProducts(
-            Array.from(
-              new Map<string, Product>(
-                fetchedProducts.map(
-                  (product) => [product._id, product] as [string, Product],
-                ),
-              ).values(),
-            ),
-          );
+        .then((result) => {
+          if (!canceled) setProducts(result);
         })
         .catch((error) => {
-          if (requestId === searchRequestId.current) {
-            console.error("Could not search shop products:", error);
-            void sweetErrorHandling(error, "Unable to search products right now.");
-          }
+          if (canceled) return;
+          setProducts([]);
+          void sweetErrorHandling(error, "Unable to load products right now.");
+        })
+        .finally(() => {
+          if (!canceled) setLoading(false);
         });
-    }, 300);
+    }, search ? 300 : 0);
 
-    return () => window.clearTimeout(timeoutId);
-  }, [searchInput]);
+    return () => {
+      canceled = true;
+      window.clearTimeout(timer);
+    };
+  }, [activeCategory, genderFilter, isClothesCategory, page, searchInput, sortBy]);
 
   useEffect(() => {
     persistStoredIds(WISHLIST_STORAGE_KEY, wishlistIds);
   }, [wishlistIds]);
 
-  const isClothesCategory = activeCategory === ProductCollection.CLOTHES;
-  const visibleProducts = products
-    .filter((product) => {
-      const matchesCategory =
-        activeCategory === "ALL" ||
-        product.productCollection === activeCategory;
-      const searchableText = [
-        product.productName,
-        product.productDesc || "",
-        getCategoryLabel(product.productCollection),
-      ]
-        .join(" ")
-        .toLowerCase();
-      const matchesSearch = !searchInput.trim() ||
-        searchableText.includes(searchInput.trim().toLowerCase());
-
-      // Existing product records have no gender field; apparel is unisex by default.
-      const productGender: GenderFilter = "Unisex";
-      const matchesGender =
-        !isClothesCategory ||
-        genderFilter === "All" ||
-        genderFilter === "Unisex" ||
-        productGender === "Unisex";
-
-      return matchesCategory && matchesSearch && matchesGender;
-    })
-    .sort((first, second) => {
-      if (sortBy === "cheapest") {
-        return first.productPrice - second.productPrice;
-      }
-
-      if (sortBy === "popular") {
-        return second.productViews - first.productViews;
-      }
-
-      const dateDifference =
-        new Date(second.createdAt).getTime() -
-        new Date(first.createdAt).getTime();
-      if (dateDifference !== 0) return dateDifference;
-      return (
-        Number(newArrivalIds.has(second._id)) -
-        Number(newArrivalIds.has(first._id))
-      );
-    });
-
   const handleCategoryChange = (category: CategoryFilter) => {
     setActiveCategory(category);
-    setGenderFilter("All");
+    setGenderFilter("ALL");
+    setPage(1);
   };
 
   const toggleWishlist = (productId: string) => {
@@ -231,7 +174,8 @@ export default function Products() {
 
   const clearFilters = () => {
     setActiveCategory("ALL");
-    setGenderFilter("All");
+    setGenderFilter("ALL");
+    setPage(1);
     setSortBy("newest");
     setSearchInput("");
   };
@@ -249,8 +193,8 @@ export default function Products() {
               type="search"
               value={searchInput}
               onChange={(event) => {
-                activeSearch.current = event.target.value;
                 setSearchInput(event.target.value);
+                setPage(1);
               }}
               placeholder="Search products"
               aria-label="Search products"
@@ -280,17 +224,20 @@ export default function Products() {
         <div className="shop-filter-row">
           {isClothesCategory && (
             <div className="shop-gender-filter" aria-label="Filter by gender">
-              {genderOptions.map((gender) => (
+              {genderOptions.map(({ value, label }) => (
                 <button
                   type="button"
-                  key={gender}
+                  key={value}
                   className={
-                    genderFilter === gender ? "is-selected" : undefined
+                    genderFilter === value ? "is-selected" : undefined
                   }
-                  aria-pressed={genderFilter === gender}
-                  onClick={() => setGenderFilter(gender)}
+                  aria-pressed={genderFilter === value}
+                  onClick={() => {
+                    setGenderFilter(value);
+                    setPage(1);
+                  }}
                 >
-                  {gender}
+                  {label}
                 </button>
               ))}
             </div>
@@ -300,7 +247,10 @@ export default function Products() {
             <span>Sort by</span>
             <select
               value={sortBy}
-              onChange={(event) => setSortBy(event.target.value as SortOption)}
+              onChange={(event) => {
+                setSortBy(event.target.value as SortOption);
+                setPage(1);
+              }}
             >
               <option value="newest">Newest</option>
               <option value="cheapest">Cheapest</option>
@@ -310,7 +260,7 @@ export default function Products() {
         </div>
 
         <div className="shop-results-summary" aria-live="polite">
-          <span>{visibleProducts.length} products</span>
+          <span>{loading ? "Loading products…" : `${products.length} products`}</span>
           {cartItems.length > 0 && (
             <span>
               Cart · {totalQuantity}
@@ -318,9 +268,9 @@ export default function Products() {
           )}
         </div>
 
-        {visibleProducts.length > 0 ? (
+        {!loading && products.length > 0 ? (
           <div className="shop-product-grid">
-            {visibleProducts.map((product) => {
+            {products.map((product) => {
               const isNew = newArrivalIds.has(product._id);
               const isLimited = !isNew && product.productLeftCount <= 10;
               const isWishlisted = wishlistIds.includes(product._id);
@@ -427,7 +377,7 @@ export default function Products() {
               );
             })}
           </div>
-        ) : (
+        ) : !loading && (
           <div className="shop-empty-state">
             <h2>No products found</h2>
             <p>Try another search or clear your filters.</p>
@@ -435,6 +385,17 @@ export default function Products() {
               Clear filters
             </button>
           </div>
+        )}
+        {!loading && (page > 1 || products.length === PAGE_SIZE) && (
+          <nav className="shop-pagination" aria-label="Product pages">
+            <button type="button" disabled={page === 1} onClick={() => setPage(page - 1)}>
+              Previous
+            </button>
+            <span>Page {page}</span>
+            <button type="button" disabled={products.length < PAGE_SIZE} onClick={() => setPage(page + 1)}>
+              Next
+            </button>
+          </nav>
         )}
       </div>
     </main>

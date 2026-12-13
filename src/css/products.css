@@ -1133,3 +1133,47 @@
   .shop-cart-button { right: 8px; bottom: 8px; }
 }
 
+
+
+.athlex-shop-page .shop-gender-filter,
+.athlex-shop-page .shop-pagination {
+  --shop-control-text: #29343D;
+  --shop-control-line: #647581;
+  --shop-control-active: #A5B8A8;
+  --shop-control-surface: #E3E8EC;
+  --shop-control-background: #F6F8FA;
+}
+
+.athlex-shop-page .shop-gender-filter button {
+  background: var(--shop-control-surface);
+  color: var(--shop-control-text);
+}
+
+.athlex-shop-page .shop-gender-filter button:hover,
+.athlex-shop-page .shop-gender-filter button.is-selected {
+  background: var(--shop-control-active);
+  color: var(--shop-control-text);
+}
+
+.shop-pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-top: 24px;
+  color: var(--shop-control-text);
+  font-size: 13px;
+}
+
+.shop-pagination button {
+  padding: 8px 14px;
+  border: 1px solid var(--shop-control-line);
+  border-radius: 999px;
+  background: var(--shop-control-background);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.shop-pagination button:not(:disabled):hover { background: var(--shop-control-active); }
+.shop-pagination button:disabled { background: var(--shop-control-surface); cursor: default; opacity: .65; }

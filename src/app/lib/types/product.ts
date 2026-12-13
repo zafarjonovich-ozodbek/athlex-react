@@ -1,5 +1,6 @@
 import {
   ProductCollection,
+  ProductGender,
   ProductSize,
   ProductStatus,
 } from "../enums/product.enum";
@@ -8,6 +9,7 @@ export interface Product {
   _id: string;
   productStatus: ProductStatus;
   productCollection: ProductCollection;
+  productGender?: ProductGender;
   productName: string;
   productPrice: number;
   productLeftCount: number;
@@ -26,5 +28,6 @@ export interface ProductInquiry {
   page: number;
   limit: number;
   productCollection?: ProductCollection;
+  productGender?: ProductGender;
   search?: string;
 }

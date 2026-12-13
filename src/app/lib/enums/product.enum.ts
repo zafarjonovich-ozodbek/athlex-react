@@ -25,3 +25,10 @@ export enum ProductCollection {
   EQUIPMENT = "EQUIPMENT",
   OTHER = "OTHER",
 }
+
+
+export enum ProductGender {
+  MALE = "MALE",
+  FEMALE = "FEMALE",
+  UNISEX = "UNISEX",
+}

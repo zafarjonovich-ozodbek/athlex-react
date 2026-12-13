@@ -32,6 +32,7 @@ export default function OtherNavbar({
   const pathname = useLocation().pathname;
   const isShopPage = pathname.startsWith("/products");
   const isHelpPage = pathname === "/help";
+  const isMemberPage = pathname === "/member-page";
   const [profileAnchor, setProfileAnchor] = useState<HTMLElement | null>(null);
   const profileMenuOpen = Boolean(profileAnchor);
 
@@ -48,7 +49,7 @@ export default function OtherNavbar({
 
   return (
     <div
-      className={`other-navbar${isShopPage ? " other-navbar-shop" : ""}${isHelpPage ? " other-navbar-help" : ""}`}
+      className={`other-navbar${isShopPage ? " other-navbar-shop" : ""}${isHelpPage ? " other-navbar-help" : ""}${isMemberPage ? " other-navbar-member-page" : ""}`}
       style={
         isHelpPage
           ? {

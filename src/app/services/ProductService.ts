@@ -1,4 +1,5 @@
 import axios from "axios";
+import { ProductCollection } from "../lib/enums/product.enum";
 import { serverApi } from "../lib/config";
 import { Product, ProductInquiry } from "../lib/types/product";
 
@@ -14,6 +15,8 @@ class ProductService {
       let url = `${this.path}/product/all?order=${input.order}&page=${input.page}&limit=${input.limit}`;
       if (input.productCollection)
         url += `&productCollection=${input.productCollection}`;
+      if (input.productCollection === ProductCollection.CLOTHES && input.productGender)
+        url += `&productGender=${input.productGender}`;
       if (input.search) url += `&search=${encodeURIComponent(input.search)}`;
 
       const result = await axios.get(url);

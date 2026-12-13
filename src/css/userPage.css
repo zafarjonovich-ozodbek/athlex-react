@@ -1,103 +1,280 @@
+:root {
+  --athlex-account-primary: #29343d;
+  --athlex-account-secondary: #647581;
+  --athlex-account-accent: #a5b8a8;
+  --athlex-account-surface: #e3e8ec;
+  --athlex-account-background: #f6f8fa;
+  --athlex-account-border: #d7dfe5;
+}
+
 .user-page {
   width: 100%;
-  height: auto;
-  display: flex;
-  background: #f8f8ff;
+  min-height: calc(100vh - 88px);
+  padding: 48px 0 64px;
+  background: var(--athlex-account-background);
+  color: var(--athlex-account-primary);
+  font-family: "DM Sans", Arial, sans-serif;
 }
 
-.user-page .css-heg063-MuiTabs-flexContainer {
-  flex-direction: column;
+.user-page-container.MuiContainer-root {
+  width: min(100% - 48px, 1280px);
+  max-width: 1280px;
+  padding-right: 0;
+  padding-left: 0;
 }
 
-.user-page .css-mn3ro6-MuiTabs-indicator {
-  height: 0px;
-  width: 0px;
+.user-page-heading {
+  margin: 0 0 28px;
 }
 
-.user-page .css-1ujnqem-MuiTabs-root {
-  width: 100%;
+.user-page-eyebrow {
+  color: var(--athlex-account-secondary);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .16em;
+}
+
+.user-page-heading h1 {
+  margin: 7px 0 6px;
+  color: var(--athlex-account-primary);
+  font-size: clamp(30px, 4vw, 40px);
+  font-weight: 700;
+  letter-spacing: -.04em;
+  line-height: 1.15;
+}
+
+.user-page-heading p {
+  margin: 0;
+  color: var(--athlex-account-secondary);
+  font-size: 15px;
+  line-height: 1.6;
 }
 
 .user-page .my-page-frame {
+  display: grid;
   width: 100%;
-  height: auto;
-  display: flex;
-  flex-direction: row;
-  padding: 50px 0 50px 0;
+  grid-template-columns: minmax(0, 13fr) minmax(0, 7fr);
+  gap: 28px;
+  padding: 0;
 }
 
 .my-page-frame .my-page-left {
-  width: 70%;
-  height: auto;
   display: flex;
+  width: 100%;
+  min-width: 0;
   flex-direction: column;
+}
+
+.my-page-left > div {
+  overflow: hidden;
+  border: 1px solid var(--athlex-account-border);
+  border-radius: 16px;
+  background: #fff;
 }
 
 .my-page-left .menu-name {
-  width: 100%;
-  height: 70px;
   display: flex;
-  justify-content: center;
-  border-bottom: 1px solid #f8f8ff;
-  font-family: "Poppins";
-  font-style: normal;
-  font-weight: 600;
-  font-size: 45px;
-  color: #f8f8ff;
+  width: 100%;
+  min-height: 64px;
+  align-items: center;
+  padding: 0 28px;
+  border-bottom: 1px solid var(--athlex-account-border);
+  color: var(--athlex-account-primary);
+  font-size: 18px;
+  font-weight: 650;
 }
 
 .my-page-left .menu-content {
-  margin-top: 10px;
-  width: 100%;
-  height: auto;
   display: flex;
+  width: 100%;
   flex-direction: column;
+  margin-top: 0;
+  padding: 24px 28px 28px;
 }
 
-.my-page-left .write-content {
-  margin-top: 10px;
-  width: 100%;
-  height: auto;
+.user-page .settings {
   display: flex;
+  width: 100%;
   flex-direction: column;
+  gap: 20px;
 }
 
-.user-page .menu-content .post-content {
-  margin-top: 10px;
+.user-page .settings .member-media-frame {
+  position: relative;
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 18px;
+  margin: 0 0 2px;
+  padding: 0 0 20px;
+  border-bottom: 1px solid var(--athlex-account-border);
+}
+
+.user-page .settings .member-media-frame .mb-image {
+  width: 88px;
+  height: 88px;
+  flex: 0 0 88px;
+  border: 1px solid var(--athlex-account-border);
+  border-radius: 50%;
+  background: var(--athlex-account-surface);
+  object-fit: cover;
+}
+
+.user-page .settings .media-change-box {
+  position: relative;
+  display: flex;
+  width: auto;
+  height: auto;
+  flex-direction: column;
+  margin: 0;
+}
+
+.user-page .settings .media-change-box span {
+  color: var(--athlex-account-primary);
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.user-page .settings .media-change-box p {
+  margin: 5px 0 10px;
+  color: var(--athlex-account-secondary);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.user-page .settings .up-del-box {
+  position: relative;
+  display: flex;
+  width: fit-content;
+  height: auto;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background: var(--athlex-account-surface);
+}
+
+.user-page .settings .up-del-box .MuiButton-root {
+  min-width: 40px;
+  min-height: 38px;
+  padding: 7px;
+  color: var(--athlex-account-primary);
+}
+
+.user-page .settings .input-frame {
+  display: flex;
   width: 100%;
   height: auto;
+  flex-direction: row;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.user-page .settings .short-input,
+.user-page .settings .long-input {
   display: flex;
+  width: 100%;
+  height: auto;
   flex-direction: column;
+  gap: 7px;
+}
+
+.user-page .settings .short-input {
+  width: 50%;
+}
+
+.user-page .settings .spec-label {
+  color: var(--athlex-account-primary);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.user-page .settings .spec-input,
+.user-page .settings .spec-textarea {
+  position: relative;
+  width: 100%;
+  margin: 0;
+  border: 1px solid var(--athlex-account-surface);
+  border-radius: 9px;
+  outline: none;
+  background: var(--athlex-account-background);
+  box-shadow: none;
+  color: var(--athlex-account-primary);
+  font-family: "DM Sans", Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.user-page .settings .spec-input {
+  height: 50px;
+  padding: 0 14px;
+}
+
+.user-page .settings .spec-textarea {
+  min-height: 132px;
+  padding: 13px 14px;
+  resize: vertical;
+}
+
+.user-page .settings .spec-input::placeholder,
+.user-page .settings .spec-textarea::placeholder {
+  color: #8b969e;
+  opacity: 1;
+}
+
+.user-page .settings .spec-input:focus,
+.user-page .settings .spec-textarea:focus {
+  border-color: var(--athlex-account-accent);
+  box-shadow: 0 0 0 3px rgb(165 184 168 / 22%);
+}
+
+.user-page .settings .save-box {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 0;
+}
+
+.user-page .settings .save-box .MuiButton-root {
+  min-width: 132px;
+  min-height: 46px;
+  border-radius: 9px;
+  background: var(--athlex-account-accent);
+  box-shadow: none;
+  color: var(--athlex-account-primary);
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: none;
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+
+.user-page .settings .save-box .MuiButton-root:hover {
+  transform: translateY(-1px);
+  background: #95aa99;
+  box-shadow: none;
 }
 
 .my-page-frame .my-page-right {
-  margin-left: 30px;
-  width: 30%;
-  height: auto;
   display: flex;
+  width: 100%;
+  min-width: 0;
   flex-direction: column;
+  margin-left: 0;
 }
 
 .user-page .order-info-box {
   position: relative;
-  padding: 20px;
+  display: flex;
   width: 100%;
   height: auto;
-  display: flex;
   flex-direction: column;
   align-items: center;
-  background: #f6f2ff;
-  box-shadow:
-    15px 14px 4px rgba(0, 0, 0, 0.25),
-    inset -1px 0px 16px 13px rgb(24 23 112 / 20%);
+  padding: 30px 26px;
+  border: 1px solid var(--athlex-account-border);
   border-radius: 16px;
-}
-
-.user-page .order-info-box .settings-btn {
-  position: absolute;
-  top: 6%;
-  right: 19%;
-  cursor: pointer;
+  background: #fff;
+  box-shadow: 0 8px 24px rgb(41 52 61 / 5%);
 }
 
 .user-page .order-info-box .order-user-img {
@@ -108,232 +285,206 @@
 }
 
 .user-page .order-info-box .order-user-img .order-user-avatar {
-  width: 150px;
-  height: 150px;
-  filter: drop-shadow(0px 4px 4px rgba(0, 0, 0, 0.25));
-  border-radius: 37px;
+  width: 116px;
+  height: 116px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: var(--athlex-account-surface);
+  box-shadow: 0 0 0 1px var(--athlex-account-border);
+  object-fit: cover;
 }
 
 .user-page .order-info-box .order-user-icon-box {
   position: absolute;
-  padding: 5px;
-  width: 37px;
-  height: 37px;
-  top: 81%;
+  top: 79%;
   right: 0;
   display: flex;
-  background: rgb(209 209 209 / 33%);
-  border-radius: 37px;
+  width: 34px;
+  height: 34px;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: var(--athlex-account-surface);
+}
+
+.user-page .order-info-box .order-user-icon-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 .user-page .order-info-box .order-user-name {
-  margin-top: 10px;
-  font-family: "Commissioner";
-  font-style: normal;
-  font-weight: 500;
-  font-size: 28px;
-  line-height: 36px;
-  color: #08090d;
+  margin-top: 16px;
+  color: var(--athlex-account-primary);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: center;
 }
 
 .user-page .order-info-box .order-user-prof {
-  font-family: "Commissioner";
-  font-style: normal;
+  color: var(--athlex-account-secondary);
+  font-size: 13px;
   font-weight: 500;
-  font-size: 20px;
-  line-height: 36px;
-  color: #a1a1a1;
+  line-height: 1.6;
+  text-align: center;
 }
 
-.user-page .order-info-box .user-media-box {
-  margin-top: 10px;
-  width: 60%;
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
+.user-page .order-info-box .order-user-prof:nth-of-type(2) {
+  display: inline-flex;
+  margin-top: 7px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: #edf2ee;
+  color: #52675a;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: capitalize;
 }
 
 .user-page .order-info-box .user-desc {
-  margin-top: 30px;
-  width: 90%;
-  display: flex;
+  width: 100%;
   justify-content: center;
-  font-family: "DM Sans";
-  font-style: normal;
-  font-weight: 400;
-  font-size: 16px;
-  line-height: 24px;
-  color: #616164;
-}
-
-.user-page .order-info-box .css-1e3kzd4-MuiButtonBase-root-MuiButton-root {
-  margin-top: 15px;
-  min-width: 90%;
-  height: 44px;
-  text-transform: capitalize;
-  font-style: normal;
-  font-weight: 600;
-  font-size: 25px;
-  line-height: 38px;
-  color: #f8f8ff;
-}
-
-.user-page .menu-box img {
-  width: 25px;
-}
-
-.user-page .menu-box span {
-  margin-left: 30px;
-  font-family: "Poppins";
-  font-style: normal;
-  font-weight: 600;
-  font-size: 25px;
-  line-height: 38px;
-  color: #000000;
-}
-
-.user-page .settings {
-  width: 95%;
-  height: auto;
-  display: flex;
-  flex-direction: column;
-}
-
-.user-page .settings .input-frame {
-  width: 100%;
-  height: auto;
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-}
-
-.user-page .settings .short-input {
-  width: 49%;
-  height: auto;
-  display: flex;
-  flex-direction: column;
-}
-
-.user-page .settings .long-input {
-  width: 100%;
-  height: auto;
-  display: flex;
-  flex-direction: column;
-}
-.user-page .settings .spec-label {
-  font-family: "Source Serif Pro";
-  font-style: normal;
-  font-weight: 400;
-  font-size: 16px;
-  line-height: 25px;
-  color: #f8f8ff;
-}
-
-.user-page .settings .spec-input {
-  position: relative;
-  margin-top: 10px;
-  padding-left: 20px;
-  width: 100%;
-  height: 54px;
-  border: none;
-  background: #f7f7f7;
-  box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
-  border-radius: 5px;
-  font-family: "GT Walsheim Pro";
-  font-style: normal;
-  font-weight: 400;
-  font-size: 15px;
-  line-height: 26px;
-  color: #4f547b;
-}
-
-.user-page .settings .spec-textarea {
-  position: relative;
-  margin-top: 10px;
-  padding: 20px;
-  width: 100%;
-  height: 200px;
-  border: none;
-  background: #f7f7f7;
-  box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
-  border-radius: 5px;
-  font-family: "GT Walsheim Pro";
-  font-style: normal;
-  font-weight: 400;
-  font-size: 15px;
-  line-height: 26px;
-  color: #4f547b;
-}
-
-.user-page .settings .member-media-frame {
-  margin-top: 25px;
-  position: relative;
-  padding: 10px;
-  width: 100%;
-  height: auto;
-  display: flex;
-  border-radius: 5px;
-}
-
-.user-page .settings .member-media-frame .mb-image {
-  width: 100px;
-  height: 100px;
-  border-radius: 50%;
-}
-
-.user-page .settings .media_change-box {
-  position: relative;
-  margin-left: 20px;
-  width: auto;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-}
-
-.user-page .settings .media-change-box span {
-  font-family: "GT Walsheim Pro";
-  font-style: normal;
-  font-weight: 400;
-  font-size: 16px;
-  line-height: 18px;
-  color: #140342;
-}
-
-.user-page .settings .media-change-box p {
-  margin: 10px 0px 14px 0px;
-  font-family: "GT Walsheim Pro";
-  font-style: normal;
-  font-weight: 400;
+  margin: 22px 0 0;
+  color: var(--athlex-account-secondary);
   font-size: 14px;
-  line-height: 16px;
-  color: #4f547b;
+  font-weight: 400;
+  line-height: 1.7;
+  text-align: center;
+  overflow-wrap: anywhere;
 }
 
-.user-page .settings .up-del-box {
-  position: relative;
-  width: 37px;
-  height: 37px;
-  display: flex;
-  background: #cbcbcb;
-  border-radius: 8px;
-  justify-content: center;
+.other-navbar.other-navbar-member-page {
+  height: 88px;
   align-items: center;
+  border-bottom: 1px solid rgb(255 255 255 / 10%);
+  background: var(--athlex-account-primary);
+  color: #f6f8fa;
 }
 
-.user-page .settings .up-del-box input {
-  position: absolute;
-  width: 20px;
-  height: 16px;
-  padding: 0;
-  background: red;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  border: 0;
+.other-navbar-member-page .navbar-container {
+  width: min(100% - 48px, 1280px);
+  margin: 0 auto;
 }
 
-.user-page .settings .save-box {
-  display: flex;
-  justify-content: flex-end;
-  margin-top: 25px;
+.other-navbar-member-page .navbar-container .menu {
+  height: 88px;
+}
+
+.other-navbar-member-page .navbar-container .menu .links {
+  min-width: 0;
+  gap: clamp(16px, 2.5vw, 34px);
+}
+
+.other-navbar-member-page .hover-line a,
+.other-navbar-member-page .basket-trigger {
+  color: #f6f8fa;
+  transition: color 160ms ease;
+}
+
+.other-navbar-member-page .hover-line a:hover,
+.other-navbar-member-page .hover-line a.underline {
+  color: var(--athlex-account-accent);
+}
+
+.other-navbar-member-page .hover-line:after,
+.other-navbar-member-page .underline {
+  border-color: var(--athlex-account-accent);
+}
+
+.other-navbar-member-page .login-button,
+.other-navbar-member-page .signup-button {
+  background: var(--athlex-account-accent);
+  color: var(--athlex-account-primary);
+  box-shadow: none;
+  text-transform: none;
+}
+
+.other-navbar-member-page .login-button:hover,
+.other-navbar-member-page .signup-button:hover {
+  background: #95aa99;
+  box-shadow: none;
+}
+
+@media (max-width: 900px) {
+  .user-page .my-page-frame {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .my-page-frame .my-page-left,
+  .my-page-frame .my-page-right {
+    width: 100%;
+  }
+}
+
+@media (max-width: 720px) {
+  .user-page {
+    min-height: calc(100vh - 104px);
+    padding: 32px 0 48px;
+  }
+
+  .user-page-container.MuiContainer-root,
+  .other-navbar-member-page .navbar-container {
+    width: calc(100% - 32px);
+  }
+
+  .user-page-heading {
+    margin-bottom: 20px;
+  }
+
+  .user-page-heading p {
+    font-size: 14px;
+  }
+
+  .user-page .my-page-frame {
+    gap: 18px;
+  }
+
+  .my-page-left .menu-name {
+    min-height: 58px;
+    padding: 0 18px;
+    font-size: 16px;
+  }
+
+  .my-page-left .menu-content {
+    padding: 20px 18px 22px;
+  }
+
+  .user-page .settings .input-frame {
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .user-page .settings .short-input {
+    width: 100%;
+  }
+
+  .user-page .order-info-box {
+    padding: 26px 20px;
+  }
+
+  .other-navbar.other-navbar-member-page,
+  .other-navbar-member-page .navbar-container .menu {
+    height: auto;
+    min-height: 88px;
+  }
+
+  .other-navbar-member-page .navbar-container {
+    padding: 0;
+  }
+
+  .other-navbar-member-page .navbar-container .menu {
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 15px 0;
+  }
+
+  .other-navbar-member-page .navbar-container .menu .links {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+  }
 }
