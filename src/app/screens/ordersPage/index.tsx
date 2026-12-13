@@ -214,7 +214,7 @@ function OrderCard({
 
 export default function OrdersPage({ authMember }: OrdersPageProps) {
   const dispatch = useAppDispatch();
-  const { orderBuilder } = useGlobals();
+  const { orderBuilder, setOrderBuilder } = useGlobals();
   const pausedOrders = useAppSelector(retrievePausedOrders);
   const processOrders = useAppSelector(retrieveProcessOrders);
   const finishedOrders = useAppSelector(retrieveFinishedOrders);
@@ -235,6 +235,7 @@ export default function OrdersPage({ authMember }: OrdersPageProps) {
     [OrderStatus.FINISH]: false,
   });
   const [pendingOrderId, setPendingOrderId] = useState<string | null>(null);
+  const orderUpdateInFlight = useRef(false);
   const orderService = useMemo(() => new OrderService(), []);
   const orderFetchSequence = useRef(0);
 
@@ -345,37 +346,39 @@ export default function OrdersPage({ authMember }: OrdersPageProps) {
   };
 
   const handleOrderUpdate = async (order: Order, nextStatus: OrderStatus) => {
-    if (pendingOrderId) return;
-    const confirmation = await sweetConfirmAlert(
-      nextStatus === OrderStatus.DELETE
-        ? "Are you sure you want to cancel this order?"
-        : nextStatus === OrderStatus.PROCESS
-          ? "Continue this order to payment?"
-          : "Confirm that this order has been fulfilled?",
-      nextStatus === OrderStatus.DELETE
-        ? "Cancel order"
-        : "Confirm order update",
-    );
-    if (!confirmation) return;
-
-    setPendingOrderId(order._id);
+    if (orderUpdateInFlight.current) return;
+    orderUpdateInFlight.current = true;
     try {
+      const confirmation = await sweetConfirmAlert(
+        nextStatus === OrderStatus.DELETE
+          ? "Are you sure you want to cancel this order?"
+          : nextStatus === OrderStatus.PROCESS
+            ? "Continue this order to payment?"
+            : "Confirm that you have received this order?",
+        nextStatus === OrderStatus.DELETE
+          ? "Cancel order"
+          : "Confirm order update",
+      );
+      if (!confirmation) return;
+
+      setPendingOrderId(order._id);
       await orderService.updateOrder({
         orderId: order._id,
         orderStatus: nextStatus,
       });
-      const refreshed = await loadOrders();
-      if (refreshed) {
-        await sweetSuccessAlert(
-          nextStatus === OrderStatus.DELETE
-            ? "Your order has been cancelled."
-            : "Your order has been updated.",
-        );
-      }
+      if (nextStatus === OrderStatus.PROCESS) setValue("2");
+      if (nextStatus === OrderStatus.FINISH) setValue("3");
+      setOrderBuilder(new Date());
+      await sweetSuccessAlert(
+        nextStatus === OrderStatus.DELETE
+          ? "Your order has been cancelled."
+          : "Your order has been updated.",
+      );
     } catch (error: unknown) {
       await sweetErrorHandling(error, "Unable to update this order right now.");
     } finally {
       setPendingOrderId(null);
+      orderUpdateInFlight.current = false;
     }
   };
 
