@@ -9,13 +9,13 @@ export default function Statistics() {
         <Stack className={"info"}>
           <Stack className={"static-box"}>
             <Box className={"static-num"}>7</Box>
-            <Box className={"static-text"}>Fillials</Box>
+            <Box className={"static-text"}>Store</Box>
           </Stack>
 
           <Divider height="64" width="2" bg="var(--athlex-accent)" />
 
           <Stack className={"static-box"}>
-            <Box className={"static-num"}>8 years</Box>
+            <Box className={"static-num"}>8</Box>
             <Box className={"static-text"}>Experience</Box>
           </Stack>
 
@@ -29,7 +29,7 @@ export default function Statistics() {
           <Divider height="64" width="2" bg="var(--athlex-accent)" />
 
           <Stack className={"static-box"}>
-            <Box className={"static-num"}>20000+</Box>
+            <Box className={"static-num"}>2000+</Box>
             <Box className={"static-text"}>Clients</Box>
           </Stack>
         </Stack>

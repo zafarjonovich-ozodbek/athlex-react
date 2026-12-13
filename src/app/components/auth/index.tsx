@@ -1,11 +1,20 @@
 import React, { useRef, useState } from "react";
-import { makeStyles } from "@material-ui/core/styles";
 import Modal from "@material-ui/core/Modal";
 import Backdrop from "@material-ui/core/Backdrop";
 import Fade from "@material-ui/core/Fade";
-import { Fab, Stack, TextField } from "@mui/material";
-import styled from "styled-components";
-import LoginIcon from "@mui/icons-material/Login";
+import {
+  Button,
+  IconButton,
+  InputAdornment,
+  Stack,
+  TextField,
+} from "@mui/material";
+import CloseIcon from "@mui/icons-material/Close";
+import LockOutlinedIcon from "@mui/icons-material/LockOutlined";
+import PersonOutlineIcon from "@mui/icons-material/PersonOutline";
+import PhoneIphoneIcon from "@mui/icons-material/PhoneIphone";
+import VisibilityIcon from "@mui/icons-material/Visibility";
+import VisibilityOffIcon from "@mui/icons-material/VisibilityOff";
 import { T } from "../../lib/types/common";
 import { Messages } from "../../lib/config";
 import { LoginInput, Member, MemberInput } from "../../lib/types/member";
@@ -14,35 +23,14 @@ import {
   sweetErrorHandling,
   sweetValidationError,
 } from "../../lib/sweetAlert";
-
-const useStyles = makeStyles((theme) => ({
-  modal: {
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  paper: {
-    backgroundColor: theme.palette.background.paper,
-    border: "1px solid #D5DDE3",
-    boxShadow: theme.shadows[5],
-    padding: theme.spacing(2, 2, 2),
-  },
-}));
-
-const ModalImg = styled.img`
-  width: 62%;
-  height: 100%;
-  border-radius: 10px;
-  background: #E3E8EC;
-  margin-top: 9px;
-  margin-left: 10px;
-`;
+import "../../../css/signup.css";
 
 interface AuthenticationModalProps {
   signupOpen: boolean;
   loginOpen: boolean;
   handleSignupClose: () => void;
   handleLoginClose: () => void;
+  setSignupOpen: (open: boolean) => void;
   setLoginOpen: (open: boolean) => void;
   setAuthMember: (member: Member) => void;
 }
@@ -53,14 +41,15 @@ export default function AuthenticationModal(props: AuthenticationModalProps) {
     loginOpen,
     handleSignupClose,
     handleLoginClose,
+    setSignupOpen,
     setLoginOpen,
     setAuthMember,
   } = props;
-  const classes = useStyles();
   const [memberNick, setMemberNick] = useState<string>("");
   const [memberPhone, setMemberPhone] = useState<string>("");
   const [memberPassword, setMemberPassword] = useState<string>("");
   const [isLoginSubmitting, setIsLoginSubmitting] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
   const loginRequestInFlight = useRef(false);
 
   /** HANDLERS **/
@@ -140,121 +129,263 @@ export default function AuthenticationModal(props: AuthenticationModalProps) {
     }
   };
 
+  const renderAuthTabs = (active: "login" | "signup") => (
+    <div className="auth-tabs" role="tablist" aria-label="Authentication form">
+      <button
+        type="button"
+        role="tab"
+        aria-selected={active === "login"}
+        className={active === "login" ? "is-active" : ""}
+        onClick={() => {
+          handleSignupClose();
+          setLoginOpen(true);
+        }}
+      >
+        Login
+      </button>
+      <button
+        type="button"
+        role="tab"
+        aria-selected={active === "signup"}
+        className={active === "signup" ? "is-active" : ""}
+        onClick={() => {
+          handleLoginClose();
+          setSignupOpen(true);
+        }}
+      >
+        Sign Up
+      </button>
+    </div>
+  );
+
   return (
-    <div>
+    <>
       <Modal
-        aria-labelledby="transition-modal-title"
-        aria-describedby="transition-modal-description"
-        className={classes.modal}
+        aria-labelledby="auth-signup-title"
+        className="auth-modal"
         open={signupOpen}
         onClose={handleSignupClose}
         closeAfterTransition
         BackdropComponent={Backdrop}
-        BackdropProps={{
-          timeout: 500,
-        }}
+        BackdropProps={{ timeout: 250, className: "auth-backdrop" }}
       >
         <Fade in={signupOpen}>
-          <Stack
-            className={classes.paper}
-            direction={"row"}
-            sx={{ width: "800px" }}
-          >
-            <ModalImg src={"/img/auth.webp"} alt="camera" />
-            <Stack sx={{ marginLeft: "69px", alignItems: "center" }}>
-              <h2>Signup Form</h2>
-              <TextField
-                sx={{ marginTop: "7px" }}
-                id="outlined-basic"
-                label="username"
-                variant="outlined"
-                onChange={handleUsername}
-              />
-              <TextField
-                sx={{ my: "17px" }}
-                id="outlined-basic"
-                label="phone number"
-                variant="outlined"
-                onChange={handleUserPhone}
-              />
-              <TextField
-                id="outlined-basic"
-                label="password"
-                variant="outlined"
-                onChange={handlePassword}
-                onKeyDown={handlePasswordkeyDown}
-              />
-              <Fab
-                sx={{ marginTop: "30px", width: "120px" }}
-                variant="extended"
-                color="primary"
+          <Stack component="section" className="auth-dialog" role="dialog" aria-modal="true">
+            <IconButton
+              className="auth-close"
+              aria-label="Close sign up"
+              onClick={handleSignupClose}
+              type="button"
+            >
+              <CloseIcon />
+            </IconButton>
+            <span className="auth-wordmark">ATHLEX</span>
+            <h2 id="auth-signup-title">Create your account</h2>
+            <p className="auth-subtitle">Start your journey with ATHLEX.</p>
+            {renderAuthTabs("signup")}
+
+            <div className="auth-form">
+              <div className="auth-field">
+                <label htmlFor="signup-member-nick">Username</label>
+                <TextField
+                  id="signup-member-nick"
+                  className="auth-text-field"
+                  fullWidth
+                  variant="outlined"
+                  placeholder="Enter your username"
+                  value={memberNick}
+                  onChange={handleUsername}
+                  InputProps={{
+                    startAdornment: (
+                      <InputAdornment position="start">
+                        <PersonOutlineIcon />
+                      </InputAdornment>
+                    ),
+                  }}
+                />
+              </div>
+              <div className="auth-field">
+                <label htmlFor="signup-member-phone">Phone number</label>
+                <TextField
+                  id="signup-member-phone"
+                  className="auth-text-field"
+                  fullWidth
+                  variant="outlined"
+                  placeholder="Enter your phone number"
+                  value={memberPhone}
+                  onChange={handleUserPhone}
+                  InputProps={{
+                    startAdornment: (
+                      <InputAdornment position="start">
+                        <PhoneIphoneIcon />
+                      </InputAdornment>
+                    ),
+                  }}
+                />
+              </div>
+              <div className="auth-field">
+                <label htmlFor="signup-member-password">Password</label>
+                <TextField
+                  id="signup-member-password"
+                  className="auth-text-field"
+                  fullWidth
+                  variant="outlined"
+                  placeholder="Create a password"
+                  type={showPassword ? "text" : "password"}
+                  value={memberPassword}
+                  onChange={handlePassword}
+                  onKeyDown={handlePasswordkeyDown}
+                  InputProps={{
+                    startAdornment: (
+                      <InputAdornment position="start">
+                        <LockOutlinedIcon />
+                      </InputAdornment>
+                    ),
+                    endAdornment: (
+                      <InputAdornment position="end">
+                        <IconButton
+                          aria-label={showPassword ? "Hide password" : "Show password"}
+                          onClick={() => setShowPassword((visible) => !visible)}
+                          edge="end"
+                          type="button"
+                        >
+                          {showPassword ? <VisibilityOffIcon /> : <VisibilityIcon />}
+                        </IconButton>
+                      </InputAdornment>
+                    ),
+                  }}
+                />
+              </div>
+              <Button
+                className="auth-submit"
+                variant="contained"
                 onClick={handleSignupRequest}
+                type="button"
               >
-                <LoginIcon sx={{ mr: 1 }} />
-                Signup
-              </Fab>
-            </Stack>
+                Create Account
+              </Button>
+            </div>
+            <p className="auth-footer">
+              Already have an account?{" "}
+              <button
+                type="button"
+                onClick={() => {
+                  handleSignupClose();
+                  setLoginOpen(true);
+                }}
+              >
+                Login
+              </button>
+            </p>
           </Stack>
         </Fade>
       </Modal>
 
       <Modal
-        aria-labelledby="transition-modal-title"
-        aria-describedby="transition-modal-description"
-        className={classes.modal}
+        aria-labelledby="auth-login-title"
+        className="auth-modal"
         open={loginOpen}
         onClose={handleLoginClose}
         closeAfterTransition
         BackdropComponent={Backdrop}
-        BackdropProps={{
-          timeout: 500,
-        }}
+        BackdropProps={{ timeout: 250, className: "auth-backdrop" }}
       >
         <Fade in={loginOpen}>
-          <Stack
-            className={classes.paper}
-            direction={"row"}
-            sx={{ width: "700px" }}
-          >
-            <ModalImg src={"/img/auth.webp"} alt="camera" />
-            <Stack
-              sx={{
-                marginLeft: "65px",
-                marginTop: "25px",
-                alignItems: "center",
-              }}
+          <Stack component="section" className="auth-dialog" role="dialog" aria-modal="true">
+            <IconButton
+              className="auth-close"
+              aria-label="Close login"
+              onClick={handleLoginClose}
+              type="button"
             >
-              <h2>Login Form</h2>
-              <TextField
-                id="outlined-basic"
-                label="username"
-                variant="outlined"
-                sx={{ my: "10px" }}
-                onChange={handleUsername}
-              />
-              <TextField
-                id={"outlined-basic"}
-                label={"password"}
-                variant={"outlined"}
-                type={"password"}
-                onChange={handlePassword}
-                onKeyDown={handlePasswordkeyDown}
-                disabled={isLoginSubmitting}
-              />
-              <Fab
-                sx={{ marginTop: "27px", width: "120px" }}
-                variant={"extended"}
-                color={"primary"}
+              <CloseIcon />
+            </IconButton>
+            <span className="auth-wordmark">ATHLEX</span>
+            <h2 id="auth-login-title">Welcome back</h2>
+            <p className="auth-subtitle">Log in to your ATHLEX account.</p>
+            {renderAuthTabs("login")}
+
+            <div className="auth-form">
+              <div className="auth-field">
+                <label htmlFor="login-member-nick">Username</label>
+                <TextField
+                  id="login-member-nick"
+                  className="auth-text-field"
+                  fullWidth
+                  variant="outlined"
+                  placeholder="Enter your username"
+                  value={memberNick}
+                  onChange={handleUsername}
+                  disabled={isLoginSubmitting}
+                  InputProps={{
+                    startAdornment: (
+                      <InputAdornment position="start">
+                        <PersonOutlineIcon />
+                      </InputAdornment>
+                    ),
+                  }}
+                />
+              </div>
+              <div className="auth-field">
+                <label htmlFor="login-member-password">Password</label>
+                <TextField
+                  id="login-member-password"
+                  className="auth-text-field"
+                  fullWidth
+                  variant="outlined"
+                  placeholder="Enter your password"
+                  type={showPassword ? "text" : "password"}
+                  value={memberPassword}
+                  onChange={handlePassword}
+                  onKeyDown={handlePasswordkeyDown}
+                  disabled={isLoginSubmitting}
+                  InputProps={{
+                    startAdornment: (
+                      <InputAdornment position="start">
+                        <LockOutlinedIcon />
+                      </InputAdornment>
+                    ),
+                    endAdornment: (
+                      <InputAdornment position="end">
+                        <IconButton
+                          aria-label={showPassword ? "Hide password" : "Show password"}
+                          onClick={() => setShowPassword((visible) => !visible)}
+                          edge="end"
+                          type="button"
+                          disabled={isLoginSubmitting}
+                        >
+                          {showPassword ? <VisibilityOffIcon /> : <VisibilityIcon />}
+                        </IconButton>
+                      </InputAdornment>
+                    ),
+                  }}
+                />
+              </div>
+              <Button
+                className="auth-submit"
+                variant="contained"
                 onClick={handleLoginRequest}
                 disabled={isLoginSubmitting}
+                type="button"
               >
-                <LoginIcon sx={{ mr: 1 }} />
                 {isLoginSubmitting ? "Signing in..." : "Login"}
-              </Fab>
-            </Stack>
+              </Button>
+            </div>
+            <p className="auth-footer">
+              Don&apos;t have an account?{" "}
+              <button
+                type="button"
+                onClick={() => {
+                  handleLoginClose();
+                  setSignupOpen(true);
+                }}
+              >
+                Sign Up
+              </button>
+            </p>
           </Stack>
         </Fade>
       </Modal>
-    </div>
+    </>
   );
 }

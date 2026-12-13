@@ -1,6 +1,6 @@
 import { Box, Stack } from "@mui/material";
 import { Swiper, SwiperSlide } from "swiper/react"; //@ts-ignore
-import SwiperCore, { Autoplay } from "swiper";
+import SwiperCore, { Autoplay } from "swiper"; //@ts-ignore
 import "swiper/css";
 import { plans } from "../../lib/data/plans";
 
@@ -41,10 +41,14 @@ export default function Events() {
         >
           {plans.map((value, number) => {
             return (
-              <SwiperSlide key={`${value.title}-${number}`} className="home-event-slide">
+              <SwiperSlide
+                key={`${value.title}-${number}`}
+                className="home-event-slide"
+              >
                 <article className="home-event-card">
                   <div className="home-event-image">
                     <img
+                      //@ts-ignore
                       src={`${process.env.PUBLIC_URL}${value.img}`}
                       alt=""
                       onError={(event) => {
@@ -53,10 +57,14 @@ export default function Events() {
                     />
                   </div>
                   <div className="home-event-content">
-                    <div className="home-event-meta">{value.date} <span>·</span> {value.location}</div>
+                    <div className="home-event-meta">
+                      {value.date} <span>·</span> {value.location}
+                    </div>
                     <h3>{value.title}</h3>
                     <p>{value.desc}</p>
-                    <span className="home-event-host">Hosted by {value.author}</span>
+                    <span className="home-event-host">
+                      Hosted by {value.author}
+                    </span>
                   </div>
                 </article>
               </SwiperSlide>

@@ -70,8 +70,6 @@
   background-size: cover;
   background-repeat: no-repeat;
 }
-.athlex-page-hero-products { height: clamp(160px, calc(25.91vw - 50px), 370px); }
-
 @media (max-width: 820px) {
   .home-navbar { height: auto; min-height: 88px; }
   .home-navbar-inner { width: calc(100% - 32px); min-height: 88px; flex-wrap: wrap; gap: 8px 16px; padding: 12px 0; }

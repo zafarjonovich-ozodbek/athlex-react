@@ -38,7 +38,7 @@ export default function HomeNavbar({
     <header className="home-navbar">
       <div className="home-navbar-inner">
         <NavLink to="/" className="athlex-wordmark" aria-label="Athlex home">
-          <img
+          <img //@ts-ignore
             src={`${process.env.PUBLIC_URL}/icons/athlex-logo.svg`}
             width="123"
             height="32"

@@ -6,7 +6,7 @@ import FavoriteIcon from "@mui/icons-material/Favorite";
 import FavoriteBorderIcon from "@mui/icons-material/FavoriteBorder";
 import AddShoppingCartIcon from "@mui/icons-material/AddShoppingCart";
 import CheckIcon from "@mui/icons-material/Check";
-import { Link } from "react-router-dom";
+import { Link, useHistory, useLocation } from "react-router-dom";
 import CustomDropdown from "../../components/common/CustomDropdown";
 
 import ProductService from "../../services/ProductService";
@@ -34,6 +34,16 @@ const categories: { label: string; value: CategoryFilter }[] = [
   { label: "Supplements", value: ProductCollection.SUPPLEMENT },
   { label: "Other", value: ProductCollection.OTHER },
 ];
+
+function getCategoryFromSearch(search: string): CategoryFilter {
+  const params = new URLSearchParams(search);
+  const requestedCategory =
+    params.get("collection") || params.get("productCollection");
+
+  return categories.some(({ value }) => value === requestedCategory)
+    ? (requestedCategory as CategoryFilter)
+    : "ALL";
+}
 
 const genderOptions: { value: GenderFilter; label: string }[] = [
   { value: "ALL", label: "All" },
@@ -96,9 +106,13 @@ function getCategoryLabel(collection: ProductCollection): string {
 }
 
 export default function Products() {
+  const history = useHistory();
+  const location = useLocation();
   const { cartItems, addToBasket, totalQuantity, getQuantityInBasket } = useBasket();
   const [products, setProducts] = useState<Product[]>([]);
-  const [activeCategory, setActiveCategory] = useState<CategoryFilter>("ALL");
+  const [activeCategory, setActiveCategory] = useState<CategoryFilter>(() =>
+    getCategoryFromSearch(location.search),
+  );
   const [genderFilter, setGenderFilter] = useState<GenderFilter>("ALL");
   const [sortBy, setSortBy] = useState<SortOption>("newest");
   const [searchInput, setSearchInput] = useState("");
@@ -108,6 +122,27 @@ export default function Products() {
   const [wishlistIds, setWishlistIds] = useState<string[]>(() =>
     readStoredIds(WISHLIST_STORAGE_KEY),
   );
+
+  useEffect(() => {
+    const category = getCategoryFromSearch(location.search);
+    setActiveCategory(category);
+    setGenderFilter("ALL");
+    setPage(1);
+
+    const params = new URLSearchParams(location.search);
+    const collectionValue =
+      params.get("collection") || params.get("productCollection");
+    if (collectionValue && category === "ALL") {
+      params.delete("collection");
+      params.delete("productCollection");
+      const search = params.toString();
+      history.replace({
+        pathname: location.pathname,
+        search: search ? `?${search}` : "",
+        hash: location.hash,
+      });
+    }
+  }, [history, location.hash, location.pathname, location.search]);
 
   const newArrivalIds = new Set(
     [...products]
@@ -162,6 +197,21 @@ export default function Products() {
     setActiveCategory(category);
     setGenderFilter("ALL");
     setPage(1);
+
+    const params = new URLSearchParams(location.search);
+    params.delete("productCollection");
+    if (category === "ALL") params.delete("collection");
+    else params.set("collection", category);
+
+    const search = params.toString();
+    const nextSearch = search ? `?${search}` : "";
+    if (nextSearch !== location.search) {
+      history.push({
+        pathname: location.pathname,
+        search: nextSearch,
+        hash: location.hash,
+      });
+    }
   };
 
   const toggleWishlist = (productId: string) => {
@@ -174,9 +224,7 @@ export default function Products() {
   };
 
   const clearFilters = () => {
-    setActiveCategory("ALL");
-    setGenderFilter("ALL");
-    setPage(1);
+    handleCategoryChange("ALL");
     setSortBy("newest");
     setSearchInput("");
   };

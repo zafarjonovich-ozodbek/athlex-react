@@ -1,11 +1,7 @@
-interface HeroBannerProps {
-  className?: string;
-}
-
-export default function HeroBanner({ className = "" }: HeroBannerProps) {
+export default function HeroBanner() {
   return (
     <div
-      className={`athlex-page-hero ${className}`.trim()}
+      className="athlex-page-hero"
       role="img"
       aria-label="Athlex fitness collection"
       style={{

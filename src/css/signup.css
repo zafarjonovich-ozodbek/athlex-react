@@ -1,68 +1,177 @@
-.athlex-signup-dialog {
+.auth-modal {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-y: auto;
+  padding: 16px;
+}
+
+.MuiBackdrop-root.auth-backdrop {
+  background: rgb(22 30 36 / 64%);
+  backdrop-filter: blur(5px);
+}
+
+.auth-dialog {
   position: relative;
-  overflow: visible !important;
-  padding: 12px 8px 8px;
-  border: 1px solid var(--athlex-surface);
-  border-radius: 20px !important;
-  background: var(--athlex-background) !important;
+  display: flex;
+  width: 460px;
+  max-width: 92vw;
+  max-height: calc(100vh - 32px);
+  flex-direction: column;
+  overflow-y: auto;
+  box-sizing: border-box;
+  padding: 32px;
+  border: 1px solid var(--athlex-border);
+  border-radius: 20px;
+  outline: none;
+  background: var(--athlex-card);
   color: var(--athlex-primary);
+  box-shadow: 0 20px 56px rgb(41 52 61 / 20%);
 }
 
-.athlex-signup-close {
-  position: absolute !important;
-  top: 12px;
-  right: 12px;
-  color: var(--athlex-secondary) !important;
-}
-
-.athlex-signup-title {
-  padding: 28px 28px 12px !important;
-  color: var(--athlex-primary);
-  font-size: 25px !important;
-  font-weight: 700 !important;
-  letter-spacing: -0.03em !important;
-}
-
-.athlex-signup-subtitle {
-  margin-top: 7px !important;
+.auth-close.MuiIconButton-root {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 36px;
+  height: 36px;
   color: var(--athlex-secondary);
-  font-size: 14px !important;
-  font-weight: 400 !important;
-  letter-spacing: 0 !important;
 }
 
-.athlex-signup-dialog .MuiDialogContent-root {
-  padding: 12px 28px 28px;
+.auth-close.MuiIconButton-root:hover {
+  background: var(--athlex-surface);
+  color: var(--athlex-primary);
 }
 
-.athlex-signup-dialog .MuiOutlinedInput-root {
+.auth-wordmark {
+  margin: 0 44px 19px 0;
+  color: var(--athlex-primary);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: .2em;
+}
+
+.auth-dialog h2 {
+  margin: 0;
+  color: var(--athlex-primary);
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -.04em;
+  line-height: 1.2;
+}
+
+.auth-subtitle {
+  margin: 8px 0 22px;
+  color: var(--athlex-secondary);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.auth-tabs {
+  display: grid;
+  width: 100%;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  margin-bottom: 22px;
+  padding: 4px;
+  border-radius: 11px;
+  background: var(--athlex-surface);
+}
+
+.auth-tabs button {
+  min-height: 38px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--athlex-secondary);
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  transition: color 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
+}
+
+.auth-tabs button:hover { color: var(--athlex-primary); }
+.auth-tabs button.is-active { background: var(--athlex-accent); color: var(--athlex-primary); }
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.auth-field {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.auth-field > label {
+  color: var(--athlex-primary);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.auth-text-field .MuiOutlinedInput-root {
+  height: 50px;
   border-radius: 10px;
-  background: #fff;
+  background: var(--athlex-surface);
+  color: var(--athlex-primary);
+  font-size: 14px;
 }
 
-.athlex-signup-dialog .MuiOutlinedInput-notchedOutline {
-  border-color: var(--athlex-surface);
+.auth-text-field .MuiOutlinedInput-input { padding: 13px 12px; }
+.auth-text-field .MuiOutlinedInput-input::placeholder { color: var(--athlex-secondary); opacity: 1; }
+.auth-text-field .MuiInputAdornment-root { color: var(--athlex-secondary); }
+.auth-text-field .MuiOutlinedInput-notchedOutline { border-color: var(--athlex-border); }
+.auth-text-field .MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline { border-color: var(--athlex-secondary); }
+.auth-text-field .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline { border-width: 1px; border-color: var(--athlex-accent); }
+.auth-text-field .MuiIconButton-root { color: var(--athlex-secondary); }
+.auth-text-field .MuiIconButton-root:hover { background: rgb(165 184 168 / 18%); color: var(--athlex-primary); }
+.auth-text-field .MuiInputBase-input.Mui-disabled { -webkit-text-fill-color: var(--athlex-secondary); }
+
+.auth-submit.MuiButton-root {
+  width: 100%;
+  min-height: 52px;
+  margin-top: 4px;
+  border-radius: 10px;
+  background: var(--athlex-accent);
+  box-shadow: none;
+  color: var(--athlex-primary);
+  font-size: 15px;
+  font-weight: 600;
+  text-transform: none;
+  transition: background-color 160ms ease, transform 160ms ease;
 }
 
-.athlex-signup-dialog .Mui-focused .MuiOutlinedInput-notchedOutline {
-  border-color: var(--athlex-accent) !important;
+.auth-submit.MuiButton-root:hover { background: #95aa99; box-shadow: none; transform: translateY(-1px); }
+.auth-submit.MuiButton-root.Mui-disabled { background: var(--athlex-surface); color: var(--athlex-secondary); }
+
+.auth-footer {
+  margin: 20px 0 0;
+  color: var(--athlex-secondary);
+  font-size: 13px;
+  text-align: center;
 }
 
-.athlex-signup-submit {
-  min-height: 48px;
-  margin-top: 4px !important;
-  border-radius: 10px !important;
-  background: var(--athlex-accent) !important;
-  box-shadow: none !important;
-  color: var(--athlex-primary) !important;
-  font-weight: 700 !important;
-  text-transform: none !important;
+.auth-footer button {
+  padding: 2px 3px;
+  border: 0;
+  background: transparent;
+  color: var(--athlex-primary);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
 }
 
-.athlex-signup-submit:hover { background: #95aa99 !important; }
+.auth-footer button:hover { color: #52675a; text-decoration: underline; text-underline-offset: 3px; }
 
 @media (max-width: 480px) {
-  .athlex-signup-dialog { margin: 16px !important; }
-  .athlex-signup-title { padding: 24px 20px 10px !important; font-size: 22px !important; }
-  .athlex-signup-dialog .MuiDialogContent-root { padding: 12px 20px 22px; }
+  .auth-dialog { padding: 28px 24px; }
+  .auth-dialog h2 { font-size: 25px; }
+}
+
+@media (max-width: 360px) {
+  .auth-dialog { padding: 26px 20px; }
 }

@@ -4,8 +4,8 @@ import "../../../css/footer.css";
 
 const FooterSurface = styled.footer`
   width: 100%;
-  background: var(--athlex-primary, #29343D);
-  color: #F6F8FA;
+  background: var(--athlex-primary, #29343d);
+  color: #f6f8fa;
 `;
 
 const socialLinks = [
@@ -20,11 +20,13 @@ export default function Footer() {
       <div className="athlex-footer-inner">
         <div className="athlex-footer-top">
           <div className="athlex-footer-brand">
-            <Link to="/" className="athlex-wordmark footer-wordmark">
-              <span className="athlex-mark" aria-hidden="true">
-                A
-              </span>
-              <span>ATHLEX</span>
+            <Link to="/" className="athlex-wordmark footer-wordmark" aria-label="Athlex home">
+              <img
+                src={`${process.env.PUBLIC_URL}/icons/athlex-logo.svg`}
+                width="123"
+                height="32"
+                alt="Athlex"
+              />
             </Link>
             <p>
               Performance essentials for every body, every session, and every
@@ -42,9 +44,9 @@ export default function Footer() {
 
           <div className="athlex-footer-contact">
             <h2>Contact</h2>
-            <a href="mailto:devexuz@gmail.com">devexuz@gmail.com</a>
-            <a href="tel:+97145547777">+971 4 554 7777</a>
-            <p>Downtown, Dubai</p>
+            <a href="mailto:devexuz@gmail.com">athlex@gmail.com</a>
+            <a href="tel:+97145547777">010 8213 6916</a>
+            <p>S.Korea, Seoul</p>
           </div>
 
           <nav className="athlex-footer-social" aria-label="Social media">

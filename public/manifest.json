@@ -1,3 +1,16 @@
 {
-  "name": "BURAK"
+  "name": "ATHLEX",
+  "short_name": "ATHLEX",
+  "start_url": ".",
+  "display": "standalone",
+  "theme_color": "#29343D",
+  "background_color": "#F6F8FA",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
 }

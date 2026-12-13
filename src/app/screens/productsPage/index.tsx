@@ -10,7 +10,7 @@ export default function ProductsPage() {
 
   return (
     <>
-      <HeroBanner className="athlex-page-hero-products" />
+      <HeroBanner />
       <div className={"products-page"}>
         <Switch>
           <Route path={`${products.path}/:productId`}>

@@ -43,7 +43,7 @@ export default function ProductCategories() {
             <Link
               className={`category-card category-card-${index + 1}`}
               key={category.collection}
-              to="/products"
+              to={`/products?collection=${category.collection}`}
               style={{
                 //@ts-ignore
                 backgroundImage: `url("${process.env.PUBLIC_URL}${category.image}")`,

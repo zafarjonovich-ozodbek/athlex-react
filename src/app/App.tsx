@@ -81,6 +81,7 @@ function App() {
         loginOpen={loginOpen}
         handleLoginClose={handleLoginClose}
         handleSignupClose={handleSignupClose}
+        setSignupOpen={setSignupOpen}
         setAuthMember={setAuthMember}
         setLoginOpen={setLoginOpen}
       />
