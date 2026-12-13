@@ -2,7 +2,10 @@ import { configureStore, ThunkAction, Action } from "@reduxjs/toolkit";
 import HomePageReducer from "./screens/homePage/slice";
 import reduxLogger from "redux-logger";
 import ProductsPageReducers from "./screens/productsPage/slice";
-import CartReducer, { CART_STORAGE_KEY } from "./screens/productsPage/cartSlice";
+import CartReducer, {
+  CART_STORAGE_KEY,
+} from "./screens/productsPage/cartSlice";
+import OrdersPageReducer from "./screens/ordersPage/slice";
 
 export const store = configureStore({
   // Log qoldirish uchun
@@ -13,6 +16,7 @@ export const store = configureStore({
     homePage: HomePageReducer,
     productsPage: ProductsPageReducers,
     cart: CartReducer,
+    ordersPage: OrdersPageReducer,
   },
 });
 

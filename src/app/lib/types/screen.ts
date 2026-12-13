@@ -1,5 +1,6 @@
 import { Member } from "./member";
 import { Product } from "./product";
+import { Order } from "./order";
 import type { CartState } from "../../screens/productsPage/cartSlice";
 
 /** REACT APP STATE */
@@ -7,6 +8,7 @@ export interface AppRootState {
   homePage: HomePageState;
   productsPage: ProductsPageState;
   cart: CartState;
+  ordersPage: OrdersPageState;
 }
 
 /** HOMEPAGE  */
@@ -23,3 +25,8 @@ export interface ProductsPageState {
   products: Product[];
 }
 /** ORDERS PAGE  */
+export interface OrdersPageState {
+  pausedOrders: Order[];
+  processOrders: Order[];
+  finishedOrders: Order[];
+}

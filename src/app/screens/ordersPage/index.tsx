@@ -7,10 +7,25 @@ import LocationOnIcon from "@mui/icons-material/LocationOn"; //@ts-ignore
 import PausedOrders from "./PausedOrders"; //@ts-ignore
 import ProcessOrders from "./ProcessOrders"; //@ts-ignore
 import FinishedOrders from "./FinishedOrders"; //@ts-ignore
+import { useDispatch } from "react-redux";
+import { Dispatch } from "@reduxjs/toolkit";
+import { setPausedOrders, setProcessOrders, setFinishedOrders } from "./slice"; //@ts-ignore
 import "../../../css/order.css";
+import { Order } from "../../lib/types/order";
+
+// "ACTION" larni 'kamanda nomini berib chaqiryapmiz
+const actionDispatch = (dispatch: Dispatch) => ({
+  setPausedOrders: (data: Order[]) => dispatch(setPausedOrders(data)), // Eshmat 'Dispatch' orqali => ACTION +payload(data)
+  setProcessOrders: (data: Order[]) => dispatch(setProcessOrders(data)),
+  setFinishedOrders: (data: Order[]) => dispatch(setFinishedOrders(data)),
+});
 
 export default function OrdersPage() {
+  const { setPausedOrders, setProcessOrders, setFinishedOrders } =
+    actionDispatch(useDispatch());
   const [value, setValue] = useState("1");
+
+  /** HANDLERS */
 
   const handleChange = (e: SyntheticEvent, newValue: string) => {
     setValue(newValue);
