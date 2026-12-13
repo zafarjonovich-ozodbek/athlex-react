@@ -8,6 +8,7 @@ import CssBaseline from "@mui/material/CssBaseline";
 import { ThemeProvider } from "@mui/material/styles";
 import { BrowserRouter as Router } from "react-router-dom";
 import theme from "./app/MaterialTheme"; //ts-ignore
+import ContextProvider from "./app/context/ContextProvider";
 // import "./css/index.css";
 
 // GLOBAL INTEGRATION
@@ -19,7 +20,9 @@ root.render(
       <ThemeProvider theme={theme}>
         <CssBaseline />
         <Router>
-          <App />
+          <ContextProvider>
+            <App />
+          </ContextProvider>
         </Router>
       </ThemeProvider>
     </Provider>

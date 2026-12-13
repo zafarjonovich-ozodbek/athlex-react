@@ -3,6 +3,7 @@ import { NavLink } from "react-router-dom";
 import { MouseEvent, useState } from "react";
 import Basket from "./Basket";
 import { Member } from "../../lib/types/member";
+import useBasket from "../../hooks/useBasket";
 
 interface HomeNavbarProps {
   authMember?: Member | null;
@@ -17,6 +18,7 @@ export default function HomeNavbar({
   setLoginOpen,
   handleLogoutRequest,
 }: HomeNavbarProps) {
+  const basket = useBasket();
   const [profileAnchor, setProfileAnchor] = useState<HTMLElement | null>(null);
   const profileMenuOpen = Boolean(profileAnchor);
 
@@ -73,7 +75,19 @@ export default function HomeNavbar({
           </NavLink>
         </nav>
         <div className="home-nav-actions">
-          <Basket />
+          <Basket
+            cartItems={basket.cartItems} //@ts-ignore
+            onAdd={(item) => basket.increaseQuantity(item._id, item.variant)} //@ts-ignore
+            onDelete={(item) => basket.decreaseQuantity(item._id, item.variant)}
+            onDeleteAll={basket.clearBasket} //@ts-ignore
+            onRemove={(item) => basket.removeFromBasket(item._id, item.variant)}
+            totalQuantity={basket.totalQuantity}
+            subtotal={basket.calculateSubtotal()}
+            shippingCost={basket.calculateShipping()}
+            total={basket.calculateTotal()}
+            freeShippingUnlocked={basket.freeShippingUnlocked}
+            amountToFreeShipping={basket.amountToFreeShipping}
+          />
           {!authMember ? (
             <>
               <Button

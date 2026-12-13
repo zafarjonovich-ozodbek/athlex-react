@@ -13,7 +13,7 @@ import "../css/app.css"; //@ts-ignore
 import "../css/navbar.css"; //@ts-ignore
 import "../css/footer.css";
 import { useRef, useState } from "react";
-import { Member } from "./lib/types/member";
+import { useGlobals } from "./hooks/useGlobals";
 import MemberService from "./services/MemberService";
 import { Messages } from "./lib/config";
 import { sweetErrorHandling, sweetSuccessAlert } from "./lib/sweetAlert";
@@ -23,14 +23,7 @@ function App() {
   console.log("Locaiton:", location);
   const [signupOpen, setSignupOpen] = useState<boolean>(false);
   const [loginOpen, setLoginOpen] = useState<boolean>(false);
-  const [authMember, setAuthMember] = useState<Member | null>(() => {
-    try {
-      const savedMember = localStorage.getItem("memberData");
-      return savedMember ? (JSON.parse(savedMember) as Member) : null;
-    } catch {
-      return null;
-    }
-  });
+  const { authMember, setAuthMember } = useGlobals();
   const logoutRequestInFlight = useRef(false);
 
   /** HANDLERS */
@@ -55,7 +48,7 @@ function App() {
 
   return (
     <>
-      {location.pathname === "/" ? (
+      {location.pathname === "/" || location.pathname === "/orders" ? (
         <HomeNavbar
           authMember={authMember}
           onSignupOpen={() => setSignupOpen(true)}
@@ -83,7 +76,7 @@ function App() {
           />
         </Route>
         <Route path="/orders">
-          <OrdersPage />
+          <OrdersPage authMember={authMember} />
         </Route>
         <Route path="/member-page">
           <UserPage />

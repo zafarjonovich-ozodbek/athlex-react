@@ -13,6 +13,7 @@ import { NavLink, useLocation } from "react-router-dom"; //@ts-ignore
 import Basket from "./Basket";
 import { Member } from "../../lib/types/member";
 import { MouseEvent, useState } from "react";
+import useBasket from "../../hooks/useBasket";
 
 interface OtherNavbarProps {
   authMember?: Member | null;
@@ -27,6 +28,7 @@ export default function OtherNavbar({
   setLoginOpen,
   handleLogoutRequest,
 }: OtherNavbarProps) {
+  const basket = useBasket();
   const pathname = useLocation().pathname;
   const isShopPage = pathname.startsWith("/products");
   const isHelpPage = pathname === "/help";
@@ -99,7 +101,23 @@ export default function OtherNavbar({
             </Box>
 
             {/* BUSKET */}
-            <Basket />
+            <Basket
+              cartItems={basket.cartItems} //@ts-ignore
+              onAdd={(item) => basket.increaseQuantity(item._id, item.variant)} //@ts-ignore
+              onDelete={(item) =>
+                basket.decreaseQuantity(item._id, item.variant)
+              }
+              onDeleteAll={basket.clearBasket} //@ts-ignore
+              onRemove={(item) =>
+                basket.removeFromBasket(item._id, item.variant)
+              }
+              totalQuantity={basket.totalQuantity}
+              subtotal={basket.calculateSubtotal()}
+              shippingCost={basket.calculateShipping()}
+              total={basket.calculateTotal()}
+              freeShippingUnlocked={basket.freeShippingUnlocked}
+              amountToFreeShipping={basket.amountToFreeShipping}
+            />
 
             {!authMember ? (
               <Box>
@@ -121,7 +139,7 @@ export default function OtherNavbar({
             ) : (
               <>
                 <IconButton
-                className="user-avatar"
+                  className="user-avatar"
                   onClick={handleProfileOpen}
                   aria-label="Open profile menu"
                   aria-haspopup="menu"
