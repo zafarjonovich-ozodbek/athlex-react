@@ -12,8 +12,11 @@ import AuthenticationModal from "./components/auth"; //@ts-ignore
 import "../css/app.css"; //@ts-ignore
 import "../css/navbar.css"; //@ts-ignore
 import "../css/footer.css";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Member } from "./lib/types/member";
+import MemberService from "./services/MemberService";
+import { Messages } from "./lib/config";
+import { sweetErrorHandling, sweetSuccessAlert } from "./lib/sweetAlert";
 
 function App() {
   const location = useLocation();
@@ -28,11 +31,27 @@ function App() {
       return null;
     }
   });
+  const logoutRequestInFlight = useRef(false);
 
   /** HANDLERS */
 
   const handleSignupClose = () => setSignupOpen(false);
   const handleLoginClose = () => setLoginOpen(false);
+
+  const handleLogoutRequest = async () => {
+    if (logoutRequestInFlight.current) return;
+
+    logoutRequestInFlight.current = true;
+    try {
+      await new MemberService().logout();
+      setAuthMember(null);
+      await sweetSuccessAlert("You have been logged out successfully.");
+    } catch (error: unknown) {
+      await sweetErrorHandling(error, Messages.error1);
+    } finally {
+      logoutRequestInFlight.current = false;
+    }
+  };
 
   return (
     <>
@@ -41,12 +60,14 @@ function App() {
           authMember={authMember}
           onSignupOpen={() => setSignupOpen(true)}
           setLoginOpen={setLoginOpen}
+          handleLogoutRequest={handleLogoutRequest}
         />
       ) : location.pathname.startsWith("/products") ? null : (
         <OtherNavbar
           authMember={authMember}
           onSignupOpen={() => setSignupOpen(true)}
           setLoginOpen={setLoginOpen}
+          handleLogoutRequest={handleLogoutRequest}
         />
       )}
       <Switch>
@@ -58,6 +79,7 @@ function App() {
             authMember={authMember}
             onSignupOpen={() => setSignupOpen(true)}
             setLoginOpen={setLoginOpen}
+            handleLogoutRequest={handleLogoutRequest}
           />
         </Route>
         <Route path="/orders">

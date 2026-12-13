@@ -1,23 +1,48 @@
 // COOMMON component = usebl component
-import { Box, Button, Container, Stack } from "@mui/material";
+import {
+  Avatar,
+  Box,
+  Button,
+  Container,
+  IconButton,
+  Menu,
+  MenuItem,
+  Stack,
+} from "@mui/material";
 import { NavLink, useLocation } from "react-router-dom"; //@ts-ignore
 import Basket from "./Basket";
 import { Member } from "../../lib/types/member";
+import { MouseEvent, useState } from "react";
 
 interface OtherNavbarProps {
   authMember?: Member | null;
   onSignupOpen?: () => void;
   setLoginOpen: (open: boolean) => void;
+  handleLogoutRequest: () => Promise<void>;
 }
 
 export default function OtherNavbar({
   authMember = null,
   onSignupOpen,
   setLoginOpen,
+  handleLogoutRequest,
 }: OtherNavbarProps) {
   const pathname = useLocation().pathname;
   const isShopPage = pathname.startsWith("/products");
   const isHelpPage = pathname === "/help";
+  const [profileAnchor, setProfileAnchor] = useState<HTMLElement | null>(null);
+  const profileMenuOpen = Boolean(profileAnchor);
+
+  const handleProfileOpen = (event: MouseEvent<HTMLElement>) => {
+    setProfileAnchor(event.currentTarget);
+  };
+
+  const handleProfileClose = () => setProfileAnchor(null);
+
+  const handleLogoutClick = () => {
+    handleProfileClose();
+    void handleLogoutRequest();
+  };
 
   return (
     <div
@@ -94,11 +119,31 @@ export default function OtherNavbar({
                 </Button>
               </Box>
             ) : (
-              <img
+              <>
+                <IconButton
                 className="user-avatar"
-                // src={"/icons/default-user.svg"}
-                aria-haspopup={"true"}
-              />
+                  onClick={handleProfileOpen}
+                  aria-label="Open profile menu"
+                  aria-haspopup="menu"
+                  aria-expanded={profileMenuOpen ? "true" : undefined}
+                >
+                  <Avatar
+                    src={authMember.memberImage}
+                    alt={authMember.memberNick}
+                    sx={{ width: 42, height: 42 }}
+                  >
+                    {authMember.memberNick.slice(0, 1).toUpperCase()}
+                  </Avatar>
+                </IconButton>
+                <Menu
+                  anchorEl={profileAnchor}
+                  open={profileMenuOpen}
+                  onClose={handleProfileClose}
+                  MenuListProps={{ "aria-label": "Profile menu" }}
+                >
+                  <MenuItem onClick={handleLogoutClick}>Logout</MenuItem>
+                </Menu>
+              </>
             )}
           </Stack>
         </Stack>

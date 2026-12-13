@@ -77,16 +77,9 @@ class MemberService {
   }
 
   public async logout(): Promise<void> {
-    try {
-      const url = this.path + "/member/logout";
-      const result = await axios.post(url, {}, { withCredentials: true });
-      console.log("Logout:", result);
-
-      localStorage.removeItem("memberData");
-    } catch (err) {
-      console.log("ERROR, logout:", err);
-      throw err;
-    }
+    const url = this.path + "/member/logout";
+    await axios.post<void>(url, {}, { withCredentials: true });
+    localStorage.removeItem("memberData");
   }
 
   public async updateMember(input: MemberUpdateInput): Promise<Member> {

@@ -9,12 +9,14 @@ interface ProductsPageProps {
   authMember: Member | null;
   onSignupOpen: () => void;
   setLoginOpen: (open: boolean) => void;
+  handleLogoutRequest: () => Promise<void>;
 }
 
 export default function ProductsPage({
   authMember,
   onSignupOpen,
   setLoginOpen,
+  handleLogoutRequest,
 }: ProductsPageProps) {
   const products = useRouteMatch();
   console.log("products:", products);
@@ -25,6 +27,7 @@ export default function ProductsPage({
         authMember={authMember}
         onSignupOpen={onSignupOpen}
         setLoginOpen={setLoginOpen}
+        handleLogoutRequest={handleLogoutRequest}
       />
       <div className={"products-page"}>
         <Switch>

@@ -1,5 +1,6 @@
-import { Button } from "@mui/material";
+import { Avatar, Button, Menu, MenuItem } from "@mui/material";
 import { NavLink } from "react-router-dom";
+import { MouseEvent, useState } from "react";
 import Basket from "./Basket";
 import { Member } from "../../lib/types/member";
 
@@ -7,13 +8,28 @@ interface HomeNavbarProps {
   authMember?: Member | null;
   onSignupOpen?: () => void;
   setLoginOpen: (open: boolean) => void;
+  handleLogoutRequest: () => Promise<void>;
 }
 
 export default function HomeNavbar({
   authMember = null,
   onSignupOpen,
   setLoginOpen,
+  handleLogoutRequest,
 }: HomeNavbarProps) {
+  const [profileAnchor, setProfileAnchor] = useState<HTMLElement | null>(null);
+  const profileMenuOpen = Boolean(profileAnchor);
+
+  const handleProfileOpen = (event: MouseEvent<HTMLElement>) => {
+    setProfileAnchor(event.currentTarget);
+  };
+
+  const handleProfileClose = () => setProfileAnchor(null);
+
+  const handleLogoutClick = () => {
+    handleProfileClose();
+    void handleLogoutRequest();
+  };
 
   return (
     <header
@@ -58,7 +74,7 @@ export default function HomeNavbar({
         </nav>
         <div className="home-nav-actions">
           <Basket />
-          {!authMember && (
+          {!authMember ? (
             <>
               <Button
                 onClick={() => setLoginOpen(true)}
@@ -74,6 +90,32 @@ export default function HomeNavbar({
               >
                 Sign Up
               </Button>
+            </>
+          ) : (
+            <>
+              <Button
+                className="home-profile-button"
+                onClick={handleProfileOpen}
+                aria-label="Open profile menu"
+                aria-haspopup="menu"
+                aria-expanded={profileMenuOpen ? "true" : undefined}
+              >
+                <Avatar
+                  src={authMember.memberImage}
+                  alt={authMember.memberNick}
+                  sx={{ width: 32, height: 32 }}
+                >
+                  {authMember.memberNick.slice(0, 1).toUpperCase()}
+                </Avatar>
+              </Button>
+              <Menu
+                anchorEl={profileAnchor}
+                open={profileMenuOpen}
+                onClose={handleProfileClose}
+                MenuListProps={{ "aria-label": "Profile menu" }}
+              >
+                <MenuItem onClick={handleLogoutClick}>Logout</MenuItem>
+              </Menu>
             </>
           )}
         </div>
