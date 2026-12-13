@@ -4,6 +4,7 @@ import { MouseEvent, useState } from "react";
 import Basket from "./Basket";
 import { Member } from "../../lib/types/member";
 import useBasket from "../../hooks/useBasket";
+import { getMemberImageUrl } from "../../lib/utils/memberImage";
 
 interface HomeNavbarProps {
   authMember?: Member | null;
@@ -34,20 +35,11 @@ export default function HomeNavbar({
   };
 
   return (
-    <header
-      className="home-navbar"
-      style={{
-        //@ts-ignore
-        backgroundImage: `url(${process.env.PUBLIC_URL}/img/home-navbar-img.jpeg)`,
-        backgroundPosition: "center",
-        backgroundSize: "100% 100%",
-        backgroundRepeat: "no-repeat",
-      }}
-    >
+    <header className="home-navbar">
       <div className="home-navbar-inner">
         <NavLink to="/" className="athlex-wordmark" aria-label="Athlex home">
           <img
-            src="/icons/athlex-logo.svg"
+            src={`${process.env.PUBLIC_URL}/icons/athlex-logo.svg`}
             width="123"
             height="32"
             alt="Athlex"
@@ -58,7 +50,7 @@ export default function HomeNavbar({
             Home
           </NavLink>
           <NavLink to="/products" activeClassName="active">
-            Shop
+            Products
           </NavLink>
           {authMember && (
             <NavLink to="/orders" activeClassName="active">
@@ -115,7 +107,7 @@ export default function HomeNavbar({
                 aria-expanded={profileMenuOpen ? "true" : undefined}
               >
                 <Avatar
-                  src={authMember.memberImage}
+                  src={getMemberImageUrl(authMember.memberImage)}
                   alt={authMember.memberNick}
                   sx={{ width: 32, height: 32 }}
                 >

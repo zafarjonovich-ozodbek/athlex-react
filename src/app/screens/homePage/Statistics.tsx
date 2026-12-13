@@ -8,28 +8,28 @@ export default function Statistics() {
       <Container>
         <Stack className={"info"}>
           <Stack className={"static-box"}>
-            <Box className={"static-num"}>12</Box>
-            <Box className={"static-text"}>Restaurant</Box>
+            <Box className={"static-num"}>7</Box>
+            <Box className={"static-text"}>Fillials</Box>
           </Stack>
 
-          <Divider height="64" width="2" bg="#E3C08D" />
+          <Divider height="64" width="2" bg="var(--athlex-accent)" />
 
           <Stack className={"static-box"}>
-            <Box className={"static-num"}>8</Box>
+            <Box className={"static-num"}>8 years</Box>
             <Box className={"static-text"}>Experience</Box>
           </Stack>
 
-          <Divider height="64" width="2" bg="#E3C08D" />
+          <Divider height="64" width="2" bg="var(--athlex-accent)" />
 
           <Stack className={"static-box"}>
-            <Box className={"static-num"}>50+</Box>
-            <Box className={"static-text"}>Menu</Box>
+            <Box className={"static-num"}>500+</Box>
+            <Box className={"static-text"}>Products</Box>
           </Stack>
 
-          <Divider height="64" width="2" bg="#E3C08D" />
+          <Divider height="64" width="2" bg="var(--athlex-accent)" />
 
           <Stack className={"static-box"}>
-            <Box className={"static-num"}>200+</Box>
+            <Box className={"static-num"}>20000+</Box>
             <Box className={"static-text"}>Clients</Box>
           </Stack>
         </Stack>

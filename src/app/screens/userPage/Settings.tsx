@@ -3,22 +3,28 @@ import CloudDownloadIcon from "@mui/icons-material/CloudDownload";
 import Button from "@mui/material/Button";
 import { useGlobals } from "../../hooks/useGlobals";
 import { MemberUpdateInput } from "../../lib/types/member";
-import { useState } from "react";
+import { ChangeEvent, useEffect, useRef, useState } from "react";
 import { T } from "../../lib/types/common";
-import { Messages, serverApi } from "../../lib/config";
+import { Messages } from "../../lib/config";
 import MemberService from "../../services/MemberService";
+import { getMemberImageUrl } from "../../lib/utils/memberImage";
 import {
   sweetErrorHandling,
   sweetTopSmallSuccessAlert,
 } from "../../lib/sweetAlert";
 
-export function Settings() {
+interface SettingsProps {
+  profileImagePreview: string;
+  setProfileImagePreview: (image: string) => void;
+}
+
+export function Settings({
+  profileImagePreview,
+  setProfileImagePreview,
+}: SettingsProps) {
   const { authMember, setAuthMember } = useGlobals();
-  const [memberImage, setMemberImage] = useState<string>(
-    authMember?.memberImage
-      ? `${serverApi}/${authMember.memberImage}`
-      : "",
-  );
+  const imageInputRef = useRef<HTMLInputElement>(null);
+  const previewObjectUrl = useRef<string | null>(null);
 
   const [memberUpdateInput, setMemberUpdateInput] = useState<MemberUpdateInput>(
     {
@@ -31,6 +37,23 @@ export function Settings() {
   );
 
   /** HANDLERS */
+
+  const updateImagePreview = (image: string) => {
+    if (previewObjectUrl.current) {
+      URL.revokeObjectURL(previewObjectUrl.current);
+    }
+    previewObjectUrl.current = image.startsWith("blob:") ? image : null;
+    setProfileImagePreview(image);
+  };
+
+  useEffect(
+    () => () => {
+      if (previewObjectUrl.current) {
+        URL.revokeObjectURL(previewObjectUrl.current);
+      }
+    },
+    [],
+  );
 
   const memberNickHandler = (e: T) => {
     memberUpdateInput.memberNick = e.target.value;
@@ -58,8 +81,7 @@ export function Settings() {
       if (
         memberUpdateInput.memberNick === "" ||
         memberUpdateInput.memberPhone === "" ||
-        memberUpdateInput.memberAddress === "" ||
-        memberUpdateInput.memberDesc === ""
+        memberUpdateInput.memberAddress === ""
       ) {
         throw new Error(Messages.error3);
       }
@@ -68,33 +90,47 @@ export function Settings() {
 
       const result = await member.updateMember(memberUpdateInput);
       setAuthMember(result);
+      setMemberUpdateInput((current) => ({
+        ...current,
+        memberImage: result.memberImage,
+      }));
+      updateImagePreview(getMemberImageUrl(result.memberImage) || "");
+      if (imageInputRef.current) imageInputRef.current.value = "";
       await sweetTopSmallSuccessAlert("Updated successfully", 1000);
     } catch (err) {
       console.log(err);
-      sweetErrorHandling(err).then();
+      updateImagePreview(getMemberImageUrl(authMember?.memberImage) || "");
+      setMemberUpdateInput((current) => ({
+        ...current,
+        memberImage: authMember?.memberImage,
+      }));
+      if (imageInputRef.current) imageInputRef.current.value = "";
+      sweetErrorHandling(
+        err,
+        "We couldn't update your profile. Please check your connection and try again.",
+      ).then();
     }
   };
 
-  const handleImageViewer = (e: T) => {
-    const file = e.target.files[0];
-    const fileType = file.type,
-      validateImageTypes = ["image/jpg", "image/jpeg", "image/png"];
+  const handleImageViewer = (e: ChangeEvent<HTMLInputElement>) => {
+    const file = e.currentTarget.files?.[0];
+    if (!file) return;
+    const fileType = file.type;
+    const validateImageTypes = ["image/jpg", "image/jpeg", "image/png"];
 
     if (!validateImageTypes.includes(fileType)) {
       sweetErrorHandling(Messages.error4).then();
+      e.currentTarget.value = "";
     } else {
-      if (file) {
-        memberUpdateInput.memberImage = file;
-        setMemberUpdateInput({ ...memberUpdateInput });
-        setMemberImage(URL.createObjectURL(file));
-      }
+      setMemberUpdateInput((current) => ({ ...current, memberImage: file }));
+      updateImagePreview(URL.createObjectURL(file));
     }
   };
   return (
     <Box className={"settings"}>
       <Box className={"member-media-frame"}>
         <Avatar
-          src={memberImage}
+          src={profileImagePreview || undefined}
           className={"mb-image"}
           alt="Profile preview"
         >
@@ -104,9 +140,15 @@ export function Settings() {
           <span>Upload image</span>
           <p>JPG, JPEG, PNG formats only!</p>
           <div className={"up-del-box"}>
-            <Button component="label" onChange={handleImageViewer}>
+            <Button component="label">
               <CloudDownloadIcon />
-              <input type="file" hidden />
+              <input
+                ref={imageInputRef}
+                type="file"
+                hidden
+                accept="image/jpeg,image/png,.jpg,.jpeg,.png"
+                onChange={handleImageViewer}
+              />
             </Button>
           </div>
         </div>

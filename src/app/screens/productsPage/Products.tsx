@@ -7,6 +7,7 @@ import FavoriteBorderIcon from "@mui/icons-material/FavoriteBorder";
 import AddShoppingCartIcon from "@mui/icons-material/AddShoppingCart";
 import CheckIcon from "@mui/icons-material/Check";
 import { Link } from "react-router-dom";
+import CustomDropdown from "../../components/common/CustomDropdown";
 
 import ProductService from "../../services/ProductService";
 import { serverApi } from "../../lib/config";
@@ -243,20 +244,23 @@ export default function Products() {
             </div>
           )}
 
-          <label className="shop-sort-control">
+          <div className="shop-sort-control">
             <span>Sort by</span>
-            <select
+            <CustomDropdown
+              ariaLabel="Sort products"
+              className="shop-sort-dropdown"
               value={sortBy}
-              onChange={(event) => {
-                setSortBy(event.target.value as SortOption);
+              onChange={(value) => {
+                setSortBy(value as SortOption);
                 setPage(1);
               }}
-            >
-              <option value="newest">Newest</option>
-              <option value="cheapest">Cheapest</option>
-              <option value="popular">Popular</option>
-            </select>
-          </label>
+              options={[
+                { value: "newest", label: "Newest" },
+                { value: "cheapest", label: "Cheapest" },
+                { value: "popular", label: "Popular" },
+              ]}
+            />
+          </div>
         </div>
 
         <div className="shop-results-summary" aria-live="polite">

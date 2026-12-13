@@ -3,11 +3,19 @@ import { Settings } from "./Settings";
 import { useGlobals } from "../../hooks/useGlobals"; //@ts-ignore
 import "../../../css/userPage.css";
 import { useHistory } from "react-router-dom";
-import { serverApi } from "../../lib/config";
+import { useEffect, useState } from "react";
+import { getMemberImageUrl } from "../../lib/utils/memberImage";
 
 export default function UserPage() {
   const history = useHistory();
   const { authMember } = useGlobals();
+  const savedImageUrl = getMemberImageUrl(authMember?.memberImage) || "";
+  const [profileImagePreview, setProfileImagePreview] =
+    useState(savedImageUrl);
+
+  useEffect(() => {
+    setProfileImagePreview(savedImageUrl);
+  }, [savedImageUrl]);
 
   if (!authMember) history.push("/");
   return (
@@ -23,7 +31,10 @@ export default function UserPage() {
             <Box display={"flex"} flexDirection={"column"}>
               <Box className={"menu-name"}>Edit profile details</Box>
               <Box className={"menu-content"}>
-                <Settings />
+                <Settings
+                  profileImagePreview={profileImagePreview}
+                  setProfileImagePreview={setProfileImagePreview}
+                />
               </Box>
             </Box>
           </Stack>
@@ -37,11 +48,7 @@ export default function UserPage() {
               >
                 <div className={"order-user-img"}>
                     <Avatar
-                      src={
-                        authMember?.memberImage
-                          ? `${serverApi}/${authMember.memberImage}`
-                          : undefined
-                      }
+                      src={profileImagePreview || undefined}
                       className={"order-user-avatar"}
                       alt={`${authMember?.memberNick || "Member"} profile`}
                     >

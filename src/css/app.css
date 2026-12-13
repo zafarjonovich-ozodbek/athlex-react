@@ -23,7 +23,7 @@
 }
 
 .App-link {
-  color: rgb(112, 76, 182);
+  color: var(--athlex-secondary);
 }
 
 @keyframes App-logo-float {

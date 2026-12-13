@@ -9,7 +9,7 @@ import { ThemeProvider } from "@mui/material/styles";
 import { BrowserRouter as Router } from "react-router-dom";
 import theme from "./app/MaterialTheme"; //ts-ignore
 import ContextProvider from "./app/context/ContextProvider";
-// import "./css/index.css";
+import "./css/index.css";
 
 // GLOBAL INTEGRATION
 const container = document.getElementById("root")!;

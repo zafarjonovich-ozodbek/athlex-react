@@ -2,22 +2,22 @@
   position: relative;
   overflow: visible !important;
   padding: 12px 8px 8px;
-  border: 1px solid #dce3e8;
+  border: 1px solid var(--athlex-surface);
   border-radius: 20px !important;
-  background: #f4f6f7 !important;
-  color: #252b30;
+  background: var(--athlex-background) !important;
+  color: var(--athlex-primary);
 }
 
 .athlex-signup-close {
   position: absolute !important;
   top: 12px;
   right: 12px;
-  color: #7b858e !important;
+  color: var(--athlex-secondary) !important;
 }
 
 .athlex-signup-title {
   padding: 28px 28px 12px !important;
-  color: #252b30;
+  color: var(--athlex-primary);
   font-size: 25px !important;
   font-weight: 700 !important;
   letter-spacing: -0.03em !important;
@@ -25,7 +25,7 @@
 
 .athlex-signup-subtitle {
   margin-top: 7px !important;
-  color: #7b858e;
+  color: var(--athlex-secondary);
   font-size: 14px !important;
   font-weight: 400 !important;
   letter-spacing: 0 !important;
@@ -41,25 +41,25 @@
 }
 
 .athlex-signup-dialog .MuiOutlinedInput-notchedOutline {
-  border-color: #dce3e8;
+  border-color: var(--athlex-surface);
 }
 
 .athlex-signup-dialog .Mui-focused .MuiOutlinedInput-notchedOutline {
-  border-color: #a9c99a !important;
+  border-color: var(--athlex-accent) !important;
 }
 
 .athlex-signup-submit {
   min-height: 48px;
   margin-top: 4px !important;
   border-radius: 10px !important;
-  background: #c5e3b5 !important;
+  background: var(--athlex-accent) !important;
   box-shadow: none !important;
-  color: #252b30 !important;
+  color: var(--athlex-primary) !important;
   font-weight: 700 !important;
   text-transform: none !important;
 }
 
-.athlex-signup-submit:hover { background: #b5d8a2 !important; }
+.athlex-signup-submit:hover { background: #95aa99 !important; }
 
 @media (max-width: 480px) {
   .athlex-signup-dialog { margin: 16px !important; }

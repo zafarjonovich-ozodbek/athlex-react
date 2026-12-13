@@ -1,31 +1,29 @@
 import { createTheme } from "@mui/material/styles";
-import { common } from "@mui/material/colors";
 import shadow from "./shadow";
 import typography from "./typography";
-import { maxWidth } from "@mui/system";
 
 /**
  * LIGHT THEME (DEFAULT)
  */
 const light = {
   palette: {
-    type: "light",
+    mode: "light" as const,
     background: {
-      default: "#f8f8ff",
-      paper: common.white,
+      default: "#F6F8FA",
+      paper: "#FFFFFF",
     },
     primary: {
-      contrastText: "#d7b586",
-      main: "#343434",
+      contrastText: "#29343D",
+      main: "#A5B8A8",
     },
     secondary: {
-      contrastText: "#343434",
-      main: "#d7b586",
+      contrastText: "#29343D",
+      main: "#E3E8EC",
     },
     text: {
-      primary: "#343434",
-      secondary: "#d7b586",
-      dark: common.black,
+      primary: "#29343D",
+      secondary: "#647581",
+      dark: "#29343D",
     },
   },
   components: {
@@ -39,7 +37,13 @@ const light = {
     MuiCssBaseline: {
       styleOverrides: {
         html: { height: "100%" },
-        body: { background: "#f4f6f8", height: "100%", minHeight: "100%" },
+        body: {
+          background: "#F6F8FA",
+          color: "#29343D",
+          fontFamily: '"Inter", "Helvetica Neue", Arial, sans-serif',
+          height: "100%",
+          minHeight: "100%",
+        },
       },
     },
   },

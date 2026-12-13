@@ -3,7 +3,7 @@ import Badge from "@mui/material/Badge";
 
 export const RippleBadge = styled(Badge)(({ theme }) => ({
   "& .MuiBadge-badge": {
-    color: "#44b700",
+    color: "#A5B8A8",
     background: "white",
     "&::after": {
       position: "absolute",

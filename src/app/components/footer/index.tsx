@@ -4,8 +4,8 @@ import "../../../css/footer.css";
 
 const FooterSurface = styled.footer`
   width: 100%;
-  background: var(--athlex-stat-surface, #343a40);
-  color: #f5f5f2;
+  background: var(--athlex-primary, #29343D);
+  color: #F6F8FA;
 `;
 
 const socialLinks = [

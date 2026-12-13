@@ -1,5 +1,12 @@
 import React from "react";
-import { Box, Button, IconButton, Menu, Stack } from "@mui/material";
+import {
+  Box,
+  Button,
+  CircularProgress,
+  IconButton,
+  Menu,
+  Stack,
+} from "@mui/material";
 import Badge from "@mui/material/Badge";
 import CancelIcon from "@mui/icons-material/Cancel";
 import ShoppingCartIcon from "@mui/icons-material/ShoppingCart";
@@ -7,16 +14,12 @@ import ShoppingBagOutlinedIcon from "@mui/icons-material/ShoppingBagOutlined";
 import AddIcon from "@mui/icons-material/Add";
 import RemoveIcon from "@mui/icons-material/Remove";
 import { Link, useHistory } from "react-router-dom";
-import { CartItem } from "../../lib/types/search";
+import useBasket from "../../hooks/useBasket";
 import { Messages, serverApi } from "../../lib/config";
 import { useGlobals } from "../../hooks/useGlobals";
-import {
-  sweetAuthError,
-  sweetErrorHandling,
-  sweetSuccessAlert,
-  sweetWarningAlert,
-} from "../../lib/sweetAlert";
+import { sweetErrorHandling } from "../../lib/sweetAlert";
 import OrderService from "../../services/OrderService";
+import { CartItem } from "../../lib/types/search";
 
 interface BasketProps {
   cartItems: CartItem[];
@@ -37,25 +40,29 @@ function getImageUrl(path: string): string {
 }
 
 export default function Basket(props: BasketProps) {
-  const {
-    cartItems,
-    onAdd,
-    onDelete,
-    onDeleteAll,
-    onRemove,
-    totalQuantity: itemCount,
-    subtotal,
-    shippingCost,
-    total: finalTotal,
-    freeShippingUnlocked,
-    amountToFreeShipping,
-  } = props;
+  const { cartItems, onDeleteAll } = props;
   const { authMember, setOrderBuilder } = useGlobals();
   const history = useHistory();
+  const {
+    cartItems: items,
+    totalQuantity: itemCount,
+    calculateSubtotal,
+    calculateShipping,
+    calculateTotal,
+    freeShippingUnlocked,
+    amountToFreeShipping,
+    clearBasket,
+    removeFromBasket,
+    increaseQuantity,
+    decreaseQuantity,
+  } = useBasket();
   const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
   const [isSubmittingOrder, setIsSubmittingOrder] = React.useState(false);
   const orderSubmissionInFlight = React.useRef(false);
   const open = Boolean(anchorEl);
+  const subtotal = calculateSubtotal();
+  const shippingCost = calculateShipping();
+  const finalTotal = calculateTotal();
 
   const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
     setAnchorEl(event.currentTarget);
@@ -64,43 +71,34 @@ export default function Basket(props: BasketProps) {
 
   const proceedOrderHandler = async () => {
     if (orderSubmissionInFlight.current) return;
-    if (!authMember) {
-      handleClose();
-      await sweetAuthError(Messages.error2);
-      return;
-    }
-    if (cartItems.length === 0) {
-      await sweetWarningAlert("Your basket is empty. Add products before checkout.");
-      return;
-    }
-
     orderSubmissionInFlight.current = true;
     setIsSubmittingOrder(true);
+
     try {
-      const createdOrder = await new OrderService().createOrder(cartItems);
+      if (!authMember) {
+        await sweetErrorHandling(new Error(Messages.error2), Messages.error2);
+        return;
+      }
+      if (cartItems.length === 0) {
+        await sweetErrorHandling(
+          new Error("Basket is empty"),
+          "Your basket is empty. Add products before placing an order.",
+        );
+        return;
+      }
+
+      const order = new OrderService();
+      await order.createOrder(cartItems);
+
       onDeleteAll();
       setOrderBuilder(new Date());
       handleClose();
-
-      const backendTotal = Number(createdOrder.orderTotal);
-      const backendShipping = Number(createdOrder.orderDelivery);
-      const totalMismatch =
-        Number.isFinite(backendTotal) &&
-        Math.round(backendTotal * 100) !== Math.round(finalTotal * 100);
-      const shippingMismatch =
-        Number.isFinite(backendShipping) &&
-        Math.round(backendShipping * 100) !== Math.round(shippingCost * 100);
-      if (totalMismatch || shippingMismatch) {
-        await sweetWarningAlert(
-          "Your order was placed, but its total differs from the basket total. Please review the order details.",
-          "Order total updated",
-        );
-      } else {
-        await sweetSuccessAlert("Your order has been placed.");
-      }
       history.push("/orders");
     } catch (error: unknown) {
-      await sweetErrorHandling(error, Messages.error1);
+      await sweetErrorHandling(
+        error,
+        "Unable to place your order right now. Your basket has been kept.",
+      );
     } finally {
       orderSubmissionInFlight.current = false;
       setIsSubmittingOrder(false);
@@ -136,8 +134,8 @@ export default function Basket(props: BasketProps) {
               maxHeight: "calc(100vh - 32px)",
               overflow: "auto",
               borderRadius: "18px",
-              backgroundColor: "#F4F6F7",
-              boxShadow: "0 14px 42px rgba(37, 43, 48, 0.14)",
+              backgroundColor: "var(--athlex-background)",
+              boxShadow: "var(--athlex-shadow)",
               mt: 1.5,
             },
           },
@@ -150,15 +148,15 @@ export default function Basket(props: BasketProps) {
             <div>
               <span className="basket-eyebrow">ATHLEX</span>
               <strong>Your basket</strong>
-              {cartItems.length > 0 && (
+              {items.length > 0 && (
                 <span className="basket-heading-count">{itemCount} items</span>
               )}
             </div>
-            {cartItems.length > 0 && (
+            {items.length > 0 && (
               <Button
                 className="basket-clear-button"
                 size="small"
-                onClick={onDeleteAll}
+                onClick={clearBasket}
               >
                 Clear all
               </Button>
@@ -166,13 +164,13 @@ export default function Basket(props: BasketProps) {
           </Box>
 
           <Box
-            className={`basket-content-grid${cartItems.length === 0 ? " is-empty" : ""}`}
+            className={`basket-content-grid${items.length === 0 ? " is-empty" : ""}`}
           >
             <section
               className="basket-products-column"
               aria-label="Basket products"
             >
-              {cartItems.length === 0 ? (
+              {items.length === 0 ? (
                 <Box className="basket-empty-state">
                   <ShoppingBagOutlinedIcon className="basket-empty-icon" />
                   <h2>Your basket is empty</h2>
@@ -192,11 +190,11 @@ export default function Basket(props: BasketProps) {
               ) : (
                 <>
                   <h2 className="basket-section-title">
-                    Products <span>({cartItems.length})</span>
+                    Products <span>({items.length})</span>
                   </h2>
                   <Box className="orders-main-wrapper">
                     <Box className="orders-wrapper">
-                      {cartItems.map((item) => (
+                      {items.map((item) => (
                         <Box
                           className="basket-info-box"
                           key={`${item._id}-${item.variant}`}
@@ -225,7 +223,9 @@ export default function Basket(props: BasketProps) {
                                 size="small"
                                 aria-label={`Decrease ${item.name} quantity`}
                                 disabled={item.quantity <= 1}
-                                  onClick={() => onDelete(item)}
+                                onClick={() =>
+                                  decreaseQuantity(item._id, item.variant)
+                                }
                               >
                                 <RemoveIcon fontSize="small" />
                               </IconButton>
@@ -234,7 +234,9 @@ export default function Basket(props: BasketProps) {
                                 size="small"
                                 aria-label={`Increase ${item.name} quantity`}
                                 disabled={item.quantity >= item.stock}
-                                  onClick={() => onAdd(item)}
+                                onClick={() =>
+                                  increaseQuantity(item._id, item.variant)
+                                }
                               >
                                 <AddIcon fontSize="small" />
                               </IconButton>
@@ -245,7 +247,9 @@ export default function Basket(props: BasketProps) {
                               className="cancel-btn"
                               aria-label={`Remove ${item.name} from basket`}
                               size="small"
-                              onClick={() => onRemove(item)}
+                              onClick={() =>
+                                removeFromBasket(item._id, item.variant)
+                              }
                             >
                               <CancelIcon fontSize="small" />
                             </IconButton>
@@ -300,7 +304,7 @@ export default function Basket(props: BasketProps) {
                 <span>Total</span>
                 <strong>${finalTotal.toFixed(2)}</strong>
               </div>
-              {cartItems.length > 0 && (
+              {items.length > 0 && (
                 <Button
                   className="basket-checkout-button"
                   startIcon={<ShoppingCartIcon />}
@@ -308,7 +312,11 @@ export default function Basket(props: BasketProps) {
                   disabled={isSubmittingOrder}
                   onClick={() => void proceedOrderHandler()}
                 >
-                  {isSubmittingOrder ? "Placing order..." : "Checkout"}
+                  {isSubmittingOrder ? (
+                    <CircularProgress size={18} />
+                  ) : (
+                    "Place Order"
+                  )}
                 </Button>
               )}
             </aside>

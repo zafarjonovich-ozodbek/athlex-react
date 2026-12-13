@@ -5,6 +5,7 @@ import BestSellers from "./BestSellers";
 import NewProducts from "./NewProducts";
 import Advertisement from "./Advertisement";
 import Events from "./Events"; //@ts-ignore
+import HeroBanner from "../../components/headers/HeroBanner"; //@ts-ignore
 import "../../../css/home.css";
 
 import { Dispatch } from "@reduxjs/toolkit";
@@ -37,7 +38,10 @@ export default function HomePage() {
       })
       .catch((err) => {
         console.error(err);
-        void sweetErrorHandling(err, "Unable to load popular products right now.");
+        void sweetErrorHandling(
+          err,
+          "Unable to load popular products right now.",
+        );
       });
 
     product
@@ -57,13 +61,16 @@ export default function HomePage() {
   }, [dispatch]);
 
   return (
-    <main className="homepage">
-      <ProductCategories />
-      <NewProducts />
-      <Statistics />
-      <BestSellers />
-      <Advertisement />
-      <Events />
-    </main>
+    <>
+      <HeroBanner />
+      <main className="homepage">
+        <ProductCategories />
+        <NewProducts />
+        <Statistics />
+        <BestSellers />
+        <Advertisement />
+        <Events />
+      </main>
+    </>
   );
 }

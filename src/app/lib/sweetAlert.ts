@@ -14,8 +14,8 @@ const defaultStockMessage =
 let activeAlertPromise: ReturnType<typeof Swal.fire> | null = null;
 
 const modalStyle: SweetAlertOptions = {
-  background: "#F4F6F7",
-  color: "#252B30",
+  background: "#F6F8FA",
+  color: "#29343D",
   buttonsStyling: false,
   reverseButtons: true,
   customClass: {
@@ -148,7 +148,7 @@ export async function sweetValidationError(
 ): Promise<void> {
   await fireAlert({
     icon: "warning",
-    iconColor: "#8CA878",
+    iconColor: "#A5B8A8",
     title: "Check your information",
     text: message,
     confirmButtonText: "OK",
@@ -175,7 +175,7 @@ export async function sweetSuccessAlert(
     toast: true,
     position: "top-end",
     icon: "success",
-    iconColor: "#6F8D5F",
+    iconColor: "#647581",
     title: message,
     showConfirmButton: false,
     timer: duration,
@@ -193,7 +193,7 @@ export async function sweetConfirmAlert(
 ): Promise<boolean> {
   const result = await fireAlert({
     icon: "question",
-    iconColor: "#8CA878",
+    iconColor: "#A5B8A8",
     title,
     text: message,
     showCancelButton: true,
@@ -210,7 +210,7 @@ export async function sweetWarningAlert(
 ): Promise<void> {
   await fireAlert({
     icon: "warning",
-    iconColor: "#8CA878",
+    iconColor: "#A5B8A8",
     title,
     text: message,
     confirmButtonText: "OK",

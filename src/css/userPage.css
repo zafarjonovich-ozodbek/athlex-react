@@ -1,10 +1,10 @@
 :root {
-  --athlex-account-primary: #29343d;
-  --athlex-account-secondary: #647581;
-  --athlex-account-accent: #a5b8a8;
-  --athlex-account-surface: #e3e8ec;
-  --athlex-account-background: #f6f8fa;
-  --athlex-account-border: #d7dfe5;
+  --athlex-account-primary: var(--athlex-primary);
+  --athlex-account-secondary: var(--athlex-secondary);
+  --athlex-account-accent: var(--athlex-accent);
+  --athlex-account-surface: var(--athlex-surface);
+  --athlex-account-background: var(--athlex-background);
+  --athlex-account-border: var(--athlex-border);
 }
 
 .user-page {
@@ -356,58 +356,6 @@
   overflow-wrap: anywhere;
 }
 
-.other-navbar.other-navbar-member-page {
-  height: 88px;
-  align-items: center;
-  border-bottom: 1px solid rgb(255 255 255 / 10%);
-  background: var(--athlex-account-primary);
-  color: #f6f8fa;
-}
-
-.other-navbar-member-page .navbar-container {
-  width: min(100% - 48px, 1280px);
-  margin: 0 auto;
-}
-
-.other-navbar-member-page .navbar-container .menu {
-  height: 88px;
-}
-
-.other-navbar-member-page .navbar-container .menu .links {
-  min-width: 0;
-  gap: clamp(16px, 2.5vw, 34px);
-}
-
-.other-navbar-member-page .hover-line a,
-.other-navbar-member-page .basket-trigger {
-  color: #f6f8fa;
-  transition: color 160ms ease;
-}
-
-.other-navbar-member-page .hover-line a:hover,
-.other-navbar-member-page .hover-line a.underline {
-  color: var(--athlex-account-accent);
-}
-
-.other-navbar-member-page .hover-line:after,
-.other-navbar-member-page .underline {
-  border-color: var(--athlex-account-accent);
-}
-
-.other-navbar-member-page .login-button,
-.other-navbar-member-page .signup-button {
-  background: var(--athlex-account-accent);
-  color: var(--athlex-account-primary);
-  box-shadow: none;
-  text-transform: none;
-}
-
-.other-navbar-member-page .login-button:hover,
-.other-navbar-member-page .signup-button:hover {
-  background: #95aa99;
-  box-shadow: none;
-}
-
 @media (max-width: 900px) {
   .user-page .my-page-frame {
     grid-template-columns: minmax(0, 1fr);
@@ -425,8 +373,7 @@
     padding: 32px 0 48px;
   }
 
-  .user-page-container.MuiContainer-root,
-  .other-navbar-member-page .navbar-container {
+  .user-page-container.MuiContainer-root {
     width: calc(100% - 32px);
   }
 
@@ -465,26 +412,4 @@
     padding: 26px 20px;
   }
 
-  .other-navbar.other-navbar-member-page,
-  .other-navbar-member-page .navbar-container .menu {
-    height: auto;
-    min-height: 88px;
-  }
-
-  .other-navbar-member-page .navbar-container {
-    padding: 0;
-  }
-
-  .other-navbar-member-page .navbar-container .menu {
-    flex-wrap: wrap;
-    gap: 12px;
-    padding: 15px 0;
-  }
-
-  .other-navbar-member-page .navbar-container .menu .links {
-    width: 100%;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 10px;
-  }
 }

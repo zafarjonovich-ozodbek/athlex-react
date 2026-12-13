@@ -4,7 +4,6 @@ import HomePage from "./screens/homePage";
 import ProductsPage from "./screens/productsPage";
 import OrdersPage from "./screens/ordersPage";
 import UserPage from "./screens/userPage";
-import OtherNavbar from "./components/headers/OtherNavbar";
 import HomeNavbar from "./components/headers/HomeNavbar";
 import Footer from "./components/footer"; //@ts-ignore
 import HelpPage from "./screens/helpPage";
@@ -48,32 +47,18 @@ function App() {
 
   return (
     <>
-      {location.pathname === "/" || location.pathname === "/orders" ? (
-        <HomeNavbar
-          authMember={authMember}
-          onSignupOpen={() => setSignupOpen(true)}
-          setLoginOpen={setLoginOpen}
-          handleLogoutRequest={handleLogoutRequest}
-        />
-      ) : location.pathname.startsWith("/products") ? null : (
-        <OtherNavbar
-          authMember={authMember}
-          onSignupOpen={() => setSignupOpen(true)}
-          setLoginOpen={setLoginOpen}
-          handleLogoutRequest={handleLogoutRequest}
-        />
-      )}
+      <HomeNavbar
+        authMember={authMember}
+        onSignupOpen={() => setSignupOpen(true)}
+        setLoginOpen={setLoginOpen}
+        handleLogoutRequest={handleLogoutRequest}
+      />
       <Switch>
         {" "}
         {/* SWITCH - page'lar orasida otish imkonini beradi*/}
         <Route path="/products">
           {/* ROUTE - ozini ichidagi component'ga jonatib beradi */}
-          <ProductsPage
-            authMember={authMember}
-            onSignupOpen={() => setSignupOpen(true)}
-            setLoginOpen={setLoginOpen}
-            handleLogoutRequest={handleLogoutRequest}
-          />
+          <ProductsPage />
         </Route>
         <Route path="/orders">
           <OrdersPage authMember={authMember} />

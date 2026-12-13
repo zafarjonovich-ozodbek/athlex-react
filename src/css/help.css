@@ -2,8 +2,8 @@
   width: 100%;
   min-height: 65vh;
   padding: 64px 0 80px;
-  background: #f4f6f7;
-  color: #252b30;
+  background: var(--athlex-background);
+  color: var(--athlex-primary);
   font-family: Inter, "Helvetica Neue", Arial, sans-serif;
 }
 
@@ -23,7 +23,7 @@
 .help-intro .help-kicker {
   display: inline-block;
   margin-bottom: 12px;
-  color: #74866b;
+  color: var(--athlex-secondary);
   font-size: 11px;
   font-weight: 750;
   letter-spacing: .16em;
@@ -31,7 +31,7 @@
 
 .help-intro h1 {
   margin: 0;
-  color: #252b30;
+  color: var(--athlex-primary);
   font-size: clamp(32px, 5vw, 48px);
   font-weight: 700;
   letter-spacing: -.045em;
@@ -40,7 +40,7 @@
 
 .help-intro p {
   margin: 14px 0 0;
-  color: #7b858e;
+  color: var(--athlex-secondary);
   font-size: 15px;
   line-height: 1.65;
 }
@@ -55,7 +55,7 @@
 .help-tabs-wrap {
   width: min(100%, 760px);
   padding: 8px;
-  border: 1px solid #dce3e8;
+  border: 1px solid var(--athlex-surface);
   border-radius: 16px;
   background: #fff;
 }
@@ -79,7 +79,7 @@
   gap: 8px;
   padding: 14px 12px;
   border-radius: 11px;
-  color: #7b858e;
+  color: var(--athlex-secondary);
   font-size: 12px;
   font-weight: 700;
   letter-spacing: .04em;
@@ -88,13 +88,13 @@
 }
 
 .help-page .help-tabs .MuiTab-root:hover {
-  background: #f4f6f7;
-  color: #252b30;
+  background: var(--athlex-background);
+  color: var(--athlex-primary);
 }
 
 .help-page .help-tabs .MuiTab-root.Mui-selected {
-  background: #dfebd8;
-  color: #252b30;
+  background: rgb(165 184 168 / 22%);
+  color: var(--athlex-primary);
 }
 
 .help-page .help-tabs .MuiTab-iconWrapper {
@@ -103,8 +103,8 @@
   height: 34px;
   place-items: center;
   border-radius: 10px;
-  background: #edf4e9;
-  color: #607a54;
+  background: rgb(165 184 168 / 14%);
+  color: var(--athlex-secondary);
 }
 
 .help-page .help-tabs .MuiTab-root.Mui-selected .MuiTab-iconWrapper {
@@ -123,7 +123,7 @@
 .help-page .rules-box {
   width: 100%;
   padding: 8px 28px;
-  border: 1px solid #dce3e8;
+  border: 1px solid var(--athlex-surface);
   border-radius: 16px;
   background: #fff;
 }
@@ -136,8 +136,8 @@
   position: relative;
   margin: 0;
   padding: 20px 4px 20px 38px;
-  border-bottom: 1px solid #e7ebee;
-  color: #53616a;
+  border-bottom: 1px solid var(--athlex-border);
+  color: var(--athlex-secondary);
   font-size: 14px;
   line-height: 1.75;
 }
@@ -150,8 +150,8 @@
   width: 20px;
   height: 20px;
   border-radius: 50%;
-  background: #dfebd8;
-  color: #536b48;
+  background: rgb(165 184 168 / 22%);
+  color: var(--athlex-secondary);
   content: "✓";
   font-size: 12px;
   font-weight: 700;
@@ -169,7 +169,7 @@
 .help-page .help-faq-item {
   overflow: hidden;
   margin: 0 !important;
-  border: 1px solid #dce3e8;
+  border: 1px solid var(--athlex-surface);
   border-radius: 13px !important;
   background: #fff;
   box-shadow: none;
@@ -177,22 +177,22 @@
 }
 
 .help-page .help-faq-item::before { display: none; }
-.help-page .help-faq-item.Mui-expanded { border-color: #c8d8be; }
+.help-page .help-faq-item.Mui-expanded { border-color: var(--athlex-accent); }
 .help-page .help-faq-question { min-height: 62px; padding: 0 20px; }
 .help-page .help-faq-question .MuiAccordionSummary-content { margin: 18px 0; }
 .help-page .help-faq-question .MuiTypography-root {
-  color: #252b30;
+  color: var(--athlex-primary);
   font-size: 14px;
   font-weight: 650;
   line-height: 1.5;
 }
-.help-page .help-faq-question .MuiAccordionSummary-expandIconWrapper { color: #718269; }
+.help-page .help-faq-question .MuiAccordionSummary-expandIconWrapper { color: var(--athlex-secondary); }
 .help-page .help-faq-item .MuiAccordionDetails-root {
   padding: 0 20px 20px;
-  color: #7b858e;
+  color: var(--athlex-secondary);
 }
 .help-page .help-faq-item .MuiAccordionDetails-root .MuiTypography-root {
-  color: #7b858e;
+  color: var(--athlex-secondary);
   font-size: 14px;
   line-height: 1.7;
 }
@@ -201,7 +201,7 @@
   width: 100%;
   padding: 34px;
   border-radius: 16px;
-  background: #dfebd8;
+  background: rgb(165 184 168 / 22%);
 }
 
 .help-page .admin-letter-box .admin-letter-container {
@@ -219,7 +219,7 @@
 }
 
 .help-page .admin-letter-frame > span {
-  color: #252b30;
+  color: var(--athlex-primary);
   font-size: 26px;
   font-weight: 700;
   letter-spacing: -.03em;
@@ -228,7 +228,7 @@
 
 .help-page .admin-letter-frame > p {
   margin: 12px 0 0;
-  color: #667563;
+  color: var(--athlex-secondary);
   font-size: 14px;
   line-height: 1.65;
 }
@@ -242,7 +242,7 @@
 }
 
 .help-page .admin-letter-frame .admin-input-box label {
-  color: #39433a;
+  color: var(--athlex-primary);
   font-size: 12px;
   font-weight: 700;
 }
@@ -251,11 +251,11 @@
 .help-page .admin-letter-frame .admin-input-box textarea {
   box-sizing: border-box;
   width: 100%;
-  border: 1px solid rgba(83, 107, 72, .22);
+  border: 1px solid rgb(100 117 129 / 24%);
   border-radius: 9px;
   outline: none;
   background: #fff;
-  color: #252b30;
+  color: var(--athlex-primary);
   font: inherit;
   font-size: 14px;
   transition: border-color 160ms ease, box-shadow 160ms ease;
@@ -264,20 +264,20 @@
 .help-page .admin-letter-frame .admin-input-box input { min-height: 48px; padding: 0 14px; }
 .help-page .admin-letter-frame .admin-input-box textarea { min-height: 140px; padding: 13px 14px; resize: vertical; }
 .help-page .admin-letter-frame .admin-input-box input::placeholder,
-.help-page .admin-letter-frame .admin-input-box textarea::placeholder { color: #9aa39b; }
+.help-page .admin-letter-frame .admin-input-box textarea::placeholder { color: var(--athlex-secondary); }
 .help-page .admin-letter-frame .admin-input-box input:focus,
 .help-page .admin-letter-frame .admin-input-box textarea:focus {
-  border-color: #91ad80;
-  box-shadow: 0 0 0 3px rgba(145, 173, 128, .16);
+  border-color: var(--athlex-accent);
+  box-shadow: 0 0 0 3px rgb(165 184 168 / 20%);
 }
 
 .help-page .admin-letter-frame .MuiButton-root {
   min-width: 132px;
   min-height: 46px;
   border-radius: 9px;
-  background: #252b30;
+  background: var(--athlex-accent);
   box-shadow: none;
-  color: #fff;
+  color: var(--athlex-primary);
   font-size: 13px;
   font-weight: 700;
   text-transform: none;
@@ -285,7 +285,7 @@
 }
 
 .help-page .admin-letter-frame .MuiButton-root:hover {
-  background: #39434a;
+  background: #95aa99;
   box-shadow: none;
   transform: translateY(-1px);
 }

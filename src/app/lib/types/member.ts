@@ -36,7 +36,7 @@ export interface MemberUpdateInput {
   memberNick?: string;
   memberPhone?: string;
   memberPassword?: string;
-  memberImage?: string;
+  memberImage?: string | File;
   memberAddress?: string;
   memberDesc?: string;
 }

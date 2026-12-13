@@ -1,4 +1,5 @@
-export default {
+const typography = {
+  fontFamily: '"Inter", "Helvetica Neue", Arial, sans-serif',
   h1: {
     fontWeight: 500,
     fontSize: 35,
@@ -33,3 +34,5 @@ export default {
     fontWeight: 500,
   },
 };
+
+export default typography;

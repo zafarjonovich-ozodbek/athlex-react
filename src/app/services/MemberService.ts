@@ -1,4 +1,4 @@
-import axios from "axios";
+import axios, { AxiosResponse } from "axios";
 import { serverApi } from "../lib/config";
 import {
   LoginInput,
@@ -84,21 +84,28 @@ class MemberService {
 
   public async updateMember(input: MemberUpdateInput): Promise<Member> {
     try {
-      const formData = new FormData();
-      formData.append("memberNick", input.memberNick || "");
-      formData.append("memberPhone", input.memberPhone || "");
-      formData.append("memberAddress", input.memberAddress || "");
-      formData.append("memberDesc", input.memberDesc || "");
-      formData.append("memberImage", input.memberImage || "");
-
-      const result = await axios(`${serverApi}/member/update`, {
-        method: "POST",
-        data: formData,
-        withCredentials: true,
-        headers: {
-          "Content-Type": "multipart/form-data",
-        },
-      });
+      const profileData = {
+        memberNick: input.memberNick || "",
+        memberPhone: input.memberPhone || "",
+        memberAddress: input.memberAddress || "",
+        memberDesc: input.memberDesc ?? "",
+      };
+      const selectedImage: unknown = input.memberImage;
+      let result: AxiosResponse<Member>;
+      if (typeof Blob !== "undefined" && selectedImage instanceof Blob) {
+        const formData = new FormData();
+        Object.entries(profileData).forEach(([key, value]) => {
+          formData.append(key, value);
+        });
+        formData.append("memberImage", selectedImage);
+        result = await axios.post(`${serverApi}/member/update`, formData, {
+          withCredentials: true,
+        });
+      } else {
+        result = await axios.post(`${serverApi}/member/update`, profileData, {
+          withCredentials: true,
+        });
+      }
       console.log("memberUpdateInput", result);
 
       const member: Member = result.data;

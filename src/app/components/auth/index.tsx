@@ -23,7 +23,7 @@ const useStyles = makeStyles((theme) => ({
   },
   paper: {
     backgroundColor: theme.palette.background.paper,
-    border: "2px solid #000",
+    border: "1px solid #D5DDE3",
     boxShadow: theme.shadows[5],
     padding: theme.spacing(2, 2, 2),
   },
@@ -33,7 +33,7 @@ const ModalImg = styled.img`
   width: 62%;
   height: 100%;
   border-radius: 10px;
-  background: #000;
+  background: #E3E8EC;
   margin-top: 9px;
   margin-left: 10px;
 `;
